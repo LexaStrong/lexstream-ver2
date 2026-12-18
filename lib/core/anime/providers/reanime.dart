@@ -29,8 +29,9 @@ class ReAnime implements AnimeProvider {
 
   @override
   Future<List<Map<String, String?>>> search(String query) async {
+    final encoded = Uri.encodeQueryComponent(query.trim());
     final res = await get(
-      Uri.parse('$_apiUrl/search?limit=10&typeahead=1&q=$query'),
+      Uri.parse('$_apiUrl/search?limit=10&typeahead=1&q=$encoded'),
       headers: _headers,
       cacheDuration: const Duration(minutes: 5),
     );

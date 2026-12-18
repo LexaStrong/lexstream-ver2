@@ -61,6 +61,22 @@ function rewriteM3u8(text, baseUrl, headersJson) {
     .join('\n');
 }
 
+function rewriteMpd(text, baseUrl, headersJson, origin) {
+  const dirUrl = new URL('.', baseUrl).toString();
+  const proxiedBase = `${origin}${makeProxyUrl(dirUrl, headersJson)}`;
+  if (/<BaseURL>/i.test(text)) {
+    return text.replace(/<BaseURL>([^<]+)<\/BaseURL>/gi, (_, inner) => {
+      try {
+        const abs = new URL(inner.trim(), baseUrl).toString();
+        return `<BaseURL>${origin}${makeProxyUrl(abs, headersJson)}</BaseURL>`;
+      } catch {
+        return `<BaseURL>${inner}</BaseURL>`;
+      }
+    });
+  }
+  return text.replace(/(<MPD\b[^>]*>)/i, `$1\n  <BaseURL>${proxiedBase}</BaseURL>`);
+}
+
 export default async function handler(req, res) {
   setCors(res);
 
@@ -135,15 +151,30 @@ export default async function handler(req, res) {
     });
 
     const contentType = upstream.headers.get('content-type') || '';
+    const lowerPath = parsedTarget.pathname.toLowerCase();
     const isPlaylist =
       contentType.toLowerCase().includes('mpegurl') ||
-      parsedTarget.pathname.toLowerCase().endsWith('.m3u8');
+      lowerPath.endsWith('.m3u8');
+    const isMpd =
+      contentType.toLowerCase().includes('dash+xml') ||
+      lowerPath.endsWith('.mpd');
 
     if (isPlaylist) {
       const playlistText = await upstream.text();
       const rewritten = rewriteM3u8(playlistText, upstream.url || parsedTarget.toString(), headersJson);
       res.status(upstream.status);
       res.setHeader('Content-Type', 'application/vnd.apple.mpegurl; charset=utf-8');
+      res.send(rewritten);
+      return;
+    }
+
+    if (isMpd && upstream.ok) {
+      const mpdText = await upstream.text();
+      const proto = req.headers['x-forwarded-proto'] || 'https';
+      const host = req.headers.host || 'lexstream.vercel.app';
+      const rewritten = rewriteMpd(mpdText, upstream.url || parsedTarget.toString(), headersJson, `${proto}://${host}`);
+      res.status(upstream.status);
+      res.setHeader('Content-Type', 'application/dash+xml; charset=utf-8');
       res.send(rewritten);
       return;
     }
