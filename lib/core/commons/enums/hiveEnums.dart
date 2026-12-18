@@ -12,7 +12,7 @@ enum HiveKey {
 }
 
 enum HiveBox {
-  animestream("animestream"),
+  lexstream("lexstream"),
   animeInfo("animeInfo"),
   misc("misc"),
   downloadHistory("download_history"),

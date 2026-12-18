@@ -1,5 +1,5 @@
-import "package:animestream/core/network/network.dart";
-import "package:animestream/core/news/detailedAnimeNews.dart";
+import "package:lexstream/core/network/network.dart";
+import "package:lexstream/core/news/detailedAnimeNews.dart";
 import "package:html/dom.dart";
 import "package:html/parser.dart" as html;
 

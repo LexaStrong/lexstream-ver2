@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:animestream/core/anime/extractors/kwik.dart';
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/network/network.dart' as http;
+import 'package:lexstream/core/anime/extractors/kwik.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/network/network.dart' as http;
 import 'package:html/parser.dart' as html;
 
 class AnimePahe extends AnimeProvider {

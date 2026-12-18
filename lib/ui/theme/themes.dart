@@ -1,23 +1,24 @@
-import 'package:animestream/ui/theme/amethyst.dart';
-import 'package:animestream/ui/theme/astral.dart';
-import 'package:animestream/ui/theme/coldPurple.dart';
-import 'package:animestream/ui/theme/hotPink.dart';
-import 'package:animestream/ui/theme/lime.dart';
-import 'package:animestream/ui/theme/neonRed.dart';
-import 'package:animestream/ui/theme/star.dart';
-import 'package:animestream/ui/theme/mocha.dart';
-import 'package:animestream/ui/theme/monochrome.dart';
-import 'package:animestream/ui/theme/neonGreen.dart';
-import 'package:animestream/ui/theme/sakura.dart';
-import 'package:animestream/ui/theme/types.dart';
-import 'package:animestream/ui/theme/cozyKoala.dart';
+import 'package:lexstream/ui/theme/amethyst.dart';
+import 'package:lexstream/ui/theme/astral.dart';
+import 'package:lexstream/ui/theme/cobaltBlue.dart';
+import 'package:lexstream/ui/theme/coldPurple.dart';
+import 'package:lexstream/ui/theme/hotPink.dart';
+import 'package:lexstream/ui/theme/lime.dart';
+import 'package:lexstream/ui/theme/neonRed.dart';
+import 'package:lexstream/ui/theme/star.dart';
+import 'package:lexstream/ui/theme/mocha.dart';
+import 'package:lexstream/ui/theme/monochrome.dart';
+import 'package:lexstream/ui/theme/neonGreen.dart';
+import 'package:lexstream/ui/theme/sakura.dart';
+import 'package:lexstream/ui/theme/types.dart';
+import 'package:lexstream/ui/theme/cozyKoala.dart';
 import 'package:flutter/material.dart';
 
 /** List of available themes.
  *
 The theme list in UI screen is generated from this list */
 List<ThemeItem> availableThemes = [
-  LimeZest(), // ids are in order 0 -> n
+  CobaltBlue(), // ids are in order 1 -> n (01 is default)
   Monochrome(),
   ColdPurple(),
   HotPink(),
@@ -29,9 +30,10 @@ List<ThemeItem> availableThemes = [
   NeonRed(),
   CozyKoala(),
   Astral(),
+  LimeZest(),
 ];
 // Represents a generic light theme (used only for its values)
-AnimeStreamTheme lightModeValues = AnimeStreamTheme(
+LexStreamTheme lightModeValues = LexStreamTheme(
   textMainColor: Colors.black,
   textSubColor: Color.fromARGB(255, 61, 61, 61),
   backgroundColor: Colors.white,
@@ -42,7 +44,7 @@ AnimeStreamTheme lightModeValues = AnimeStreamTheme(
 );
 
 // Represents a generic dark theme (used only for its values)
-AnimeStreamTheme darkModeValues = AnimeStreamTheme(
+LexStreamTheme darkModeValues = LexStreamTheme(
   backgroundColor: Color.fromARGB(255, 24, 24, 24),
   backgroundSubColor: const Color.fromARGB(255, 36, 36, 36),
   textMainColor: Colors.white,

@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -64,6 +64,7 @@ class Logbook {
 
   /// Writes the current log buffer to disk and flushes the buffer
   Future<void> writeLog() async {
+    if (kIsWeb) return;
     try {
       //write the log to Documents folder
       final docs = await getApplicationDocumentsDirectory();

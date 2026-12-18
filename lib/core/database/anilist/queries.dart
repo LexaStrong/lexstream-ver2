@@ -1,7 +1,7 @@
-import 'package:animestream/core/data/secureStorage.dart';
-import 'package:animestream/core/database/anilist/anilist.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/core/commons/enums.dart';
+import 'package:lexstream/core/data/secureStorage.dart';
+import 'package:lexstream/core/database/anilist/anilist.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/core/commons/enums.dart';
 
 class AnilistQueries {
   Future<AnilistAnimeWatchProgress> getAnimeWatchProgress(int anilistId) async {

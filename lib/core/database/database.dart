@@ -1,8 +1,8 @@
 //contains base structure for a database
 
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/core/database/types.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/core/database/types.dart';
 
 enum Databases {
   anilist,

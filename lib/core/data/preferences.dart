@@ -1,7 +1,7 @@
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/data/hive.dart';
-import 'package:animestream/core/commons/enums/hiveEnums.dart';
-import 'package:animestream/core/data/models/userPreferencesModel.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/data/hive.dart';
+import 'package:lexstream/core/commons/enums/hiveEnums.dart';
+import 'package:lexstream/core/data/models/userPreferencesModel.dart';
 
 class UserPreferences {
   static Future<UserPreferencesModel> getUserPreferences() async {

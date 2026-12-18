@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
 import 'package:flutter/material.dart';
 
 class Player extends StatelessWidget {

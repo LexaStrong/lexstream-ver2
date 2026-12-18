@@ -1,7 +1,7 @@
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/ui/models/providers/infoProvider.dart';
-import 'package:animestream/ui/models/widgets/infoPageWidgets/commonInfo.dart';
-import 'package:animestream/ui/models/widgets/infoPageWidgets/scrollingList.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/ui/models/providers/infoProvider.dart';
+import 'package:lexstream/ui/models/widgets/infoPageWidgets/commonInfo.dart';
+import 'package:lexstream/ui/models/widgets/infoPageWidgets/scrollingList.dart';
 import 'package:flutter/material.dart';
 
 class InfoSection extends StatelessWidget {

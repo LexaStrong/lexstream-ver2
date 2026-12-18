@@ -1,5 +1,5 @@
-import 'package:animestream/core/network/http_client.dart' as http;
-import 'package:animestream/core/network/http_response.dart';
+import 'package:lexstream/core/network/http_client.dart' as http;
+import 'package:lexstream/core/network/http_response.dart';
 import 'package:eira_dart/eira_dart.dart';
 
 /// Register before starting each provider runtime. Provider declarations:

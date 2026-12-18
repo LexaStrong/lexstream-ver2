@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
-import 'package:animestream/ui/models/playerControllers/videoController.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/ui/models/playerControllers/videoController.dart';
 import 'package:fvp/mdk.dart' as mdk;
 import 'package:flutter/material.dart';
 

@@ -1,13 +1,14 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/ui/models/providers/appProvider.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/ui/models/providers/appProvider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:lexstream/core/stubs/window_manager_export.dart';
 
 class AppWrapper extends StatelessWidget {
   final Widget firstPage;
@@ -21,9 +22,9 @@ class AppWrapper extends StatelessWidget {
   static const Set<String> _knownTilers = {'i3', 'sway', 'hyprland', 'bspwm', 'awesome', 'qtile', 'xmonad'};
 
   bool isLinuxTilingWM() {
-    if (!Platform.isLinux) return false;
+    if (!PlatformInfo.isLinux) return false;
 
-    final env = Platform.environment;
+    final env = PlatformInfo.environment;
     if (env.containsKey('SWAYSOCK') || env.containsKey('HYPRLAND_INSTANCE_SIGNATURE')) return true;
 
     final currentDesktop = (env['XDG_CURRENT_DESKTOP'] ?? '').toLowerCase();

@@ -1,8 +1,9 @@
 import 'dart:io';
 
-import 'package:animestream/core/commons/enums.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/network/network.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -93,14 +94,14 @@ MediaStatus? assignItemEnum(String? valueInString) {
 }
 
 Future<bool> isTv() async {
-  if (!Platform.isAndroid) return false;
+  if (!PlatformInfo.isAndroid) return false;
   AndroidDeviceInfo androidInfo = await DeviceInfoPlugin().androidInfo;
   return androidInfo.systemFeatures.contains('android.software.leanback');
 }
 
 Future<Directory> getDocumentsDirectory() async {
   final Directory dir = await getApplicationDocumentsDirectory();
-  if (Platform.isAndroid) {
+  if (PlatformInfo.isAndroid) {
     bool status = await Permission.manageExternalStorage.isGranted;
     if (!status) {
       final req = await Permission.manageExternalStorage.request();
@@ -108,7 +109,7 @@ Future<Directory> getDocumentsDirectory() async {
         return dir;
       }
     }
-    return Directory('/storage/emulated/0/Documents/animestream');
+    return Directory('/storage/emulated/0/Documents/lexstream');
   }
-  return Directory(dir.path + '/animestream');
+  return Directory(dir.path + '/lexstream');
 }

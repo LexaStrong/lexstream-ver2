@@ -1,7 +1,7 @@
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/ui/models/providers/playerDataProvider.dart';
-import 'package:animestream/ui/models/providers/playerProvider.dart';
-import 'package:animestream/ui/pages/settingPages/player.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/ui/models/providers/playerDataProvider.dart';
+import 'package:lexstream/ui/models/providers/playerProvider.dart';
+import 'package:lexstream/ui/pages/settingPages/player.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

@@ -1,6 +1,6 @@
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/news/animenews.dart';
-import 'package:animestream/core/news/detailedAnimeNews.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/news/animenews.dart';
+import 'package:lexstream/core/news/detailedAnimeNews.dart';
 import 'package:flutter/material.dart';
 
 class NewsDetails extends StatefulWidget {

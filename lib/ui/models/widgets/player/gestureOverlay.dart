@@ -1,7 +1,8 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:async';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -83,7 +84,7 @@ class _GestureOverlayState extends State<GestureOverlay> {
 
   final disableGestures = !(currentUserSettings?.enablePlayerGestures ?? false);
 
-  final isDesktop = Platform.isWindows || Platform.isLinux;
+  final isDesktop = PlatformInfo.isWindows || PlatformInfo.isLinux;
 
   void _handleTapDown(TapDownDetails details) {
     _lastTapPosition = details.localPosition;

@@ -1,6 +1,6 @@
-import 'package:animestream/core/downloader/models/common.dart';
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/core/downloader/models/common.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
 import 'package:flutter/material.dart';
 
 class DownloadItem {

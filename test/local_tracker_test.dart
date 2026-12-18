@@ -1,10 +1,10 @@
 import 'dart:io';
 
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/commons/enums/hiveEnums.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/local/local.dart';
-import 'package:animestream/core/database/types.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/commons/enums/hiveEnums.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/local/local.dart';
+import 'package:lexstream/core/database/types.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 
@@ -19,7 +19,7 @@ void main() {
     Hive.init(dir.path);
 
     // legacy data, as the old watching.dart stored it (active db was anilist)
-    final legacy = await Hive.openBox(HiveBox.animestream.boxName);
+    final legacy = await Hive.openBox(HiveBox.lexstream.boxName);
     await legacy.put(HiveKey.watching.name, [
       {'title': 'Old Show', 'imageUrl': 'old.jpg', 'id': 1, 'watched': 3, 'rating': 7.5, 'totalEpisodes': 12},
     ]);
@@ -35,7 +35,7 @@ void main() {
     expect(p.progress, 3);
     expect(p.status, 'CURRENT');
 
-    final legacy = await Hive.openBox(HiveBox.animestream.boxName);
+    final legacy = await Hive.openBox(HiveBox.lexstream.boxName);
     expect(legacy.get(HiveKey.watching.name), isNull);
   });
 

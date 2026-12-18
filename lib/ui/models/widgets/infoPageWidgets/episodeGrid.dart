@@ -1,9 +1,9 @@
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/ui/models/bottomSheets/serverSelectionSheet.dart';
-import 'package:animestream/ui/models/providers/infoProvider.dart';
-import 'package:animestream/ui/models/widgets/contextMenu.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/ui/models/bottomSheets/serverSelectionSheet.dart';
+import 'package:lexstream/ui/models/providers/infoProvider.dart';
+import 'package:lexstream/ui/models/widgets/contextMenu.dart';
 import 'package:flutter/material.dart';
 
 class InfoPageEpisodeGrid extends StatelessWidget {

@@ -1,5 +1,5 @@
-import 'package:animestream/ui/models/playerControllers/fvp.dart';
-import 'package:animestream/ui/models/playerControllers/videoController.dart';
+import 'package:lexstream/ui/models/playerControllers/fvp.dart';
+import 'package:lexstream/ui/models/playerControllers/videoController.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:video_player/video_player.dart';

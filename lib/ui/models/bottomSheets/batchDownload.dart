@@ -1,16 +1,16 @@
 import 'dart:async';
 
-import 'package:animestream/core/downloader/downloadManager.dart';
-import 'package:animestream/core/downloader/downloaderHelper.dart';
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
-import 'package:animestream/core/commons/streams/streamResolver.dart';
-import 'package:animestream/ui/models/providers/infoProvider.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/core/anime/providers/sourceManager.dart';
+import 'package:lexstream/core/downloader/downloadManager.dart';
+import 'package:lexstream/core/downloader/downloaderHelper.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/core/commons/streams/streamResolver.dart';
+import 'package:lexstream/ui/models/providers/infoProvider.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/core/anime/providers/sourceManager.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 

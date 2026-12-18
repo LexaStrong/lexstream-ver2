@@ -1,5 +1,5 @@
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/database/types.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/database/types.dart';
 
 class ServerSelectionBottomSheetContentData {
   final int episodeIndex;

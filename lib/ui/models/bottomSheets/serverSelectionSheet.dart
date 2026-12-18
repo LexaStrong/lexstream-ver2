@@ -1,26 +1,27 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/downloader/downloadManager.dart';
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
-import 'package:animestream/core/commons/streams/streamResolver.dart';
-import 'package:animestream/core/data/watching.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/ui/models/playerControllers/betterPlayer.dart';
-import 'package:animestream/ui/models/playerControllers/fvp.dart';
-import 'package:animestream/ui/models/providers/infoProvider.dart';
-import 'package:animestream/ui/models/providers/playerDataProvider.dart';
-import 'package:animestream/ui/models/providers/playerProvider.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/ui/models/widgets/appWrapper.dart';
-import 'package:animestream/ui/models/widgets/sourceTile.dart';
-import 'package:animestream/ui/pages/settingPages/common.dart';
-import 'package:animestream/ui/pages/watch.dart';
+import 'package:lexstream/core/downloader/downloadManager.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/core/commons/streams/streamResolver.dart';
+import 'package:lexstream/core/data/watching.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/ui/models/playerControllers/betterPlayer.dart';
+import 'package:lexstream/ui/models/playerControllers/fvp.dart';
+import 'package:lexstream/ui/models/providers/infoProvider.dart';
+import 'package:lexstream/ui/models/providers/playerDataProvider.dart';
+import 'package:lexstream/ui/models/providers/playerProvider.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/ui/models/widgets/appWrapper.dart';
+import 'package:lexstream/ui/models/widgets/sourceTile.dart';
+import 'package:lexstream/ui/pages/settingPages/common.dart';
+import 'package:lexstream/ui/pages/watch.dart';
 import 'package:flutter/material.dart';
-import 'package:animestream/core/anime/providers/sourceManager.dart';
+import 'package:lexstream/core/anime/providers/sourceManager.dart';
 import 'package:provider/provider.dart';
 import 'package:collection/collection.dart';
 
@@ -198,9 +199,9 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
       titles: widget.provider.data.title,
     );
 
-    final controller = Platform.isAndroid ? BetterPlayerWrapper() : FvpWrapper();
+    final controller = PlatformInfo.isAndroid ? BetterPlayerWrapper() : FvpWrapper();
     final provider = widget.provider;
-    final navigatorState = (Platform.isWindows ? AppWrapper.navKey.currentState : Navigator.of(context));
+    final navigatorState = (PlatformInfo.isWindows ? AppWrapper.navKey.currentState : Navigator.of(context));
 
     Navigator.pop(context, true);
 
@@ -294,7 +295,7 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
   ListView _list() {
     return widget.type == ServerSheetType.watch
         ? ListView.builder(
-            padding: EdgeInsets.symmetric(vertical: 10, horizontal: Platform.isAndroid ? 10 : 15),
+            padding: EdgeInsets.symmetric(vertical: 10, horizontal: PlatformInfo.isAndroid ? 10 : 15),
             shrinkWrap: true,
             itemCount: streamSources.length,
             itemBuilder: (context, index) {

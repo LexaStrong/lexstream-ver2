@@ -1,14 +1,15 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:animestream/core/commons/streams/mediaSegment.dart';
-import 'package:animestream/core/commons/streams/streamRef.dart';
-import 'package:animestream/core/downloader/downloaders/baseDownloader.dart';
-import 'package:animestream/core/downloader/models.dart';
-import 'package:animestream/core/commons/extensions.dart';
-import 'package:animestream/core/remuxer/remuxer.dart';
+import 'package:lexstream/core/commons/streams/mediaSegment.dart';
+import 'package:lexstream/core/commons/streams/streamRef.dart';
+import 'package:lexstream/core/downloader/downloaders/baseDownloader.dart';
+import 'package:lexstream/core/downloader/models.dart';
+import 'package:lexstream/core/commons/extensions.dart';
+import 'package:lexstream/core/remuxer/remuxer.dart';
 import 'package:http/http.dart';
 
 /// Downloads segmented streams (HLS or DASH, TS or fMP4) via their [StreamRef]s.
@@ -333,7 +334,7 @@ class StreamDownloader extends BaseDownloader {
 
       final res = await get(Uri.parse(url), headers: task.customHeaders);
       final ext = await detectSubtitleFormat(utf8.decode(res.bodyBytes)) ?? "txt";
-      final file = File("${folder.path}${Platform.pathSeparator}$fileName.$ext");
+      final file = File("${folder.path}${PlatformInfo.pathSeparator}$fileName.$ext");
       await file.writeAsString(utf8.decode(res.bodyBytes));
       return file.path;
     } catch (err) {

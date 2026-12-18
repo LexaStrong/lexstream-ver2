@@ -1,6 +1,6 @@
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/ui/pages/downloads.dart';
-import 'package:animestream/ui/pages/settings.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/ui/pages/downloads.dart';
+import 'package:lexstream/ui/pages/settings.dart';
 import 'package:flutter/material.dart';
 
 Container buildHeader(String title, BuildContext context, {void Function()? afterNavigation}) {

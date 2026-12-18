@@ -1,19 +1,20 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/app/update.dart';
-import 'package:animestream/core/commons/utils.dart';
-import 'package:animestream/core/data/downloadHistory.dart';
-import 'package:animestream/ui/models/providers/mainNavProvider.dart';
-import 'package:animestream/ui/models/widgets/bottomBar.dart';
-import 'package:animestream/ui/models/widgets/floatyBar/controller.dart';
-import 'package:animestream/ui/models/widgets/floatyBar/floatyBarView.dart';
-import 'package:animestream/ui/models/widgets/floatyBar/floatyBottomBar.dart';
-import 'package:animestream/ui/models/widgets/cards.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/ui/pages/discover.dart';
-import 'package:animestream/ui/pages/home.dart';
-import 'package:animestream/ui/pages/search.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/app/update.dart';
+import 'package:lexstream/core/commons/utils.dart';
+import 'package:lexstream/core/data/downloadHistory.dart';
+import 'package:lexstream/ui/models/providers/mainNavProvider.dart';
+import 'package:lexstream/ui/models/widgets/bottomBar.dart';
+import 'package:lexstream/ui/models/widgets/floatyBar/controller.dart';
+import 'package:lexstream/ui/models/widgets/floatyBar/floatyBarView.dart';
+import 'package:lexstream/ui/models/widgets/floatyBar/floatyBottomBar.dart';
+import 'package:lexstream/ui/models/widgets/cards.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/ui/pages/discover.dart';
+import 'package:lexstream/ui/pages/home.dart';
+import 'package:lexstream/ui/pages/search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -54,18 +55,18 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
   }
 
   final _floatyBarController = FloatyBottomBarController(length: 3);
-  final _barController = AnimeStreamBottomBarController(length: 3);
+  final _barController = LexStreamBottomBarController(length: 3);
 
   bool popInvoked = false;
   // late bool tv;
-  // bool isAndroid = Platform.isAndroid;
+  // bool isAndroid = PlatformInfo.isAndroid;
 
   late MainNavProvider mainNavProvider;
 
   void rebuildCards() {
     mainNavProvider.recentlyUpdatedList.clear();
 
-    final isMobile = !mainNavProvider.tv && mainNavProvider.isAndroid;
+    final isMobile = !mainNavProvider.tv && (mainNavProvider.isAndroid || PlatformInfo.isMobileLayout(context));
 
     mainNavProvider.recentlyUpdatedListData.forEach((elem) {
       final title = elem.title['english'] ?? elem.title['romaji'] ?? '';
@@ -132,14 +133,14 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
         popTimeoutWindow();
       },
       child: Scaffold(
-        body: MediaQuery.of(context).orientation == Orientation.landscape || Platform.isWindows || Platform.isLinux
+        body: MediaQuery.of(context).orientation == Orientation.landscape || PlatformInfo.isWindows || PlatformInfo.isLinux
             ? Row(
                 children: [
-                  // AnimeStreamNavRail(
+                  // LexStreamNavRail(
                   //   destinations: [
-                  //     AnimeStreamNavDestination(icon: Icons.home, label: "Home"),
-                  //     AnimeStreamNavDestination(icon: Icons.auto_awesome, label: "Discover"),
-                  //     AnimeStreamNavDestination(icon: Icons.search, label: "Search"),
+                  //     LexStreamNavDestination(icon: Icons.home, label: "Home"),
+                  //     LexStreamNavDestination(icon: Icons.auto_awesome, label: "Discover"),
+                  //     LexStreamNavDestination(icon: Icons.search, label: "Search"),
                   //   ],
                   //   controller: _barController,
                   //   initialIndex: 0,
@@ -228,7 +229,7 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
                   ),
                 ],
               ),
-              AnimeStreamBottomBar(
+              LexStreamBottomBar(
                 borderRadius: 12,
                 accentColor: appTheme.accentColor,
                 backgroundColor:

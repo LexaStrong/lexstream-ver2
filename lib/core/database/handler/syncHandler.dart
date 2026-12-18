@@ -1,13 +1,13 @@
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/database/anilist/mutations.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/handler/handler.dart';
-import 'package:animestream/core/database/local/local.dart';
-import 'package:animestream/core/database/local/types.dart';
-import 'package:animestream/core/database/mal/mutations.dart';
-import 'package:animestream/core/database/simkl/mutations.dart';
-import 'package:animestream/core/database/types.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/database/anilist/mutations.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/handler/handler.dart';
+import 'package:lexstream/core/database/local/local.dart';
+import 'package:lexstream/core/database/local/types.dart';
+import 'package:lexstream/core/database/mal/mutations.dart';
+import 'package:lexstream/core/database/simkl/mutations.dart';
+import 'package:lexstream/core/database/types.dart';
 
 class SyncHandler extends DatabaseMutation {
   @override

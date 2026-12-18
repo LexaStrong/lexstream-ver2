@@ -1,11 +1,11 @@
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/enums/hiveEnums.dart';
-import 'package:animestream/core/data/models/settingsModel.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums/hiveEnums.dart';
+import 'package:lexstream/core/data/models/settingsModel.dart';
 import 'package:hive/hive.dart';
 
 class Settings {
-  static final String _boxName = HiveBox.animestream.boxName;
+  static final String _boxName = HiveBox.lexstream.boxName;
 
   Future<SettingsModel> getSettings({bool writing = false}) async {
     var box = await Hive.openBox(_boxName);

@@ -1,9 +1,9 @@
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/ui/models/providers/playerDataProvider.dart';
-import 'package:animestream/ui/models/providers/playerProvider.dart';
-import 'package:animestream/core/anime/providers/sourceManager.dart';
-import 'package:animestream/ui/pages/settingPages/common.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/ui/models/providers/playerDataProvider.dart';
+import 'package:lexstream/ui/models/providers/playerProvider.dart';
+import 'package:lexstream/core/anime/providers/sourceManager.dart';
+import 'package:lexstream/ui/pages/settingPages/common.dart';
 import 'package:flutter/material.dart';
 
 class CustomControlsBottomSheet extends StatefulWidget {

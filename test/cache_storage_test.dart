@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:animestream/core/network/caching/domain/cache_entry.dart';
-import 'package:animestream/core/network/caching/storage/hive_cache_storage.dart';
+import 'package:lexstream/core/network/caching/domain/cache_entry.dart';
+import 'package:lexstream/core/network/caching/storage/hive_cache_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 

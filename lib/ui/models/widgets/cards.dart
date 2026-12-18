@@ -1,9 +1,10 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/ui/models/providers/infoProvider.dart';
-import 'package:animestream/ui/models/widgets/cards/animeCardExtended.dart';
-import 'package:animestream/ui/models/widgets/cards/animeCard.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/ui/models/providers/infoProvider.dart';
+import 'package:lexstream/ui/models/widgets/cards/animeCardExtended.dart';
+import 'package:lexstream/ui/models/widgets/cards/animeCard.dart';
 import 'package:flutter/material.dart';
 
 class Cards {
@@ -165,7 +166,7 @@ class Cards {
       isAnime: isAnime,
       subText: subText,
       rating: rating,
-      isMobile: isMobile ?? Platform.isAndroid,
+      isMobile: isMobile ?? PlatformInfo.isAndroid,
       openTo: openTo,
     );
   }

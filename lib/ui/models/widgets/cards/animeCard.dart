@@ -1,13 +1,14 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/database/handler/syncHandler.dart';
-import 'package:animestream/core/database/local/types.dart';
-import 'package:animestream/ui/models/providers/infoProvider.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/ui/models/widgets/contextMenu.dart';
-import 'package:animestream/ui/pages/info.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/database/handler/syncHandler.dart';
+import 'package:lexstream/core/database/local/types.dart';
+import 'package:lexstream/ui/models/providers/infoProvider.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/ui/models/widgets/contextMenu.dart';
+import 'package:lexstream/ui/pages/info.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
@@ -45,8 +46,8 @@ class AnimeCard extends StatefulWidget {
 
 class _AnimeCardState extends State<AnimeCard> {
   bool isFocused = false;
-  double width = Platform.isWindows || Platform.isLinux ? 150 : 110;
-  double height = Platform.isWindows || Platform.isLinux ? 200 : 160;
+  double width = PlatformInfo.isWindows || PlatformInfo.isLinux ? 150 : 110;
+  double height = PlatformInfo.isWindows || PlatformInfo.isLinux ? 200 : 160;
 
   void updateFocus(bool val) {
     return setState(() {
@@ -56,6 +57,9 @@ class _AnimeCardState extends State<AnimeCard> {
 
   @override
   Widget build(BuildContext context) {
+    final isLargeLayout = !PlatformInfo.isMobileLayout(context) && (PlatformInfo.isDesktop || PlatformInfo.isWeb);
+    width = isLargeLayout ? 150 : 110;
+    height = isLargeLayout ? 200 : 160;
     return Container(
       width: widget.isMobile ? width : width + 5,
       margin: EdgeInsets.only(left: 5, right: 5),
@@ -150,7 +154,7 @@ class _AnimeCardState extends State<AnimeCard> {
                         : width,
                     margin: EdgeInsets.only(bottom: 10, top: widget.isMobile ? 0 : 5),
                     decoration: BoxDecoration(
-                      border: widget.isMobile || Platform.isWindows || Platform.isLinux
+                      border: widget.isMobile || PlatformInfo.isWindows || PlatformInfo.isLinux
                           ? null
                           : isFocused
                           ? Border.all(

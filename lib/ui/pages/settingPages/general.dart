@@ -1,17 +1,18 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/data/preferences.dart';
-import 'package:animestream/core/data/settings.dart';
-import 'package:animestream/core/data/models.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/handler/handler.dart';
-import 'package:animestream/core/anime/providers/sourceManager.dart';
-import 'package:animestream/ui/models/widgets/clickableItem.dart';
-import 'package:animestream/ui/models/widgets/toggleItem.dart';
-import 'package:animestream/ui/pages/settingPages/cache.dart';
-import 'package:animestream/ui/pages/settingPages/common.dart';
-import 'package:animestream/ui/pages/settingPages/plugin.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/data/preferences.dart';
+import 'package:lexstream/core/data/settings.dart';
+import 'package:lexstream/core/data/models.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/handler/handler.dart';
+import 'package:lexstream/core/anime/providers/sourceManager.dart';
+import 'package:lexstream/ui/models/widgets/clickableItem.dart';
+import 'package:lexstream/ui/models/widgets/toggleItem.dart';
+import 'package:lexstream/ui/pages/settingPages/cache.dart';
+import 'package:lexstream/ui/pages/settingPages/common.dart';
+import 'package:lexstream/ui/pages/settingPages/plugin.dart';
 import 'package:flutter/material.dart';
 
 class GeneralSetting extends StatefulWidget {
@@ -103,7 +104,7 @@ class _GeneralSettingState extends State<GeneralSetting> {
                         setState(() {});
                       },
                     ),
-                    if (Platform.isWindows || Platform.isLinux)
+                    if (PlatformInfo.isWindows || PlatformInfo.isLinux)
                       ToggleItem(
                         label: "Enable Discord Rich Presence",
                         value: currentUserSettings?.enableDiscordRichPresence ?? false,

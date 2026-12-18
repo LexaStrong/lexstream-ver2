@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:animestream/core/downloader/downloaderHelper.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/ui/models/snackBar.dart';
+import 'package:lexstream/core/downloader/downloaderHelper.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:flutter/material.dart';
 
 class LogScreen extends StatefulWidget {

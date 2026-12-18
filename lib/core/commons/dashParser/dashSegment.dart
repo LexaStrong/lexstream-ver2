@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:animestream/core/commons/streams/mediaSegment.dart';
+import 'package:lexstream/core/commons/streams/mediaSegment.dart';
 
 class DashSegment implements MediaSegment {
   /// The full resolved URL of the segment

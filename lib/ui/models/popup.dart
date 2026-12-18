@@ -1,6 +1,7 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:flutter/material.dart';
 
 void showPopup({
@@ -10,7 +11,7 @@ void showPopup({
   Color? backgroundColor,
   bool isScrollControlledSheet = false,
 }) {
-  final isDesktop = Platform.isWindows;
+  final isDesktop = PlatformInfo.isWindows;
 
   if (isDesktop) {
     showDialog(

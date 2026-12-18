@@ -1,15 +1,16 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/core/database/handler/handler.dart';
-import 'package:animestream/ui/models/widgets/bottomBar.dart';
-import 'package:animestream/ui/models/widgets/cards.dart';
-import 'package:animestream/ui/models/widgets/cards/animeCard.dart';
-import 'package:animestream/ui/models/widgets/loader.dart';
-import 'package:animestream/ui/models/widgets/navRail.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/core/database/handler/handler.dart';
+import 'package:lexstream/ui/models/widgets/bottomBar.dart';
+import 'package:lexstream/ui/models/widgets/cards.dart';
+import 'package:lexstream/ui/models/widgets/cards/animeCard.dart';
+import 'package:lexstream/ui/models/widgets/loader.dart';
+import 'package:lexstream/ui/models/widgets/navRail.dart';
 import 'package:flutter/material.dart';
 
 class AnimeLists extends StatefulWidget {
@@ -33,7 +34,7 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
   List<AnimeCard> droppedList = [];
   List<UserAnimeList> rawAnimeList = [];
 
-  final railController = AnimeStreamBottomBarController(length: 4);
+  final railController = LexStreamBottomBarController(length: 4);
 
   List<AnimeCard> getSelectedTabView(int tabIndex) {
     switch (tabIndex) {
@@ -243,7 +244,7 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
                       ),
                     ],
                   ),
-                  if (!Platform.isWindows && !Platform.isLinux)
+                  if (!PlatformInfo.isWindows && !PlatformInfo.isLinux)
                     Container(
                       margin: EdgeInsets.only(top: 10),
                       child: TabBar(
@@ -298,14 +299,14 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (Platform.isWindows || Platform.isLinux)
-                          AnimeStreamNavRail(
+                        if (PlatformInfo.isWindows || PlatformInfo.isLinux)
+                          LexStreamNavRail(
                               shouldExpand: true,
                               destinations: [
-                                const AnimeStreamNavDestination(icon: Icons.movie, label: "Watching"),
-                                const AnimeStreamNavDestination(icon: Icons.calendar_month, label: "Planned"),
-                                const AnimeStreamNavDestination(icon: Icons.highlight_off_outlined, label: "Dropped"),
-                                const AnimeStreamNavDestination(icon: Icons.task_alt_rounded, label: "Completed")
+                                const LexStreamNavDestination(icon: Icons.movie, label: "Watching"),
+                                const LexStreamNavDestination(icon: Icons.calendar_month, label: "Planned"),
+                                const LexStreamNavDestination(icon: Icons.highlight_off_outlined, label: "Dropped"),
+                                const LexStreamNavDestination(icon: Icons.task_alt_rounded, label: "Completed")
                               ],
                               controller: railController,
                               initialIndex: 0),
@@ -322,7 +323,7 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
                                 ),
                               )
                             : Expanded(
-                                child: (Platform.isWindows || Platform.isLinux)
+                                child: (PlatformInfo.isWindows || PlatformInfo.isLinux)
                                     ? Container(
                                         margin: EdgeInsets.all(12),
                                         padding: EdgeInsets.only(bottom: 22, top: 5, right: 10, left: 10),
@@ -347,7 +348,7 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
               )
             : Center(
                 child: Container(
-                  child: AnimeStreamLoading(
+                  child: LexStreamLoading(
                     color: appTheme.accentColor,
                   ),
                 ),
@@ -384,8 +385,8 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
         child: GridView.builder(
           shrinkWrap: true,
           gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: Platform.isAndroid ? 140 : 180,
-              mainAxisExtent: Platform.isAndroid ? 220 : 265,
+              maxCrossAxisExtent: PlatformInfo.isMobileLayout(context) ? 140 : 180,
+              mainAxisExtent: PlatformInfo.isMobileLayout(context) ? 220 : 265,
               // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
               childAspectRatio: 120 / 220,
               mainAxisSpacing: 10),

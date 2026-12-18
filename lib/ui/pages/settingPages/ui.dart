@@ -1,18 +1,19 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/data/settings.dart';
-import 'package:animestream/core/data/theme.dart';
-import 'package:animestream/core/data/models.dart';
-import 'package:animestream/ui/models/popup.dart';
-import 'package:animestream/ui/models/widgets/clickableItem.dart';
-import 'package:animestream/ui/models/widgets/slider.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/ui/models/widgets/toggleItem.dart';
-import 'package:animestream/ui/pages/settingPages/common.dart';
-import 'package:animestream/ui/models/providers/appProvider.dart';
-import 'package:animestream/ui/theme/themes.dart';
-import 'package:animestream/ui/theme/types.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/data/settings.dart';
+import 'package:lexstream/core/data/theme.dart';
+import 'package:lexstream/core/data/models.dart';
+import 'package:lexstream/ui/models/popup.dart';
+import 'package:lexstream/ui/models/widgets/clickableItem.dart';
+import 'package:lexstream/ui/models/widgets/slider.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/ui/models/widgets/toggleItem.dart';
+import 'package:lexstream/ui/pages/settingPages/common.dart';
+import 'package:lexstream/ui/models/providers/appProvider.dart';
+import 'package:lexstream/ui/theme/themes.dart';
+import 'package:lexstream/ui/theme/types.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -33,7 +34,7 @@ class _ThemeSettingState extends State<ThemeSetting> {
   }
 
   void getAPILevel() {
-    if (Platform.isAndroid)
+    if (PlatformInfo.isAndroid)
       DeviceInfoPlugin().androidInfo.then((val) => isAboveAndroid12 = (val.version.sdkInt >= 31));
     else
       isAboveAndroid12 = true;
@@ -172,7 +173,7 @@ class _ThemeSettingState extends State<ThemeSetting> {
                               // });
                               await Settings().writeSettings(SettingsModel(amoledBackground: AMOLEDBackgroundEnabled));
                               appTheme = darkMode
-                                  ? AnimeStreamTheme(
+                                  ? LexStreamTheme(
                                       accentColor: thm.theme.accentColor,
                                       backgroundColor:
                                           AMOLEDBackgroundEnabled ? Colors.black : thm.theme.backgroundColor,
@@ -201,7 +202,7 @@ class _ThemeSettingState extends State<ThemeSetting> {
                             value: useOldNavbar,
                             mobileOnly: true,
                           ),
-                          if (Platform.isAndroid && useOldNavbar)
+                          if (PlatformInfo.isAndroid && useOldNavbar)
                             Padding(
                               padding: EdgeInsets.only(top: 10, bottom: 10, left: 10, right: 10),
                               child: _sliderItem("Navbar Transparency", navbarTranslucency,
@@ -290,7 +291,7 @@ class _ThemeSettingState extends State<ThemeSetting> {
           isScrollControlledSheet: true,
           showSheetHandle: true,
           builder: (BuildContext context) => Container(
-            width: Platform.isWindows ? MediaQuery.sizeOf(context).width / 3 : null,
+            width: PlatformInfo.isWindows ? MediaQuery.sizeOf(context).width / 3 : null,
             padding: EdgeInsets.only(
               top: 12,
               left: 20,

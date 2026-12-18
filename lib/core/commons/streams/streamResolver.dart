@@ -1,8 +1,8 @@
-import 'package:animestream/core/anime/providers/models/videoStream.dart';
-import 'package:animestream/core/commons/dashParser/dashParser.dart';
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/hlsParser.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/core/anime/providers/models/videoStream.dart';
+import 'package:lexstream/core/commons/dashParser/dashParser.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/hlsParser.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
 
 /// The downloadable tracks a provider source expands into.
 class ResolvedStreams {

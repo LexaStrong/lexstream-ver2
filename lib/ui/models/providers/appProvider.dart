@@ -1,19 +1,20 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/data/theme.dart';
-import 'package:animestream/ui/theme/themes.dart';
-import 'package:animestream/ui/theme/types.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/data/theme.dart';
+import 'package:lexstream/ui/theme/themes.dart';
+import 'package:lexstream/ui/theme/types.dart';
 import 'package:flutter/material.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:lexstream/core/stubs/window_manager_export.dart';
 
 // Handles app wide settings (themes, plugin sources etc..)
 class AppProvider with ChangeNotifier {
-  AnimeStreamTheme _theme = appTheme;
+  LexStreamTheme _theme = appTheme;
 
   bool _isDark = currentUserSettings?.darkMode ?? false;
 
-  AnimeStreamTheme get theme => _theme;
+  LexStreamTheme get theme => _theme;
 
   bool get isDark => _isDark;
 
@@ -21,7 +22,7 @@ class AppProvider with ChangeNotifier {
 
   bool get isFullScreen => _isFullScreen;
 
-  String _windowTitle = "animestream";
+  String _windowTitle = "LexStream";
 
   String get windowTitle => _windowTitle;
 
@@ -49,12 +50,12 @@ class AppProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  set theme(AnimeStreamTheme selectedTheme) {
+  set theme(LexStreamTheme selectedTheme) {
     _theme = selectedTheme;
 
     final dark = currentUserSettings?.darkMode ?? true;
 
-    appTheme = AnimeStreamTheme(
+    appTheme = LexStreamTheme(
       accentColor: selectedTheme.accentColor,
       //set background color only if dark theme and amoled bg are true, otherwise set respective theme's default bg
       backgroundColor:
@@ -80,7 +81,7 @@ class AppProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void applyTheme(AnimeStreamTheme t) {
+  void applyTheme(LexStreamTheme t) {
     theme = t;
   }
 
@@ -90,7 +91,7 @@ class AppProvider with ChangeNotifier {
     final theme = availableThemes.firstWhere((thm) => thm.id == themeId, orElse: () => availableThemes[0]);
 
     if (dark) {
-      appTheme = AnimeStreamTheme(
+      appTheme = LexStreamTheme(
         accentColor: theme.theme.accentColor,
         backgroundColor: (currentUserSettings?.amoledBackground ?? false) ? Colors.black : theme.theme.backgroundColor,
         backgroundSubColor: theme.theme.backgroundSubColor,
@@ -100,7 +101,7 @@ class AppProvider with ChangeNotifier {
         onAccent: theme.theme.onAccent,
       );
     } else {
-      appTheme = AnimeStreamTheme(
+      appTheme = LexStreamTheme(
         accentColor: theme.lightVariant.accentColor,
         backgroundColor: theme.lightVariant.backgroundColor,
         backgroundSubColor: theme.lightVariant.backgroundSubColor,
@@ -121,7 +122,7 @@ class AppProvider with ChangeNotifier {
 
   /// Set the window mode to fullscreen or windowed
   Future<void> setFullScreen(bool fs) async {
-    if (Platform.isAndroid) return;
+    if (PlatformInfo.isAndroid) return;
     await windowManager.setFullScreen(fs);
     isFullScreen = fs;
   }

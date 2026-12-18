@@ -1,17 +1,17 @@
 //Call the database functions from this!
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/database/anilist/anilist.dart';
-import 'package:animestream/core/database/anilist/login.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/local/local.dart';
-import 'package:animestream/core/database/mal/login.dart';
-import 'package:animestream/core/database/mal/mal.dart';
-import 'package:animestream/core/database/simkl/login.dart';
-import 'package:animestream/core/database/simkl/simkl.dart';
-import 'package:animestream/core/database/types.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/database/anilist/anilist.dart';
+import 'package:lexstream/core/database/anilist/login.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/local/local.dart';
+import 'package:lexstream/core/database/mal/login.dart';
+import 'package:lexstream/core/database/mal/mal.dart';
+import 'package:lexstream/core/database/simkl/login.dart';
+import 'package:lexstream/core/database/simkl/simkl.dart';
+import 'package:lexstream/core/database/types.dart';
 
 class DatabaseHandler extends Database {
   DatabaseHandler({Databases? database}) {

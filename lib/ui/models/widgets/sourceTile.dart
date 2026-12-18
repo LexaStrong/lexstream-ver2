@@ -1,5 +1,5 @@
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:flutter/material.dart';
 
 class SourceTile extends StatefulWidget {

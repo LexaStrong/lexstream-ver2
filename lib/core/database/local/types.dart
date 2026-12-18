@@ -1,7 +1,7 @@
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/types.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/types.dart';
 
 /// A single anime in the local tracker.
 ///

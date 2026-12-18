@@ -1,18 +1,19 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:animestream/core/commons/hlsParser/hlsParser.dart';
-import 'package:animestream/core/commons/streams/streamRef.dart';
+import 'package:lexstream/core/commons/hlsParser/hlsParser.dart';
+import 'package:lexstream/core/commons/streams/streamRef.dart';
 import 'package:collection/collection.dart';
 
-import 'package:animestream/core/downloader/downloadManager.dart';
-import 'package:animestream/core/downloader/downloaderCore.dart';
-import 'package:animestream/core/downloader/downloaderHelper.dart';
-import 'package:animestream/core/downloader/models.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/extensions.dart';
-import 'package:animestream/core/data/downloadHistory.dart';
+import 'package:lexstream/core/downloader/downloadManager.dart';
+import 'package:lexstream/core/downloader/downloaderCore.dart';
+import 'package:lexstream/core/downloader/downloaderHelper.dart';
+import 'package:lexstream/core/downloader/models.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/extensions.dart';
+import 'package:lexstream/core/data/downloadHistory.dart';
 
 enum _DownloadType { stream, video, image, mock }
 
@@ -32,7 +33,7 @@ class Downloader {
   static final Map<int, SendPort> _isolatePorts = {};
 
   /// The max concurrent downloads count
-  static final int MAX_DOWNLOADS_COUNT = Platform.isAndroid ? 2 : 3;
+  static final int MAX_DOWNLOADS_COUNT = PlatformInfo.isAndroid ? 2 : 3;
 
   /// The max batch size per stream (for segments)
   static int MAX_STREAM_BATCH_SIZE = 5;

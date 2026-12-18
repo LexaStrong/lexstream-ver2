@@ -1,16 +1,16 @@
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/values.dart';
-import 'package:animestream/core/database/anilist/mutations.dart';
-import 'package:animestream/core/database/anilist/rateLimiter.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/values.dart';
+import 'package:lexstream/core/database/anilist/mutations.dart';
+import 'package:lexstream/core/database/anilist/rateLimiter.dart';
+import 'package:lexstream/core/network/network.dart';
 
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/commons/utils.dart';
-import 'package:animestream/core/data/secureStorage.dart';
-import 'package:animestream/core/database/anilist/queries.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/types.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/commons/utils.dart';
+import 'package:lexstream/core/data/secureStorage.dart';
+import 'package:lexstream/core/database/anilist/queries.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/types.dart';
 
 class AnilistApiException implements Exception {
   final String message;

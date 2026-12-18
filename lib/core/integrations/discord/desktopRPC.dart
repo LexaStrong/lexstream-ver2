@@ -1,6 +1,6 @@
-import 'package:animestream/core/app/env.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:dart_discord_presence/dart_discord_presence.dart';
+import 'package:lexstream/core/app/env.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/stubs/discord_rpc_export.dart';
 
 class DiscordDesktopRPC {
   final _discord = DiscordRPC();
@@ -9,7 +9,7 @@ class DiscordDesktopRPC {
 
   Future<void> initiateConnection() async {
     try {
-      await _discord.initialize(AnimeStreamEnvironment.discordApplicationId);
+      await _discord.initialize(LexStreamEnvironment.discordApplicationId);
 
       _discord.onError.listen((e) => Logs.app.log(e.message));
 

@@ -1,10 +1,11 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:async';
 import 'dart:io';
 
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/app/update.dart';
-import 'package:animestream/ui/models/snackBar.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/app/update.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -39,7 +40,7 @@ class _UpdateSheetState extends State<UpdateSheet> {
 
   String get _linuxUpdateCommand {
     final tag = "'${widget.data.latestVersion.replaceAll("'", "'\\''")}'";
-    return 'curl -fsSL https://raw.githubusercontent.com/frostnova721/animestream/master/install-linux.sh '
+    return 'curl -fsSL https://raw.githubusercontent.com/LexaStrong/LexStream/master/install-linux.sh '
         '| bash -s -- update --version $tag';
   }
 
@@ -55,7 +56,7 @@ class _UpdateSheetState extends State<UpdateSheet> {
   }
 
   Future<void> downloadAndInstallUpdate() async {
-    if (Platform.isLinux) return;
+    if (PlatformInfo.isLinux) return;
     if (_isUpdating || !mounted) return;
     _isUpdating = true;
     _cancelled = false;
@@ -68,10 +69,10 @@ class _UpdateSheetState extends State<UpdateSheet> {
     bool isCancelled() => _cancelled || !mounted;
 
     try {
-      final extension = Platform.isWindows ? "exe" : "apk";
+      final extension = PlatformInfo.isWindows ? "exe" : "apk";
       final tempPath = await getTemporaryDirectory();
       if (isCancelled()) return;
-      final finalFile = File("${tempPath.path}/animestream_${widget.data.latestVersion}.$extension");
+      final finalFile = File("${tempPath.path}/lexstream_${widget.data.latestVersion}.$extension");
       bool isAlreadyDownloaded = false;
       if (await finalFile.exists()) {
         try {
@@ -93,7 +94,7 @@ class _UpdateSheetState extends State<UpdateSheet> {
             throw HttpException("Update download returned HTTP ${res.statusCode}");
           }
 
-          partFile = File("${tempPath.path}/animestream_${widget.data.latestVersion}.part");
+          partFile = File("${tempPath.path}/lexstream_${widget.data.latestVersion}.part");
           final buffer = partFile.openWrite();
           final completer = Completer<void>();
           _downloadCompleter = completer;
@@ -169,7 +170,7 @@ class _UpdateSheetState extends State<UpdateSheet> {
         final version = (await PackageInfo.fromPlatform()).version;
         if (isCancelled()) return;
         for (final oldVersion in {version, 'v$version'}) {
-          final oldFile = File("${tempPath.path}/animestream_$oldVersion.$extension");
+          final oldFile = File("${tempPath.path}/lexstream_$oldVersion.$extension");
           if (oldFile.path != finalFile.path && await oldFile.exists()) {
             await oldFile.delete();
           }
@@ -182,7 +183,7 @@ class _UpdateSheetState extends State<UpdateSheet> {
       failureMessage = "Could not open the update installer. Please try again.";
       var openRes = await OpenFile.open(finalFile.path);
       if (isCancelled()) return;
-      if (Platform.isAndroid && openRes.type == ResultType.permissionDenied) {
+      if (PlatformInfo.isAndroid && openRes.type == ResultType.permissionDenied) {
         final status = await Permission.requestInstallPackages.request();
         if (isCancelled()) return;
         if (status.isGranted) {
@@ -287,7 +288,7 @@ class _UpdateSheetState extends State<UpdateSheet> {
                   IconButton(
                     onPressed: () async {
                       await launchUrl(
-                        Uri.parse("https://github.com/frostnova721/animestream/releases/latest"),
+                        Uri.parse("https://github.com/LexaStrong/LexStream/releases/latest"),
                         mode: LaunchMode.externalApplication,
                       );
                     },
@@ -323,13 +324,13 @@ class _UpdateSheetState extends State<UpdateSheet> {
                 ],
               ),
             ),
-            if (Platform.isLinux)
+            if (PlatformInfo.isLinux)
               Padding(
                 padding: const EdgeInsets.only(top: 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Copy this command, close animestream, then run it in your terminal to update.", style: style()),
+                    Text("Copy this command, close LexStream, then run it in your terminal to update.", style: style()),
                     const SizedBox(height: 8),
                     SelectableText(_linuxUpdateCommand, style: style()),
                   ],
@@ -344,7 +345,7 @@ class _UpdateSheetState extends State<UpdateSheet> {
                     flex: 3,
                     child: Padding(
                       padding: const EdgeInsets.only(right: 10),
-                      child: Platform.isLinux
+                      child: PlatformInfo.isLinux
                           ? FilledButton.icon(
                               onPressed: () async {
                                 await Clipboard.setData(ClipboardData(text: _linuxUpdateCommand));

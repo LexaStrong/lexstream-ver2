@@ -1,15 +1,15 @@
 import 'dart:convert';
 
-import 'package:animestream/core/anime/providers/providerDetails.dart';
-import 'package:animestream/core/data/providers.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/anime/providers/providerDetails.dart';
+import 'package:lexstream/core/data/providers.dart';
+import 'package:lexstream/core/network/network.dart';
 
 class ProviderManager {
   ProviderManager({Uri? repository})
     : baseUri = repository ?? defaultRepository;
 
   static final defaultRepository = Uri.parse(
-    'https://raw.githubusercontent.com/frostnova721/provins/main/',
+    'https://raw.githubusercontent.com/LexaStrong/provins/main/',
   );
 
   final Uri baseUri;

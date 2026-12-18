@@ -1,8 +1,8 @@
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
-import 'package:animestream/ui/models/playerControllers/videoController.dart';
-import 'package:animestream/ui/models/widgets/player/playerUtils.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/ui/models/playerControllers/videoController.dart';
+import 'package:lexstream/ui/models/widgets/player/playerUtils.dart';
 import 'package:better_player/better_player.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';

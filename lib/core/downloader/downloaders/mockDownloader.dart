@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:animestream/core/downloader/downloaders/baseDownloader.dart';
-import 'package:animestream/core/downloader/models.dart';
+import 'package:lexstream/core/downloader/downloaders/baseDownloader.dart';
+import 'package:lexstream/core/downloader/models.dart';
 
 
 class MockDownloader extends BaseDownloader {

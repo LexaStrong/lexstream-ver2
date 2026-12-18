@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:animestream/core/commons/subtitleParsers/subtitle.dart';
+import 'package:lexstream/core/commons/subtitleParsers/subtitle.dart';
 
 import 'mkv_muxer.dart';
 import 'subtitle_parser.dart';
@@ -107,7 +107,7 @@ abstract class BaseMkvRemuxer {
 
     queue.sort((a, b) => a.dts.compareTo(b.dts));
 
-    int flushUpToDts = 0x7FFFFFFFFFFFFFFF;
+    int flushUpToDts = 0x1FFFFFFFFFFFFF;
     if (hasSeparateAudio && !forceAll) {
       int? maxVideoDts;
       int? maxAudioDts;

@@ -1,10 +1,10 @@
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/mal/login.dart';
-import 'package:animestream/core/database/mal/mal.dart';
-import 'package:animestream/core/database/mal/types.dart';
-import 'package:animestream/core/database/types.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/mal/login.dart';
+import 'package:lexstream/core/database/mal/mal.dart';
+import 'package:lexstream/core/database/mal/types.dart';
+import 'package:lexstream/core/database/types.dart';
+import 'package:lexstream/core/network/network.dart';
 
 class MALMutation extends DatabaseMutation {
   /// Mutates the anime list entry for a given anime [id] with the provided parameters.

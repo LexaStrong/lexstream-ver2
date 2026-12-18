@@ -1,21 +1,25 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/ui/models/providers/infoProvider.dart';
-import 'package:animestream/ui/models/providers/mainNavProvider.dart';
-import 'package:animestream/ui/models/screenType.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/ui/models/providers/infoProvider.dart';
+import 'package:lexstream/ui/models/providers/mainNavProvider.dart';
+import 'package:lexstream/ui/models/screenType.dart';
 import 'package:flutter/material.dart';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/types.dart';
-import 'package:animestream/core/data/watching.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/ui/models/widgets/cards.dart';
-import 'package:animestream/ui/models/widgets/header.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/ui/pages/lists.dart';
-import 'package:animestream/ui/pages/settingPages/common.dart';
-import 'package:animestream/ui/pages/settingPages/stats.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums/loadingState.dart';
+import 'package:lexstream/core/data/onboarding.dart';
+import 'package:lexstream/ui/pages/onboarding.dart';
+import 'package:lexstream/core/commons/types.dart';
+import 'package:lexstream/core/data/watching.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/ui/models/widgets/cards.dart';
+import 'package:lexstream/ui/models/widgets/header.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/ui/pages/lists.dart';
+import 'package:lexstream/ui/pages/settingPages/common.dart';
+import 'package:lexstream/ui/pages/settingPages/stats.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class Home extends StatefulWidget {
@@ -117,6 +121,7 @@ class _HomeState extends State<Home> {
                           if (mounted) setState(() {});
                         },
                       ),
+                      _welcomeBanner(),
                       AnimatedSwitcher(
                         duration: Duration(milliseconds: 400),
                         child: Align(
@@ -137,6 +142,14 @@ class _HomeState extends State<Home> {
                         showRefreshIndication: refreshing,
                         openTo: InfoView.watch,
                       ),
+                      if (widget.mainNavProvider.curatedSuggestions.items.isNotEmpty ||
+                          widget.mainNavProvider.curatedSuggestions.state == LoadingState.loading) ...[
+                        divider(),
+                        _titleAndList(
+                          "Picked For You",
+                          widget.mainNavProvider.curatedSuggestions,
+                        ),
+                      ],
                       divider(),
                       _titleAndList("Aired This Season", widget.mainNavProvider.currentlyAiring),
                       if (widget.mainNavProvider.loggedIn) ...[
@@ -196,8 +209,8 @@ class _HomeState extends State<Home> {
                     child: GridView.builder(
                       padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
                       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                        maxCrossAxisExtent: Platform.isAndroid ? 140 : 180,
-                        mainAxisExtent: Platform.isAndroid ? 220 : 265,
+                        maxCrossAxisExtent: PlatformInfo.isMobileLayout(context) ? 140 : 180,
+                        mainAxisExtent: PlatformInfo.isMobileLayout(context) ? 220 : 265,
                         // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
                         childAspectRatio: 120 / 220,
                         mainAxisSpacing: 10,
@@ -269,6 +282,64 @@ class _HomeState extends State<Home> {
     );
   }
 
+  Widget _welcomeBanner() {
+    final displayName = currentOnboardingProfile?.username.isNotEmpty == true
+        ? currentOnboardingProfile!.username
+        : (storedUserData?.name ?? "LexaStrong");
+    final favGenres = currentOnboardingProfile?.favoriteGenres ?? const [];
+    return Padding(
+      padding: const EdgeInsets.only(left: 20, right: 20, bottom: 14),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Hi, $displayName",
+                  style: TextStyle(
+                    fontFamily: "Poppins",
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: appTheme.textMainColor,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+                if (favGenres.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      "Curated for ${favGenres.take(3).join(' • ')}",
+                      style: TextStyle(
+                        fontFamily: "NunitoSans",
+                        fontSize: 13,
+                        color: appTheme.accentColor,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: "Edit Taste Preferences",
+            onPressed: () async {
+              final updated = await Navigator.of(context).push<bool>(
+                MaterialPageRoute(builder: (_) => const OnboardingPage(isEditing: true)),
+              );
+              if (updated == true && mounted) {
+                setState(() {});
+                widget.mainNavProvider.loadCuratedSuggestions();
+              }
+            },
+            icon: Icon(Icons.tune_rounded, color: appTheme.accentColor),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _accountCard() {
     return Expanded(
       flex: 6,
@@ -301,7 +372,7 @@ class _HomeState extends State<Home> {
                 Padding(
                   padding: EdgeInsets.only(left: 10),
                   child: Text(
-                    storedUserData?.name ?? "User",
+                    storedUserData?.name ?? currentOnboardingProfile?.username ?? "LexaStrong",
                     style: TextStyle(
                       fontFamily: "Poppins",
                       fontSize: 16,
@@ -386,8 +457,8 @@ class _HomeState extends State<Home> {
                           child: GridView.builder(
                             padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
                             gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                              maxCrossAxisExtent: Platform.isAndroid ? 140 : 180,
-                              mainAxisExtent: Platform.isAndroid ? 220 : 260,
+                              maxCrossAxisExtent: PlatformInfo.isMobileLayout(context) ? 140 : 180,
+                              mainAxisExtent: PlatformInfo.isMobileLayout(context) ? 220 : 260,
                               // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
                               childAspectRatio: 120 / 220,
                               mainAxisSpacing: 10,

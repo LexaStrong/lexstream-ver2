@@ -1,13 +1,13 @@
 import 'package:hive/hive.dart';
 
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/commons/enums/hiveEnums.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/local/types.dart';
-import 'package:animestream/core/database/types.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/commons/enums/hiveEnums.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/local/types.dart';
+import 'package:lexstream/core/database/types.dart';
 
 class LocalTracker implements Tracker {
   LocalTracker({Databases? source}) : source = source ?? currentUserSettings?.database ?? Databases.anilist;
@@ -225,7 +225,7 @@ class LocalTracker implements Tracker {
   /// Old entries were CURRENT-only, had a plain string title and only the active database's id.
   static Future<void> _migrateLegacy(Box box) async {
     try {
-      final legacyBox = await Hive.openBox(HiveBox.animestream.boxName);
+      final legacyBox = await Hive.openBox(HiveBox.lexstream.boxName);
       final legacy = legacyBox.get(HiveKey.watching.name);
       if (legacy is! List || legacy.isEmpty) return;
 

@@ -1,6 +1,6 @@
-import 'package:animestream/core/commons/dashParser/dashParser.dart';
-import 'package:animestream/core/commons/hlsParser/hlsParser.dart';
-import 'package:animestream/core/commons/streams/mediaSegment.dart';
+import 'package:lexstream/core/commons/dashParser/dashParser.dart';
+import 'package:lexstream/core/commons/hlsParser/hlsParser.dart';
+import 'package:lexstream/core/commons/streams/mediaSegment.dart';
 
 /// Describes where a single track's segments come from.
 ///

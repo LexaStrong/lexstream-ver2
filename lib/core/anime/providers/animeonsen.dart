@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/data/misc.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/data/misc.dart';
+import 'package:lexstream/core/network/network.dart';
 
 class AnimeOnsen extends AnimeProvider {
   Future<void> checkAndUpdateToken() async {

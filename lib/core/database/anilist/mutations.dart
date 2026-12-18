@@ -1,9 +1,9 @@
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/data/secureStorage.dart';
-import 'package:animestream/core/database/anilist/anilist.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/types.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/data/secureStorage.dart';
+import 'package:lexstream/core/database/anilist/anilist.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/types.dart';
 
 class AnilistMutations extends DatabaseMutation {
   /// Mutates the anime list entry for a given anime [id] with the provided parameters.

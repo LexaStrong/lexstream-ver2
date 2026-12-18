@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
 class HttpRequestInfo {
@@ -29,7 +28,7 @@ class HttpResponse {
 
   dynamic get json {
     if (statusCode < 200 || statusCode >= 300) {
-      throw HttpException('HTTP $statusCode: $body');
+      throw Exception('HTTP $statusCode: $body');
     }
     if (body.trimLeft().startsWith('<')) {
       throw Exception(

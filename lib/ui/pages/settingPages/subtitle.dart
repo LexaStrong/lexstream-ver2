@@ -1,12 +1,13 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/data/preferences.dart';
-import 'package:animestream/core/data/models.dart';
-import 'package:animestream/ui/models/widgets/slider.dart';
-import 'package:animestream/core/data/models/subtitleSettings.dart';
-import 'package:animestream/ui/models/widgets/subtitles/subtitleText.dart';
-import 'package:animestream/ui/models/widgets/toggleItem.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/data/preferences.dart';
+import 'package:lexstream/core/data/models.dart';
+import 'package:lexstream/ui/models/widgets/slider.dart';
+import 'package:lexstream/core/data/models/subtitleSettings.dart';
+import 'package:lexstream/ui/models/widgets/subtitles/subtitleText.dart';
+import 'package:lexstream/ui/models/widgets/toggleItem.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -85,7 +86,7 @@ class _SubtitleSettingPageState extends State<SubtitleSettingPage> {
 
   TextStyle subTextStyle() {
     return TextStyle(
-      fontSize: (Platform.isWindows || Platform.isLinux) ? settings.fontSize * 1.5 : settings.fontSize,
+      fontSize: (PlatformInfo.isWindows || PlatformInfo.isLinux) ? settings.fontSize * 1.5 : settings.fontSize,
       fontFamily: settings.fontFamily ?? "Rubik",
       color: settings.textColor,
       fontWeight: settings.bold ? FontWeight.w700 : FontWeight.w500,

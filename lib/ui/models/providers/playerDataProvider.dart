@@ -1,18 +1,18 @@
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/hlsParser.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
-import 'package:animestream/core/data/preferences.dart';
-import 'package:animestream/core/database/aniskip/aniskip.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/types.dart';
-import 'package:animestream/core/integrations/discord/desktopRPC.dart';
-import 'package:animestream/core/anime/providers/sourceManager.dart';
-import 'package:animestream/ui/models/widgets/player/playerUtils.dart';
-import 'package:animestream/core/data/models/subtitleSettings.dart';
-import 'package:dart_discord_presence/dart_discord_presence.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/hlsParser.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/core/data/preferences.dart';
+import 'package:lexstream/core/database/aniskip/aniskip.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/types.dart';
+import 'package:lexstream/core/integrations/discord/desktopRPC.dart';
+import 'package:lexstream/core/anime/providers/sourceManager.dart';
+import 'package:lexstream/ui/models/widgets/player/playerUtils.dart';
+import 'package:lexstream/core/data/models/subtitleSettings.dart';
+import 'package:lexstream/core/stubs/discord_rpc_export.dart';
 import 'package:flutter/material.dart';
 
 /// Handle the state of player. manages datas like quality, servers etc..

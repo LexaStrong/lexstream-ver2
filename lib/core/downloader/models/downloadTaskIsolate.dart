@@ -1,8 +1,8 @@
 // For isolates
 import 'dart:isolate';
 
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
 
 class DownloadTaskIsolate {
   final String fileName;

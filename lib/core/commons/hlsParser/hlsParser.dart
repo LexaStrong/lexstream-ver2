@@ -1,11 +1,11 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:async';
 
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/hlsMasterPlaylist.dart';
-import 'package:animestream/core/commons/hlsParser/hlsSegment.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/hlsMasterPlaylist.dart';
+import 'package:lexstream/core/commons/hlsParser/hlsSegment.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/core/network/network.dart';
 import 'package:http/http.dart' as http;
 
 class HlsParser {

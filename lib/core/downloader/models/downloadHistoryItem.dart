@@ -1,4 +1,4 @@
-import 'package:animestream/core/downloader/models/common.dart';
+import 'package:lexstream/core/downloader/models/common.dart';
 
 DownloadStatus _getDownloadStatus(String status) => switch (status) {
   "downloading" => DownloadStatus.downloading,

@@ -1,7 +1,7 @@
-import 'package:animestream/ui/models/providers/playerDataProvider.dart';
-import 'package:animestream/ui/models/providers/playerProvider.dart';
+import 'package:lexstream/ui/models/providers/playerDataProvider.dart';
+import 'package:lexstream/ui/models/providers/playerProvider.dart';
 import 'package:flutter/material.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:lexstream/core/stubs/window_manager_export.dart';
 
 class PipUi extends StatelessWidget {
   final PlayerProvider playerProvider;

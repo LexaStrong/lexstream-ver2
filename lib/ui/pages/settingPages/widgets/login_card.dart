@@ -1,4 +1,4 @@
-import 'package:animestream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:flutter/material.dart';
 
 class LoginCard extends StatelessWidget {

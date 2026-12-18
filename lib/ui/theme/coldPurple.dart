@@ -1,4 +1,4 @@
-import 'package:animestream/ui/theme/types.dart';
+import 'package:lexstream/ui/theme/types.dart';
 import 'package:flutter/material.dart';
 
 /// Cold Purple Theme
@@ -10,7 +10,7 @@ class ColdPurple implements ThemeItem {
   bool get dev => false;
 
   @override
-  AnimeStreamTheme get lightVariant => AnimeStreamTheme(
+  LexStreamTheme get lightVariant => LexStreamTheme(
         accentColor: Color(0xff9D8ABF),
         backgroundColor: Colors.white,
         backgroundSubColor: Color.fromARGB(255, 179, 179, 179),
@@ -24,7 +24,7 @@ class ColdPurple implements ThemeItem {
   String get name => "Cold Purple";
 
   @override
-  AnimeStreamTheme get theme => AnimeStreamTheme(
+  LexStreamTheme get theme => LexStreamTheme(
         accentColor: Color(0xff9D8ABF),
         backgroundColor: Color.fromARGB(255, 24, 24, 24),
         backgroundSubColor: const Color.fromARGB(255, 36, 36, 36),

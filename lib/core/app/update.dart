@@ -1,11 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/utils.dart';
-import 'package:animestream/ui/models/bottomSheets/updateSheet.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/utils.dart';
+import 'package:lexstream/ui/models/bottomSheets/updateSheet.dart';
 import 'package:flutter/foundation.dart';
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -48,9 +49,10 @@ class UpdateCheckResult {
 /// v is when the update is parsed from github api.
 /// stage can be beta followed by the iterative number (these are rare and arent present most time)
 Future<UpdateCheckResult?> checkForUpdates() async {
+  if (PlatformInfo.isWeb) return null;
   // print(_checkIfTheNewVersionIsActuallyAnUpgrade("1.6.0-beta1", "1.6.0-beta1"));
   try {
-    final releasesUrl = 'https://api.github.com/repos/frostnova721/animestream/releases';
+    final releasesUrl = 'https://api.github.com/repos/LexaStrong/LexStream/releases';
     final packageInfo = await PackageInfo.fromPlatform();
     final releases = json.decode(await fetch(releasesUrl)) as List<dynamic>;
     final allowPrereleases = currentUserSettings?.receivePreReleases ?? false;
@@ -86,15 +88,15 @@ Future<UpdateCheckResult?> checkForUpdates() async {
     // we can assert not null since we do null check in try statement & the comparison wont occur if theres an issue
     if (triggerSheet || isAnUpgrade) {
       Logs.app.log("<UPDATE-CHECK> UPDATE AVAILABLE!!!");
-      final assetName = Platform.isLinux
+      final assetName = PlatformInfo.isLinux
           ? "linux.zip"
-          : Platform.isAndroid
+          : PlatformInfo.isAndroid
               ? "app-release.apk"
-              : "animestream-x86_64.exe";
+              : "lexstream-x86_64.exe";
       final List<dynamic> asset = releasesRes['assets'].where((item) => item['name'] == assetName).toList();
       if (asset.isEmpty) return null;
       final downloadLink = asset[0]['browser_download_url'];
-      final hash = Platform.isLinux ? (asset[0]['digest'] as String? ?? '') : asset[0]['digest'] as String;
+      final hash = PlatformInfo.isLinux ? (asset[0]['digest'] as String? ?? '') : asset[0]['digest'] as String;
       return UpdateCheckResult(
         latestVersion: latestVersion,
         currentVersion: currentVersion,
@@ -216,7 +218,7 @@ showUpdateSheet(BuildContext context, UpdateCheckResult data, {bool forceTrigger
     return;
   }
 
-  if (Platform.isWindows || Platform.isLinux || await isTv()) {
+  if (PlatformInfo.isWeb || PlatformInfo.isWindows || PlatformInfo.isLinux || await isTv()) {
     return showDialog(
       context: context,
       useRootNavigator: false,

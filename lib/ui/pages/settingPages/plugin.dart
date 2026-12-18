@@ -1,12 +1,12 @@
 import 'dart:convert';
 
-import 'package:animestream/core/anime/providers/providerDetails.dart';
-import 'package:animestream/core/anime/providers/sourceManager.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/data/settings.dart';
-import 'package:animestream/core/data/models/settingsModel.dart';
-import 'package:animestream/core/anime/providers/providerManager.dart';
-import 'package:animestream/ui/models/widgets/loader.dart';
+import 'package:lexstream/core/anime/providers/providerDetails.dart';
+import 'package:lexstream/core/anime/providers/sourceManager.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/data/settings.dart';
+import 'package:lexstream/core/data/models/settingsModel.dart';
+import 'package:lexstream/core/anime/providers/providerManager.dart';
+import 'package:lexstream/ui/models/widgets/loader.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -97,7 +97,7 @@ class _PluginPageState extends State<PluginPage> {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Only install providers you trust. Their scripts run in animestream and can make network requests.',
+                'Only install providers you trust. Their scripts run in LexStream and can make network requests.',
               ),
             ],
           ),
@@ -180,7 +180,7 @@ class _PluginPageState extends State<PluginPage> {
       'Install',
       item.name,
       message:
-          'animestream will run code from this URL.\n\n${repository.providerUrl(item.identifier)}',
+          'LexStream will run code from this URL.\n\n${repository.providerUrl(item.identifier)}',
     ))
       return;
     final source = await repository.fetchProviderCode(item.identifier);
@@ -347,7 +347,7 @@ class _PluginPageState extends State<PluginPage> {
 
   Widget _catalogList(Set<String> ids) {
     if (_loading) {
-      return Center(child: AnimeStreamLoading(color: appTheme.accentColor));
+      return Center(child: LexStreamLoading(color: appTheme.accentColor));
     }
     if (_catalog == null) {
       return Center(

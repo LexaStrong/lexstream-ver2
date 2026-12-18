@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:animestream/core/commons/dashParser/dashManifest.dart';
-import 'package:animestream/core/commons/dashParser/dashSegment.dart';
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
-import 'package:animestream/core/commons/streams/streamRef.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/commons/dashParser/dashManifest.dart';
+import 'package:lexstream/core/commons/dashParser/dashSegment.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/core/commons/streams/streamRef.dart';
+import 'package:lexstream/core/network/network.dart';
 import 'package:xml/xml.dart';
 
 class DashParser {

@@ -1,4 +1,4 @@
-import 'package:animestream/core/network/caching/cache_config.dart';
+import 'package:lexstream/core/network/caching/cache_config.dart';
 
 abstract class CacheConfigStorage {
   Future<CacheConfig?> load();

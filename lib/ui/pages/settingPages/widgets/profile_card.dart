@@ -1,8 +1,8 @@
 import 'dart:ui';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/ui/pages/settingPages/stats.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/ui/pages/settingPages/stats.dart';
 import 'package:flutter/material.dart';
 
 class ProfileCard extends StatelessWidget {

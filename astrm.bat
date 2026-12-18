@@ -11,23 +11,24 @@ if not exist ".env" (
     ) > .env
 )
 
-if "%1" == "pack" (
-     if "%2" == "win" (
-        echo Building windows setup executable.
-        echo Running command: flutter pub run inno_bundle:build --release --build-args="--dart-define-from-file=.env"
-        flutter pub run inno_bundle:build --release --build-args="--dart-define-from-file=.env"
-        exit /b 0
-    )
-    if "%2" == "windows" (
-        echo Building windows setup executable.
-        echo Running command: flutter pub run inno_bundle:build --release --build-args="--dart-define-from-file=.env"
-        flutter pub run inno_bundle:build --release --build-args="--dart-define-from-file=.env"
-        exit /b 0
-    ) else (
-        echo "Only windows packaging is supported at the moment. Please specify 'windows' as the second argument."
-        exit /b 1
-    )
-)
+@REM Windows Inno Setup packaging commented out for future desktop updates:
+@REM if "%1" == "pack" (
+@REM      if "%2" == "win" (
+@REM         echo Building windows setup executable.
+@REM         echo Running command: flutter pub run inno_bundle:build --release --build-args="--dart-define-from-file=.env"
+@REM         flutter pub run inno_bundle:build --release --build-args="--dart-define-from-file=.env"
+@REM         exit /b 0
+@REM     )
+@REM     if "%2" == "windows" (
+@REM         echo Building windows setup executable.
+@REM         echo Running command: flutter pub run inno_bundle:build --release --build-args="--dart-define-from-file=.env"
+@REM         flutter pub run inno_bundle:build --release --build-args="--dart-define-from-file=.env"
+@REM         exit /b 0
+@REM     ) else (
+@REM         echo "Only windows packaging is supported at the moment. Please specify 'windows' as the second argument."
+@REM         exit /b 1
+@REM     )
+@REM )
 
 echo Running command: flutter %* --dart-define-from-file=.env
 

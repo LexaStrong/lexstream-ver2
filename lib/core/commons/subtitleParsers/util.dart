@@ -1,4 +1,4 @@
-import 'package:animestream/core/commons/subtitleParsers/subtitle.dart';
+import 'package:lexstream/core/commons/subtitleParsers/subtitle.dart';
 
 class SubtitleParserUtil {
    static SubtitleAlignment getAlignmentFromNumber(int number) {

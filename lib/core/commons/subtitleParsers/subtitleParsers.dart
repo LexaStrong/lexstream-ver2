@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/commons/subtitleParsers/assParser.dart';
-import 'package:animestream/core/commons/subtitleParsers/srtParser.dart';
-import 'package:animestream/core/commons/subtitleParsers/vttParser.dart';
-import 'package:animestream/core/commons/subtitleParsers/subtitle.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/commons/subtitleParsers/assParser.dart';
+import 'package:lexstream/core/commons/subtitleParsers/srtParser.dart';
+import 'package:lexstream/core/commons/subtitleParsers/vttParser.dart';
+import 'package:lexstream/core/commons/subtitleParsers/subtitle.dart';
+import 'package:lexstream/core/network/network.dart';
 
 class Subtitleparsers {
   Future<List<SubtitleCue>> parseSubs(String source, SubtitleFormat format) async {

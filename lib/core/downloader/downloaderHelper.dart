@@ -1,10 +1,11 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/app/notification.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/app/notification.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
@@ -20,7 +21,7 @@ class DownloaderHelper {
   // Requests for file permission.
   Future<bool> checkAndRequestPermission() async {
     // We have perm to store anywhere in windows n linux ig (not the root-ish paths ofc)
-    if (Platform.isWindows || Platform.isLinux) return true;
+    if (PlatformInfo.isWindows || PlatformInfo.isLinux) return true;
 
     Permission fileAccessPermission;
 
@@ -67,9 +68,9 @@ class DownloaderHelper {
         defDownloadPath = (await getDownloadsDirectory())!.path;
       } catch (err) {
         // Default fallback
-        defDownloadPath = '${Platform.environment['USERPROFILE']}\\Downloads';
+        defDownloadPath = '${PlatformInfo.environment['USERPROFILE']}\\Downloads';
       }
-      return Platform.isWindows ? defDownloadPath : '/storage/emulated/0/Download/animestream';
+      return PlatformInfo.isWindows ? defDownloadPath : '/storage/emulated/0/Download/lexstream';
     }
   }
 
@@ -92,7 +93,7 @@ class DownloaderHelper {
     // split the anime name
     final animeName = fileName.replaceAll(RegExp(r'\s+ep\s*\d+\s*$', caseSensitive: false), '').trim();
 
-    final sp = Platform.pathSeparator;
+    final sp = PlatformInfo.pathSeparator;
 
     // The check was BS since non existing directory cant be selected!
     final directory = Directory("${downPath.path}$sp$animeName");

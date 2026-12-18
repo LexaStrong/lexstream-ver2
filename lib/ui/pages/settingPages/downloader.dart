@@ -1,9 +1,9 @@
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/data/settings.dart';
-import 'package:animestream/core/data/models.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/ui/models/widgets/toggleItem.dart';
-import 'package:animestream/ui/pages/settingPages/common.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/data/settings.dart';
+import 'package:lexstream/core/data/models.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/ui/models/widgets/toggleItem.dart';
+import 'package:lexstream/ui/pages/settingPages/common.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 

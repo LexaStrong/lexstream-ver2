@@ -1,5 +1,5 @@
 //GPT CODE!!!
-import 'package:animestream/core/commons/subtitleParsers/subtitle.dart';
+import 'package:lexstream/core/commons/subtitleParsers/subtitle.dart';
 import 'package:collection/collection.dart';
 
 class VttRipper {

@@ -1,6 +1,6 @@
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/simkl/simkl.dart';
-import 'package:animestream/core/database/types.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/simkl/simkl.dart';
+import 'package:lexstream/core/database/types.dart';
 
 class SimklException implements Exception {
   final String message;

@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:animestream/core/commons/streams/mediaSegment.dart';
+import 'package:lexstream/core/commons/streams/mediaSegment.dart';
 import 'package:encrypt/encrypt.dart';
 import 'package:http/http.dart' as http;
 

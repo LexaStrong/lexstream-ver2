@@ -1,14 +1,14 @@
-import 'package:animestream/core/anime/providers/anikoto.dart';
-import 'package:animestream/core/anime/providers/animegg.dart';
-import 'package:animestream/core/anime/providers/animeonsen.dart';
-import 'package:animestream/core/anime/providers/animepahe.dart';
-import 'package:animestream/core/anime/providers/anizone.dart';
-import 'package:animestream/core/anime/providers/reanime.dart';
-import 'package:animestream/core/anime/providers/providerDetails.dart';
-import 'package:animestream/core/anime/providers/providerManager.dart';
-import 'package:animestream/core/anime/providers/providerPlugin.dart';
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/anime/providers/anikoto.dart';
+import 'package:lexstream/core/anime/providers/animegg.dart';
+import 'package:lexstream/core/anime/providers/animeonsen.dart';
+import 'package:lexstream/core/anime/providers/animepahe.dart';
+import 'package:lexstream/core/anime/providers/anizone.dart';
+import 'package:lexstream/core/anime/providers/reanime.dart';
+import 'package:lexstream/core/anime/providers/providerDetails.dart';
+import 'package:lexstream/core/anime/providers/providerManager.dart';
+import 'package:lexstream/core/anime/providers/providerPlugin.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:flutter/material.dart';
 
 /// This Singleton manages all the sources/providers
@@ -24,9 +24,9 @@ class SourceManager {
   ];
 
   final List<ProviderDetails> inbuiltSources = [
+    "Anikoto",
     "AnimeOnsen",
     "AniZone",
-    "Anikoto",
     "Animegg",
     "ReAnime",
   ]
@@ -127,11 +127,11 @@ class SourceManager {
 }
 
 final Map<String, AnimeProvider> sources = {
+  "anikoto": Anikoto(),
   "animepahe": AnimePahe(),
   "animeonsen": AnimeOnsen(),
   "anizone": AniZone(),
   "animegg": Animegg(),
-  "anikoto": Anikoto(),
   "reanime": ReAnime(),
 };
 

@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:animestream/core/app/values.dart';
+import 'package:lexstream/core/commons/platform_info.dart';
+import 'package:lexstream/core/app/values.dart';
 import 'package:app_links/app_links.dart';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:dynamic_color/dynamic_color.dart';
@@ -11,27 +12,29 @@ import 'package:flutter/services.dart';
 // import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:lexstream/core/stubs/window_manager_export.dart';
 
-import 'package:animestream/core/anime/providers/animeonsen.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/app/version.dart';
-import 'package:animestream/core/data/preferences.dart';
-import 'package:animestream/core/data/settings.dart';
-import 'package:animestream/core/data/theme.dart';
-import 'package:animestream/core/app/notification.dart';
-import 'package:animestream/ui/models/providers/appProvider.dart';
-import 'package:animestream/ui/models/providers/mainNavProvider.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/core/anime/providers/sourceManager.dart';
-import 'package:animestream/ui/models/widgets/appWrapper.dart';
-import 'package:animestream/ui/pages/info.dart';
-import 'package:animestream/ui/pages/mainNav.dart';
-import 'package:animestream/ui/theme/lime.dart';
-import 'package:animestream/ui/theme/themes.dart';
-import 'package:animestream/ui/theme/types.dart';
-import 'package:fvp/fvp.dart' as fvp;
+import 'package:lexstream/core/anime/providers/animeonsen.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/app/version.dart';
+import 'package:lexstream/core/data/onboarding.dart';
+import 'package:lexstream/core/data/preferences.dart';
+import 'package:lexstream/core/data/settings.dart';
+import 'package:lexstream/core/data/theme.dart';
+import 'package:lexstream/core/app/notification.dart';
+import 'package:lexstream/ui/models/providers/appProvider.dart';
+import 'package:lexstream/ui/models/providers/mainNavProvider.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/core/anime/providers/sourceManager.dart';
+import 'package:lexstream/ui/models/widgets/appWrapper.dart';
+import 'package:lexstream/ui/pages/info.dart';
+import 'package:lexstream/ui/pages/mainNav.dart';
+import 'package:lexstream/ui/pages/onboarding.dart';
+import 'package:lexstream/ui/theme/cobaltBlue.dart';
+import 'package:lexstream/ui/theme/themes.dart';
+import 'package:lexstream/ui/theme/types.dart';
+import 'package:lexstream/core/stubs/fvp_export.dart' as fvp;
 
 class _HttpOverrides extends HttpOverrides {
   @override
@@ -47,15 +50,15 @@ void main(List<String> args) async {
     // Initialise app version instance
     AppVersion.init();
 
-    await Hive.initFlutter(!Platform.isAndroid ? "animestream" : null);
+    await Hive.initFlutter(!kIsWeb && !PlatformInfo.isAndroid ? "lexstream" : null);
 
     await loadAndAssignSettings();
 
-    if (!Platform.isAndroid) {
+    if (!kIsWeb && !PlatformInfo.isAndroid) {
       fvp.registerWith(options: {'fastSeek': true});
     }
 
-    if (Platform.isWindows || Platform.isLinux) {
+    if (PlatformInfo.isWindows || PlatformInfo.isLinux) {
       await windowManager.ensureInitialized();
       await windowManager.setTitleBarStyle(TitleBarStyle.hidden, windowButtonVisibility: false);
 
@@ -67,13 +70,17 @@ void main(List<String> args) async {
 
     AnimeOnsen().checkAndUpdateToken();
 
-    NotificationService().init();
+    if (!kIsWeb) {
+      NotificationService().init();
+    }
 
     await SourceManager.instance.loadProviders();
 
-    HttpOverrides.global = _HttpOverrides();
+    if (!kIsWeb) {
+      HttpOverrides.global = _HttpOverrides();
+    }
 
-    runApp(ChangeNotifierProvider(create: (context) => AppProvider(), child: const AnimeStream()));
+    runApp(ChangeNotifierProvider(create: (context) => AppProvider(), child: const LexStream()));
   } catch (err) {
     // These are critical errors, so we force log them
     Logs.app.log(err.toString(), addToBuffer: true);
@@ -95,6 +102,8 @@ Future<void> loadAndAssignSettings() async {
     Logs.app.log("[STARTUP] Loaded user preferences");
   });
 
+  await OnboardingStore.getProfile();
+
   //load and apply theme
   await getTheme().then((themeId) {
     // ignore the themeid limit checks for debug mode
@@ -111,7 +120,7 @@ Future<void> loadAndAssignSettings() async {
 
     if (theme == null) {
       // Set default theme incase of any corruptions/issues n stuff
-      theme = LimeZest();
+      theme = CobaltBlue();
       Logs.app.log("[STARTUP] Failed to apply theme with ID $themeId, Applying default theme");
     }
 
@@ -121,7 +130,7 @@ Future<void> loadAndAssignSettings() async {
           ? Colors.black
           : theme.theme.backgroundColor;
     } else {
-      appTheme = AnimeStreamTheme(
+      appTheme = LexStreamTheme(
         accentColor: theme.lightVariant.accentColor,
         textMainColor: theme.lightVariant.textMainColor,
         textSubColor: theme.lightVariant.textSubColor,
@@ -136,8 +145,8 @@ Future<void> loadAndAssignSettings() async {
   });
 }
 
-class AnimeStream extends StatefulWidget {
-  const AnimeStream({super.key});
+class LexStream extends StatefulWidget {
+  const LexStream({super.key});
 
   static final GlobalKey<ScaffoldMessengerState> snackbarKey = GlobalKey<ScaffoldMessengerState>();
 
@@ -146,31 +155,33 @@ class AnimeStream extends StatefulWidget {
   static final routeObserver = RouteObserver<ModalRoute<void>>();
 
   @override
-  State<AnimeStream> createState() => _AnimeStreamState();
+  State<LexStream> createState() => _LexStreamState();
 }
 
-class _AnimeStreamState extends State<AnimeStream> {
+class _LexStreamState extends State<LexStream> {
   StreamSubscription<Uri>? _sub;
   late AppLinks _appLinks;
 
   @override
   void initState() {
-    listenDeepLinkCall();
+    if (!kIsWeb) {
+      listenDeepLinkCall();
 
-    AwesomeNotifications().setListeners(
-      onActionReceivedMethod: NotificationController.onActionReceivedMethod,
-      onNotificationCreatedMethod: NotificationController.onNotificationCreatedMethod,
-      onNotificationDisplayedMethod: NotificationController.onNotificationDisplayedMethod,
-      onDismissActionReceivedMethod: NotificationController.onDismissActionReceivedMethod,
-    );
+      AwesomeNotifications().setListeners(
+        onActionReceivedMethod: NotificationController.onActionReceivedMethod,
+        onNotificationCreatedMethod: NotificationController.onNotificationCreatedMethod,
+        onNotificationDisplayedMethod: NotificationController.onNotificationDisplayedMethod,
+        onDismissActionReceivedMethod: NotificationController.onDismissActionReceivedMethod,
+      );
 
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge, overlays: [SystemUiOverlay.top]);
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
-        statusBarColor: Colors.black.withValues(alpha: 0.002),
-        systemNavigationBarColor: Colors.black.withValues(alpha: 0.002),
-      ),
-    );
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge, overlays: [SystemUiOverlay.top]);
+      SystemChrome.setSystemUIOverlayStyle(
+        SystemUiOverlayStyle(
+          statusBarColor: Colors.black.withValues(alpha: 0.002),
+          systemNavigationBarColor: Colors.black.withValues(alpha: 0.002),
+        ),
+      );
+    }
 
     // if (currentUserSettings?.enableDiscordPresence ?? false)
     // FlutterDiscordRPC.instance.connect(autoRetry: true, retryDelay: Duration(seconds: 10));
@@ -201,7 +212,7 @@ class _AnimeStreamState extends State<AnimeStream> {
             {
               final id = int.tryParse(uri.queryParameters['id'] ?? "nothing");
               if (id != null) {
-                AnimeStream.navigatorKey.currentState?.push(
+                LexStream.navigatorKey.currentState?.push(
                       MaterialPageRoute(
                         builder: (context) => AppWrapper(firstPage: Info(id: id)),
                       ),
@@ -228,11 +239,11 @@ class _AnimeStreamState extends State<AnimeStream> {
       ),
       child: DynamicColorBuilder(
         builder: (lightScheme, darkScheme) {
-          late AnimeStreamTheme scheme;
+          late LexStreamTheme scheme;
 
           //just checks for dark mode and sets the appTheme variable with suitable theme
           if (currentUserSettings?.darkMode ?? true) {
-            scheme = AnimeStreamTheme(
+            scheme = LexStreamTheme(
               accentColor: darkScheme?.primary ?? appTheme.accentColor,
               backgroundColor: (currentUserSettings?.amoledBackground ?? false)
                   ? Colors.black
@@ -244,7 +255,7 @@ class _AnimeStreamState extends State<AnimeStream> {
               onAccent: darkScheme?.onPrimary ?? appTheme.onAccent,
             );
           } else {
-            scheme = AnimeStreamTheme(
+            scheme = LexStreamTheme(
               accentColor: lightScheme?.primary ?? appTheme.accentColor,
               backgroundColor: lightScheme?.surface ?? appTheme.accentColor,
               backgroundSubColor: lightScheme?.secondaryContainer ?? appTheme.backgroundSubColor,
@@ -265,7 +276,7 @@ class _AnimeStreamState extends State<AnimeStream> {
             //       seedColor: appTheme.accentColor,
             //       brightness: (currentUserSettings?.darkMode ?? true) ? Brightness.dark : Brightness.light),
             // ).colorScheme;
-            // appTheme = AnimeStreamTheme(
+            // appTheme = LexStreamTheme(
             //   accentColor: t.primary,
             //   backgroundColor: t.surface,
             //   backgroundSubColor: t.secondaryContainer,
@@ -279,10 +290,10 @@ class _AnimeStreamState extends State<AnimeStream> {
           final themeProvider = Provider.of<AppProvider>(context);
 
           return MaterialApp(
-            title: 'Animestream',
-            navigatorKey: AnimeStream.navigatorKey,
-            scaffoldMessengerKey: AnimeStream.snackbarKey,
-            navigatorObservers: [AnimeStream.routeObserver],
+            title: 'LexStream',
+            navigatorKey: LexStream.navigatorKey,
+            scaffoldMessengerKey: LexStream.snackbarKey,
+            navigatorObservers: [LexStream.routeObserver],
             theme: ThemeData(
               useMaterial3: true,
               brightness: themeProvider.isDark ? Brightness.dark : Brightness.light,
@@ -295,10 +306,14 @@ class _AnimeStreamState extends State<AnimeStream> {
               ),
               iconTheme: IconThemeData(color: appTheme.textMainColor),
             ),
-            home: ChangeNotifierProvider(
-              create: (context) => MainNavProvider(),
-              child: Platform.isWindows || Platform.isLinux ? AppWrapper(firstPage: MainNavigator()) : MainNavigator(),
-            ),
+            home: !(currentOnboardingProfile?.completed ?? false)
+                ? const OnboardingPage()
+                : ChangeNotifierProvider(
+                    create: (context) => MainNavProvider(),
+                    child: (PlatformInfo.isWindows || PlatformInfo.isLinux)
+                        ? AppWrapper(firstPage: MainNavigator())
+                        : MainNavigator(),
+                  ),
             debugShowCheckedModeBanner: false,
           );
         },

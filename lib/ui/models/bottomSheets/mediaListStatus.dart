@@ -1,11 +1,11 @@
 import 'dart:math';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/utils.dart';
-import 'package:animestream/core/database/handler/syncHandler.dart';
-import 'package:animestream/core/database/local/types.dart';
-import 'package:animestream/ui/models/providers/infoProvider.dart';
-import 'package:animestream/ui/models/snackBar.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/utils.dart';
+import 'package:lexstream/core/database/handler/syncHandler.dart';
+import 'package:lexstream/core/database/local/types.dart';
+import 'package:lexstream/ui/models/providers/infoProvider.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:flutter/material.dart';
 
 class MediaListStatusBottomSheet extends StatefulWidget {

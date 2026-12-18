@@ -1,15 +1,16 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:async';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/data/preferences.dart';
-import 'package:animestream/core/data/models.dart';
-import 'package:animestream/core/database/handler/handler.dart';
-import 'package:animestream/core/database/types.dart';
-import 'package:animestream/ui/models/widgets/cards.dart';
-import 'package:animestream/ui/models/widgets/cards/animeCardExtended.dart';
-import 'package:animestream/ui/models/widgets/header.dart';
-import 'package:animestream/ui/pages/settingPages/common.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/data/preferences.dart';
+import 'package:lexstream/core/data/models.dart';
+import 'package:lexstream/core/database/handler/handler.dart';
+import 'package:lexstream/core/database/types.dart';
+import 'package:lexstream/ui/models/widgets/cards.dart';
+import 'package:lexstream/ui/models/widgets/cards/animeCardExtended.dart';
+import 'package:lexstream/ui/models/widgets/header.dart';
+import 'package:lexstream/ui/pages/settingPages/common.dart';
 import 'package:flutter/material.dart';
 
 class Search extends StatefulWidget {
@@ -176,7 +177,7 @@ class _SearchState extends State<Search> {
                   maxCrossAxisExtent: verticalCards ? 450 : 180,
                   mainAxisExtent: verticalCards
                       ? 150
-                      : Platform.isAndroid
+                      : PlatformInfo.isMobileLayout(context)
                           ? 220
                           : 265,
                   crossAxisSpacing: verticalCards ? 10 : 0,
@@ -209,7 +210,7 @@ class _SearchState extends State<Search> {
                   final id = it.id;
                   return Container(
                     child: Cards.animeCard(id, nativeTitle ? it.title['native'] ?? title : title, image,
-                        rating: it.rating, isAnime: true, isMobile: Platform.isAndroid),
+                        rating: it.rating, isAnime: true, isMobile: PlatformInfo.isMobileLayout(context)),
                   );
                 }
               },

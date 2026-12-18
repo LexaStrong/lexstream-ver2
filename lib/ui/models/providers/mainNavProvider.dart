@@ -1,24 +1,27 @@
+import 'package:flutter/foundation.dart';
+import 'package:lexstream/core/commons/platform_info.dart';
+import 'package:lexstream/core/data/onboarding.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/commons/enums/loadingState.dart';
-import 'package:animestream/core/commons/types.dart';
-import 'package:animestream/core/data/watching.dart';
-import 'package:animestream/core/database/anilist/anilist.dart';
-import 'package:animestream/core/database/anilist/login.dart';
-import 'package:animestream/core/database/anilist/queries.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/core/database/handler/handler.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/ui/models/widgets/cards.dart';
-import 'package:animestream/ui/models/widgets/cards/animeCard.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/commons/enums/loadingState.dart';
+import 'package:lexstream/core/commons/types.dart';
+import 'package:lexstream/core/data/watching.dart';
+import 'package:lexstream/core/database/anilist/anilist.dart';
+import 'package:lexstream/core/database/anilist/login.dart';
+import 'package:lexstream/core/database/anilist/queries.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/core/database/handler/handler.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/ui/models/widgets/cards.dart';
+import 'package:lexstream/ui/models/widgets/cards/animeCard.dart';
 import 'package:flutter/widgets.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MainNavProvider extends ChangeNotifier {
-  bool _isAndroid = Platform.isAndroid;
+  bool _isAndroid = PlatformInfo.isAndroid;
   bool get isAndroid => _isAndroid;
 
   bool _tv = false;
@@ -51,6 +54,7 @@ class MainNavProvider extends ChangeNotifier {
   AnimeListData<HomePageList> _currentlyAiring = AnimeListData(title: "Currently Airing");
   AnimeListData<HomePageList> _recentlyWatched = AnimeListData(title: "Continue Watching");
   AnimeListData<HomePageList> _plannedList = AnimeListData(title: "From Your Planned");
+  AnimeListData<HomePageList> _curatedSuggestions = AnimeListData(title: "Picked For You");
 
   // bool _homePageError = false;
   // bool _homeDataLoaded = false;
@@ -91,6 +95,12 @@ class MainNavProvider extends ChangeNotifier {
   AnimeListData<HomePageList> get plannedList => _plannedList;
   set plannedList(AnimeListData<HomePageList> value) {
     _plannedList = value;
+    notifyListeners();
+  }
+
+  AnimeListData<HomePageList> get curatedSuggestions => _curatedSuggestions;
+  set curatedSuggestions(AnimeListData<HomePageList> value) {
+    _curatedSuggestions = value;
     notifyListeners();
   }
 
@@ -186,6 +196,7 @@ class MainNavProvider extends ChangeNotifier {
 
   /// Checks if the device is connected to internet
   Future<bool> isConnectedToInternet() async {
+    if (kIsWeb) return true;
     try {
       final result = await InternetAddress.lookup('google.com');
       if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
@@ -258,6 +269,7 @@ class MainNavProvider extends ChangeNotifier {
     currentlyAiring.state = LoadingState.loading;
     recentlyWatched.state = LoadingState.loading;
     plannedList.state = LoadingState.loading;
+    loadCuratedSuggestions();
 
     //get all of em data
     final futures = await Future.wait([
@@ -430,6 +442,48 @@ class MainNavProvider extends ChangeNotifier {
       userProfile = null;
     }
     homeRefreshController.refreshCompleted();
+    notifyListeners();
+  }
+
+  /// Fetches personalized anime suggestions from the onboarding profile's favorite genres and top animes.
+  Future<void> loadCuratedSuggestions() async {
+    final profile = currentOnboardingProfile ?? await OnboardingStore.getProfile();
+    if (profile == null || profile.favoriteGenres.isEmpty) {
+      curatedSuggestions.items = [];
+      curatedSuggestions.state = LoadingState.loaded;
+      notifyListeners();
+      return;
+    }
+
+    curatedSuggestions.state = LoadingState.loading;
+    notifyListeners();
+
+    try {
+      final topIds = profile.topAnimes.map((e) => e.id).toSet();
+      final results = await AnilistQueries().advancedSearch(
+        genres: profile.favoriteGenres.take(3).toList(),
+        sort: AnilistSortType.scoreDesc,
+      );
+
+      final filtered = results.where((item) => !topIds.contains(item.id)).toList();
+      final itemsToUse = filtered.isNotEmpty ? filtered : results;
+
+      curatedSuggestions.items = itemsToUse
+          .take(25)
+          .map(
+            (item) => HomePageList(
+              coverImage: item.cover,
+              id: item.id,
+              rating: item.rating,
+              title: item.title,
+            ),
+          )
+          .toList();
+      curatedSuggestions.state = LoadingState.loaded;
+    } catch (e) {
+      Logs.app.log("Error fetching curated suggestions: $e");
+      curatedSuggestions.state = LoadingState.error;
+    }
     notifyListeners();
   }
 }

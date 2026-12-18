@@ -1,6 +1,6 @@
-import 'package:animestream/core/data/models.dart';
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/ui/theme/types.dart';
+import 'package:lexstream/core/data/models.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/ui/theme/types.dart';
 // import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 //saved anilist data
@@ -13,6 +13,6 @@ SettingsModel? currentUserSettings;
 UserPreferencesModel? userPreferences;
 
 //saved theme
-late AnimeStreamTheme appTheme;
+late LexStreamTheme appTheme;
 
 late String animeOnsenToken;

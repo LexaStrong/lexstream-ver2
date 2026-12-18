@@ -1,4 +1,4 @@
-import 'package:animestream/core/commons/streams/streamRef.dart';
+import 'package:lexstream/core/commons/streams/streamRef.dart';
 
 class AudioStream {
   final String language;

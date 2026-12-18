@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 
-import 'package:animestream/core/anime/providers/providerDetails.dart';
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/commons/utils.dart';
-import 'package:animestream/core/data/animeSpecificPreferenceStore.dart';
-import 'package:animestream/core/data/preferences.dart';
-import 'package:animestream/core/data/models.dart';
-import 'package:animestream/core/data/watching.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/simkl/simkl.dart';
-import 'package:animestream/core/database/handler/handler.dart';
-import 'package:animestream/core/database/types.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/core/anime/providers/sourceManager.dart';
+import 'package:lexstream/core/anime/providers/providerDetails.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/commons/utils.dart';
+import 'package:lexstream/core/data/animeSpecificPreferenceStore.dart';
+import 'package:lexstream/core/data/preferences.dart';
+import 'package:lexstream/core/data/models.dart';
+import 'package:lexstream/core/data/watching.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/simkl/simkl.dart';
+import 'package:lexstream/core/database/handler/handler.dart';
+import 'package:lexstream/core/database/types.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/core/anime/providers/sourceManager.dart';
 
 enum InfoView { info, watch }
 

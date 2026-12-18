@@ -1,11 +1,11 @@
-import 'package:animestream/core/downloader/downloader.dart';
-import 'package:animestream/core/downloader/downloaderHelper.dart';
-import 'package:animestream/core/downloader/models.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
-import 'package:animestream/ui/models/snackBar.dart';
+import 'package:lexstream/core/downloader/downloader.dart';
+import 'package:lexstream/core/downloader/downloaderHelper.dart';
+import 'package:lexstream/core/downloader/models.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:flutter/widgets.dart';
 
 /// Manages and Keeps track of downloads.

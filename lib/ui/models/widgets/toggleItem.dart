@@ -1,7 +1,8 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/ui/pages/settingPages/common.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/ui/pages/settingPages/common.dart';
 import 'package:flutter/material.dart';
 
 class ToggleItem extends StatelessWidget {
@@ -22,7 +23,7 @@ class ToggleItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (mobileOnly && !Platform.isAndroid) return SizedBox.shrink();
+    if (mobileOnly && !PlatformInfo.isAndroid) return SizedBox.shrink();
     return InkWell(
       onTap: onTapFunction,
       child: Container(

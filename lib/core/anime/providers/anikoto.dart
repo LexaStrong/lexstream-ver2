@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:animestream/core/anime/extractors/megaplayCrypto.dart';
-import 'package:animestream/core/anime/extractors/vidtube.dart';
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/logging.dart';
+import 'package:lexstream/core/anime/extractors/megaplayCrypto.dart';
+import 'package:lexstream/core/anime/extractors/vidtube.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/logging.dart';
 import 'package:html/parser.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/network/network.dart';
 
 class Anikoto implements AnimeProvider {
   @override

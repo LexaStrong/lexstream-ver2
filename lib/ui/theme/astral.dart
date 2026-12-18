@@ -1,4 +1,4 @@
-import 'package:animestream/ui/theme/types.dart';
+import 'package:lexstream/ui/theme/types.dart';
 import 'package:flutter/material.dart';
 
 /// Warm charcoal and amber theme with a cream light variant.
@@ -10,7 +10,7 @@ class Astral implements ThemeItem {
   bool get dev => false;
 
   @override
-  AnimeStreamTheme get lightVariant => AnimeStreamTheme(
+  LexStreamTheme get lightVariant => LexStreamTheme(
         accentColor: Color(0xffA34B16),
         backgroundColor: Color(0xffFFF0DA),
         backgroundSubColor: Color(0xffF3D9B8),
@@ -24,7 +24,7 @@ class Astral implements ThemeItem {
   String get name => "Astral";
 
   @override
-  AnimeStreamTheme get theme => AnimeStreamTheme(
+  LexStreamTheme get theme => LexStreamTheme(
         accentColor: Color(0xffFFB454),
         backgroundColor: Color(0xff191411),
         backgroundSubColor: Color(0xff28201A),

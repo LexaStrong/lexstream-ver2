@@ -1,22 +1,23 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
-import 'package:animestream/ui/models/providers/playerDataProvider.dart';
-import 'package:animestream/ui/models/providers/appProvider.dart';
-import 'package:animestream/ui/models/widgets/appWrapper.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/ui/models/providers/playerDataProvider.dart';
+import 'package:lexstream/ui/models/providers/appProvider.dart';
+import 'package:lexstream/ui/models/widgets/appWrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:collection/collection.dart';
 
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/ui/models/playerControllers/videoController.dart';
-import 'package:animestream/ui/models/playerControllers/fvp.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/ui/models/playerControllers/videoController.dart';
+import 'package:lexstream/ui/models/playerControllers/fvp.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:lexstream/core/stubs/window_manager_export.dart';
 
 /// Handle the core player stuff
 class PlayerProvider extends ChangeNotifier {
@@ -38,17 +39,17 @@ class PlayerProvider extends ChangeNotifier {
         pip: false,
         speedingUp: false,
       ) {
-    if (Platform.isAndroid) _initPip();
+    if (PlatformInfo.isAndroid) _initPip();
   }
 
   bool _disposed = false;
 
-  final _channel = MethodChannel('animestream.app/utils');
+  final _channel = MethodChannel('lexstream.app/utils');
 
   @override
   void dispose() {
     _disposed = true;
-    if (Platform.isAndroid) {
+    if (PlatformInfo.isAndroid) {
       _channel.setMethodCallHandler(null);
       setAutoPip(false);
     }
@@ -75,7 +76,7 @@ class PlayerProvider extends ChangeNotifier {
     1.5,
     1.75,
     2,
-    if ((currentUserSettings?.enableSuperSpeeds ?? false) && !Platform.isWindows) ...[4, 5, 8, 10],
+    if ((currentUserSettings?.enableSuperSpeeds ?? false) && !PlatformInfo.isWindows) ...[4, 5, 8, 10],
   ];
 
   int _request = 0;
@@ -193,7 +194,7 @@ class PlayerProvider extends ChangeNotifier {
       final prevAudioTrack = dataProvider.state.currentAudioTrack;
       final preferred = audioTracks.firstWhereOrNull((it) => it.language == prevAudioTrack.language);
       final selected = dubTrack ?? preferred ?? audioTracks.first;
-      if (audioTracks.length > 1 || Platform.isAndroid) await _controller.setAudioTrack(selected);
+      if (audioTracks.length > 1 || PlatformInfo.isAndroid) await _controller.setAudioTrack(selected);
       if (stale()) return;
       dataProvider.updateCurrentAudioTrack(selected);
     }
@@ -243,7 +244,7 @@ class PlayerProvider extends ChangeNotifier {
     if (_state.playerState == playState) return;
     _state = _state.copyWith(playerState: playState);
     handleWakelock();
-    if (Platform.isAndroid) _syncPipPlayState();
+    if (PlatformInfo.isAndroid) _syncPipPlayState();
     notifyListeners();
   }
 
@@ -278,7 +279,7 @@ class PlayerProvider extends ChangeNotifier {
   Future<void> setPip(bool val) async {
     // to kill any accedental speedups
     stopSpeedUp();
-    if (!Platform.isAndroid && !Platform.isWindows && !Platform.isLinux) {
+    if (!PlatformInfo.isAndroid && !PlatformInfo.isWindows && !PlatformInfo.isLinux) {
       Logs.player.log("PiP not supported on this platform.");
     }
     ;
@@ -286,9 +287,9 @@ class PlayerProvider extends ChangeNotifier {
     Logs.player.log("set pip: $val");
     _state = _state.copyWith(pip: val);
 
-    if (Platform.isWindows) {
+    if (PlatformInfo.isWindows) {
       val ? _enablePip() : _disablePip();
-    } else if (Platform.isAndroid) {
+    } else if (PlatformInfo.isAndroid) {
       _channel.invokeMethod("enterPip");
     } else {
       await controller.setPip(true); // doesnt really matter for android since disabling is done by the system
@@ -297,7 +298,7 @@ class PlayerProvider extends ChangeNotifier {
   }
 
   void setAutoPip(bool val) {
-    if (!Platform.isAndroid) return;
+    if (!PlatformInfo.isAndroid) return;
     _channel.invokeMethod("setAutoPip", {"enabled": val && (currentUserSettings?.enablePipOnMinimize ?? false)});
   }
 

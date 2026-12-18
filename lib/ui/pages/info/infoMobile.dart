@@ -1,23 +1,23 @@
-import 'package:animestream/core/downloader/downloadManager.dart';
-import 'package:animestream/ui/models/bottomSheets/batchDownload.dart';
-import 'package:animestream/ui/models/bottomSheets/commentSection.dart';
+import 'package:lexstream/core/downloader/downloadManager.dart';
+import 'package:lexstream/ui/models/bottomSheets/batchDownload.dart';
+import 'package:lexstream/ui/models/bottomSheets/commentSection.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/data/models.dart';
-import 'package:animestream/core/database/types.dart';
-import 'package:animestream/ui/models/bottomSheets/manualSearchSheet.dart';
-import 'package:animestream/ui/models/bottomSheets/mediaListStatus.dart';
-import 'package:animestream/ui/models/bottomSheets/serverSelectionSheet.dart';
-import 'package:animestream/ui/models/providers/infoProvider.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/core/anime/providers/sourceManager.dart';
-import 'package:animestream/ui/models/widgets/cards.dart';
-import 'package:animestream/ui/models/widgets/loader.dart';
-import 'package:animestream/ui/pages/info.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/data/models.dart';
+import 'package:lexstream/core/database/types.dart';
+import 'package:lexstream/ui/models/bottomSheets/manualSearchSheet.dart';
+import 'package:lexstream/ui/models/bottomSheets/mediaListStatus.dart';
+import 'package:lexstream/ui/models/bottomSheets/serverSelectionSheet.dart';
+import 'package:lexstream/ui/models/providers/infoProvider.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/core/anime/providers/sourceManager.dart';
+import 'package:lexstream/ui/models/widgets/cards.dart';
+import 'package:lexstream/ui/models/widgets/loader.dart';
+import 'package:lexstream/ui/pages/info.dart';
 
 class InfoMobile extends StatefulWidget {
   const InfoMobile({super.key});
@@ -186,7 +186,7 @@ class _InfoMobileState extends State<InfoMobile> {
                   ],
                 )
               : Center(
-                  child: AnimeStreamLoading(
+                  child: LexStreamLoading(
                     color: appTheme.accentColor,
                   ),
                 ),

@@ -1,22 +1,22 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:animestream/core/app/env.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/version.dart';
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/app/values.dart';
-import 'package:animestream/core/data/secureStorage.dart';
+import 'package:lexstream/core/app/env.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/version.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/app/values.dart';
+import 'package:lexstream/core/data/secureStorage.dart';
 
-import 'package:animestream/core/database/anilist/types.dart';
-import 'package:animestream/core/database/database.dart';
-import 'package:animestream/core/database/simkl/mutations.dart';
-import 'package:animestream/core/database/simkl/types.dart';
-import 'package:animestream/core/database/types.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
+import 'package:lexstream/core/database/database.dart';
+import 'package:lexstream/core/database/simkl/mutations.dart';
+import 'package:lexstream/core/database/simkl/types.dart';
+import 'package:lexstream/core/database/types.dart';
+import 'package:lexstream/core/network/network.dart';
 
 class Simkl extends Database implements Tracker {
-  static final _appHeader = "app-name=animestream&app-version=${AppVersion.instance.version}";
+  static final _appHeader = "app-name=lexstream&app-version=${AppVersion.instance.version}";
 
   static String imageLink(String url, {bool fanart = false}) =>
       "https://wsrv.nl/?url=https://simkl.in/${fanart ? "fanart" : "posters"}/${url}${fanart ? "_w" : "_ca"}.webp";
@@ -51,7 +51,7 @@ class Simkl extends Database implements Tracker {
 
   Future<List<SimklSearchResult>> search(String query) async {
     final url =
-        "https://api.simkl.com/search/anime?q=$query&client_id=${AnimeStreamEnvironment.simklClientId}&$_appHeader";
+        "https://api.simkl.com/search/anime?q=$query&client_id=${LexStreamEnvironment.simklClientId}&$_appHeader";
     final List<dynamic> res = await fetch(url);
     List<SimklSearchResult> sr = [];
     res.forEach((it) {
@@ -69,7 +69,7 @@ class Simkl extends Database implements Tracker {
 
   Future<SimklInfo> getAnimeInfo(int id, {Duration? cacheDuration = Duration.zero}) async {
     final url =
-        "https://api.simkl.com/anime/$id?extended=full&client_id=${AnimeStreamEnvironment.simklClientId}&$_appHeader";
+        "https://api.simkl.com/anime/$id?extended=full&client_id=${LexStreamEnvironment.simklClientId}&$_appHeader";
     final res = await fetch(url);
     final datafied = SimklInfo.fromJson(res);
     return datafied;
@@ -93,12 +93,12 @@ class Simkl extends Database implements Tracker {
     }
 
     final url =
-        "https://api.simkl.com/sync/watched?extended=counters&client_id=${AnimeStreamEnvironment.simklClientId}&$_appHeader";
+        "https://api.simkl.com/sync/watched?extended=counters&client_id=${LexStreamEnvironment.simklClientId}&$_appHeader";
 
     final headers = {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer $token',
-      'simkl-api-key': AnimeStreamEnvironment.simklClientId,
+      'simkl-api-key': LexStreamEnvironment.simklClientId,
       if (AppValues.defaultClientUserAgent.isNotEmpty) 'User-Agent': AppValues.defaultClientUserAgent,
     };
 

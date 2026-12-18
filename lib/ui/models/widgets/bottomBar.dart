@@ -10,9 +10,9 @@ class BottomBarItem {
   });
 }
 
-class AnimeStreamBottomBar extends StatefulWidget {
+class LexStreamBottomBar extends StatefulWidget {
   final List<BottomBarItem> items;
-  final AnimeStreamBottomBarController controller;
+  final LexStreamBottomBarController controller;
   final double width;
   final double height;
   final double bottomPadding;
@@ -20,7 +20,7 @@ class AnimeStreamBottomBar extends StatefulWidget {
   final double borderRadius;
   final Color accentColor;
 
-  const AnimeStreamBottomBar({
+  const LexStreamBottomBar({
     super.key,
     required this.items,
     required this.controller,
@@ -33,10 +33,10 @@ class AnimeStreamBottomBar extends StatefulWidget {
   });
 
   @override
-  State<AnimeStreamBottomBar> createState() => _AnimeStreamBottomBarState();
+  State<LexStreamBottomBar> createState() => _LexStreamBottomBarState();
 }
 
-class _AnimeStreamBottomBarState extends State<AnimeStreamBottomBar> {
+class _LexStreamBottomBarState extends State<LexStreamBottomBar> {
   @override
   void initState() {
     super.initState();
@@ -147,7 +147,7 @@ class _AnimeStreamBottomBarState extends State<AnimeStreamBottomBar> {
 
 class BottomBarView extends StatefulWidget {
   final List<Widget> children;
-  final AnimeStreamBottomBarController controller;
+  final LexStreamBottomBarController controller;
   const BottomBarView({super.key, required this.children, required this.controller});
 
   @override
@@ -210,7 +210,7 @@ class _BottomBarViewState extends State<BottomBarView> {
   }
 }
 
-class AnimeStreamBottomBarController {
+class LexStreamBottomBarController {
   final int length;
   final List<int> nonViewIndices;
   final int animDuration;
@@ -224,7 +224,7 @@ class AnimeStreamBottomBarController {
     if (!nonViewIndices.contains(index)) currentIndexNotifier.value = index;
   }
 
-  AnimeStreamBottomBarController({
+  LexStreamBottomBarController({
     required this.length,
     this.nonViewIndices = const [],
     this.animDuration = 200,

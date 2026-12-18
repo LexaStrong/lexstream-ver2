@@ -1,7 +1,7 @@
-import 'package:animestream/core/commons/enums/hiveEnums.dart';
+import 'package:lexstream/core/commons/enums/hiveEnums.dart';
 import 'package:hive/hive.dart';
 
-final String _boxName = HiveBox.animestream.boxName;
+final String _boxName = HiveBox.lexstream.boxName;
 
 Future<int> getTheme() async {
   var box = await Hive.openBox(_boxName);

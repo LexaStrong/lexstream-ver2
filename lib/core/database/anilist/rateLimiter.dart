@@ -1,4 +1,4 @@
-import 'package:animestream/core/app/logging.dart';
+import 'package:lexstream/core/app/logging.dart';
 
 class AnilistRateLimiter {
   AnilistRateLimiter._();

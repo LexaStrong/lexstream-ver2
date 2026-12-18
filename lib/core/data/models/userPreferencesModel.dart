@@ -1,5 +1,5 @@
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/data/models/subtitleSettings.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/data/models/subtitleSettings.dart';
 
 class UserPreferencesModel {
   final EpisodeViewModes? episodesViewMode;

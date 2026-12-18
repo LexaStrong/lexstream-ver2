@@ -1,7 +1,8 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/ui/models/widgets/player/desktopControls/desktopControls.dart';
-import 'package:animestream/ui/models/widgets/player/mobileControls/mobileControls.dart';
+import 'package:lexstream/ui/models/widgets/player/desktopControls/desktopControls.dart';
+import 'package:lexstream/ui/models/widgets/player/mobileControls/mobileControls.dart';
 import 'package:flutter/material.dart';
 
 /// A wrapper class for selecting platform-specific controls
@@ -10,7 +11,7 @@ class Controls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Platform.isAndroid || Platform.isIOS
+    return PlatformInfo.isAndroid || PlatformInfo.isIOS
         ? const MobileControls()
         : const DesktopControls();
   }

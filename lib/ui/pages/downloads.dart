@@ -1,21 +1,22 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:animestream/core/downloader/downloadManager.dart';
-import 'package:animestream/core/downloader/models.dart';
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/commons/extensions.dart';
-import 'package:animestream/core/data/downloadHistory.dart';
-import 'package:animestream/ui/models/playerControllers/betterPlayer.dart';
-import 'package:animestream/ui/models/playerControllers/fvp.dart';
-import 'package:animestream/ui/models/providers/playerDataProvider.dart';
-import 'package:animestream/ui/models/providers/playerProvider.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/ui/models/widgets/fileExplorer.dart';
-import 'package:animestream/ui/pages/settingPages/logs.dart';
-import 'package:animestream/ui/pages/watch.dart';
+import 'package:lexstream/core/downloader/downloadManager.dart';
+import 'package:lexstream/core/downloader/models.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/extensions.dart';
+import 'package:lexstream/core/data/downloadHistory.dart';
+import 'package:lexstream/ui/models/playerControllers/betterPlayer.dart';
+import 'package:lexstream/ui/models/playerControllers/fvp.dart';
+import 'package:lexstream/ui/models/providers/playerDataProvider.dart';
+import 'package:lexstream/ui/models/providers/playerProvider.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/ui/models/widgets/fileExplorer.dart';
+import 'package:lexstream/ui/pages/settingPages/logs.dart';
+import 'package:lexstream/ui/pages/watch.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -384,8 +385,8 @@ class _DownloadsPageState extends State<DownloadsPage> with TickerProviderStateM
       floatingSnackBar("File Not Found!");
       return;
     }
-    final controller = Platform.isAndroid ? BetterPlayerWrapper() : FvpWrapper();
-    final fullFilename = filepath.split(Platform.pathSeparator).last;
+    final controller = PlatformInfo.isAndroid ? BetterPlayerWrapper() : FvpWrapper();
+    final fullFilename = filepath.split(PlatformInfo.pathSeparator).last;
     final lastDotIndex = fullFilename.lastIndexOf('.');
     final filename = lastDotIndex != -1 ? fullFilename.substring(0, lastDotIndex) : fullFilename;
     final filenameSplit = filename.split(" EP ");
@@ -398,7 +399,7 @@ class _DownloadsPageState extends State<DownloadsPage> with TickerProviderStateM
     try {
       for (final f in dir.listSync()) {
         if (f is File) {
-          final fName = f.path.split(Platform.pathSeparator).last;
+          final fName = f.path.split(PlatformInfo.pathSeparator).last;
 
           if (fName.startsWith(targetSubPrefix)) {
             subsPath = f.path;

@@ -1,6 +1,6 @@
-import 'package:animestream/core/downloader/downloaderHelper.dart';
-import 'package:animestream/core/downloader/models.dart';
-import 'package:animestream/core/commons/enums/hiveEnums.dart';
+import 'package:lexstream/core/downloader/downloaderHelper.dart';
+import 'package:lexstream/core/downloader/models.dart';
+import 'package:lexstream/core/commons/enums/hiveEnums.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 

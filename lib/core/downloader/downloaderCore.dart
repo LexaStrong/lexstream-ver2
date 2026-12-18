@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:animestream/core/downloader/downloaders/imageDownloader.dart';
-import 'package:animestream/core/downloader/downloaders/mockDownloader.dart';
-import 'package:animestream/core/downloader/downloaders/streamDownloader.dart';
-import 'package:animestream/core/downloader/downloaders/videoDownloader.dart';
-import 'package:animestream/core/downloader/models.dart';
+import 'package:lexstream/core/downloader/downloaders/imageDownloader.dart';
+import 'package:lexstream/core/downloader/downloaders/mockDownloader.dart';
+import 'package:lexstream/core/downloader/downloaders/streamDownloader.dart';
+import 'package:lexstream/core/downloader/downloaders/videoDownloader.dart';
+import 'package:lexstream/core/downloader/models.dart';
 
 // The class handling the core of downloading
 class DownloaderCore {

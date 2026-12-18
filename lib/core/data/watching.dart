@@ -1,12 +1,12 @@
-import "package:animestream/core/app/logging.dart";
-import "package:animestream/core/commons/enums.dart";
-import "package:animestream/core/commons/utils.dart";
-import "package:animestream/core/database/anilist/types.dart";
-import "package:animestream/core/database/handler/handler.dart";
-import "package:animestream/core/database/handler/syncHandler.dart";
-import "package:animestream/core/database/local/local.dart";
-import "package:animestream/core/database/local/types.dart";
-import "package:animestream/core/database/types.dart";
+import "package:lexstream/core/app/logging.dart";
+import "package:lexstream/core/commons/enums.dart";
+import "package:lexstream/core/commons/utils.dart";
+import "package:lexstream/core/database/anilist/types.dart";
+import "package:lexstream/core/database/handler/handler.dart";
+import "package:lexstream/core/database/handler/syncHandler.dart";
+import "package:lexstream/core/database/local/local.dart";
+import "package:lexstream/core/database/local/types.dart";
+import "package:lexstream/core/database/types.dart";
 
 Future<void> storeWatching(
   String title,

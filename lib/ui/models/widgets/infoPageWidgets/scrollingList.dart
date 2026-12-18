@@ -1,7 +1,8 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/database/types.dart';
-import 'package:animestream/ui/models/widgets/cards.dart';
+import 'package:lexstream/core/database/types.dart';
+import 'package:lexstream/ui/models/widgets/cards.dart';
 import 'package:flutter/material.dart';
 
 class ScrollingList {
@@ -76,7 +77,7 @@ class ScrollingList {
               itemBuilder: (context, index) {
                 final it = list[index];
                 return Cards.animeCard(it.id, it.title['english'] ?? it.title['romaji']!, it.cover,
-                    isMobile: !Platform.isWindows, rating: it.rating, subText: it.relationType);
+                    isMobile: !PlatformInfo.isWindows, rating: it.rating, subText: it.relationType);
               },
             ),
           ),

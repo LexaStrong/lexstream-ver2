@@ -1,4 +1,4 @@
-package app.animestream
+package app.lexstream
 
 import android.app.PendingIntent
 import android.app.PictureInPictureParams
@@ -29,7 +29,7 @@ class MainActivity: FlutterActivity() {
     private var autoPip = false
     private var playing = true
 
-    private val pipActionIntent = "app.animestream.PIP_ACTION"
+    private val pipActionIntent = "app.lexstream.PIP_ACTION"
 
     private val pipReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -55,7 +55,7 @@ class MainActivity: FlutterActivity() {
 
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "animestream.app/utils")
+        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "lexstream.app/utils")
         channel.setMethodCallHandler {
                 call, result ->
             when (call.method) {

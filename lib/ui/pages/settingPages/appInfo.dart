@@ -1,10 +1,10 @@
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/app/version.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/ui/models/widgets/contextMenu.dart';
-import 'package:animestream/ui/models/widgets/clickableItem.dart';
-import 'package:animestream/ui/pages/settingPages/common.dart';
-import 'package:animestream/ui/pages/settingPages/logs.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/app/version.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/ui/models/widgets/contextMenu.dart';
+import 'package:lexstream/ui/models/widgets/clickableItem.dart';
+import 'package:lexstream/ui/pages/settingPages/common.dart';
+import 'package:lexstream/ui/pages/settingPages/logs.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -136,7 +136,7 @@ class _AppInfoSettingState extends State<AppInfoSetting> {
         ),
         SizedBox(height: 15),
         Text(
-          "animestream",
+          "LexStream",
           style: TextStyle(
             color: appTheme.textMainColor,
             fontFamily: "Poppins",
@@ -176,7 +176,7 @@ class _AppInfoSettingState extends State<AppInfoSetting> {
         children: [
           ClickableItem(
               onTap: () => launchUrl(
-                    Uri.parse("https://github.com/frostnova721/animestream"),
+                    Uri.parse("https://github.com/LexaStrong/LexStream"),
                     mode: LaunchMode.externalApplication,
                   ),
               label: "GitHub Repository",
@@ -186,7 +186,7 @@ class _AppInfoSettingState extends State<AppInfoSetting> {
           _divider(),
           ClickableItem(
             onTap: () => launchUrl(
-              Uri.parse("https://github.com/frostnova721/animestream/issues"),
+              Uri.parse("https://github.com/LexaStrong/LexStream/issues"),
               mode: LaunchMode.externalApplication,
             ),
             label: "Report an Issue",
@@ -196,7 +196,7 @@ class _AppInfoSettingState extends State<AppInfoSetting> {
           _divider(),
           ClickableItem(
               onTap: () {
-                Clipboard.setData(ClipboardData(text: "https://github.com/frostnova721/animestream"));
+                Clipboard.setData(ClipboardData(text: "https://github.com/LexaStrong/LexStream"));
                 floatingSnackBar("Repository link copied!");
               },
               label: "Share App",
@@ -230,58 +230,6 @@ class _AppInfoSettingState extends State<AppInfoSetting> {
   Widget _footer() {
     return Column(
       children: [
-        Center(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 30.0),
-            child: InkWell(
-              onTap: () {
-                launchUrl(
-                  Uri.parse(
-                    'https://www.buymeacoffee.com/frostnova',
-                  ),
-                 mode: LaunchMode.externalApplication, 
-                );
-              },
-              borderRadius: BorderRadius.circular(15),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFDD00),
-                  borderRadius: BorderRadius.circular(15),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withAlpha(25),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    CachedNetworkImage(
-                      imageUrl: 'https://cdn.buymeacoffee.com/assets/logos/icon-black.png',
-                      height: 24,
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      'Buy me a coffee',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontFamily: "Poppins",
-                        // fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
         Text(
           "Made with ❤️ & Flutter",
           style: TextStyle(

@@ -1,6 +1,6 @@
-import 'package:animestream/core/anime/extractors/type.dart';
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/anime/extractors/type.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/network/network.dart';
 import 'package:html/parser.dart' as html;
 
 class Kwik extends AnimeExtractor {

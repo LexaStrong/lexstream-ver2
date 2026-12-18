@@ -1,4 +1,4 @@
-import 'package:animestream/core/database/database.dart';
+import 'package:lexstream/core/database/database.dart';
 
 class SettingsModel {
   /// Skip duration in seconds for the player [defaults to 10 seconds]

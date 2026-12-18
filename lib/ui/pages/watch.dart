@@ -1,29 +1,30 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:async';
 import 'dart:io';
 
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/logging.dart';
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/data/animeSpecificPreferenceStore.dart';
-import 'package:animestream/core/data/models.dart';
-import 'package:animestream/main.dart';
-import 'package:animestream/ui/models/playerControllers/betterPlayer.dart';
-import 'package:animestream/ui/models/widgets/player/controls.dart';
-import 'package:animestream/ui/models/widgets/player/gestureOverlay.dart';
-import 'package:animestream/ui/models/widgets/subtitles/subViewer.dart';
-import 'package:animestream/core/data/models/subtitleSettings.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/logging.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/data/animeSpecificPreferenceStore.dart';
+import 'package:lexstream/core/data/models.dart';
+import 'package:lexstream/main.dart';
+import 'package:lexstream/ui/models/playerControllers/betterPlayer.dart';
+import 'package:lexstream/ui/models/widgets/player/controls.dart';
+import 'package:lexstream/ui/models/widgets/player/gestureOverlay.dart';
+import 'package:lexstream/ui/models/widgets/subtitles/subViewer.dart';
+import 'package:lexstream/core/data/models/subtitleSettings.dart';
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import 'package:animestream/core/commons/enums.dart';
-import 'package:animestream/core/data/watching.dart';
-import 'package:animestream/ui/models/widgets/player/playerUtils.dart';
-import 'package:animestream/ui/models/providers/playerDataProvider.dart';
-import 'package:animestream/ui/models/providers/playerProvider.dart';
-import 'package:animestream/ui/models/providers/appProvider.dart';
-import 'package:animestream/ui/models/playerControllers/videoController.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/data/watching.dart';
+import 'package:lexstream/ui/models/widgets/player/playerUtils.dart';
+import 'package:lexstream/ui/models/providers/playerDataProvider.dart';
+import 'package:lexstream/ui/models/providers/playerProvider.dart';
+import 'package:lexstream/ui/models/providers/appProvider.dart';
+import 'package:lexstream/ui/models/playerControllers/videoController.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 
 class Watch extends StatefulWidget {
@@ -57,7 +58,7 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
     super.didChangeAppLifecycleState(state);
 
     // only android and ios has the 'paused' state
-    if (state == (Platform.isWindows ? AppLifecycleState.inactive : AppLifecycleState.hidden) &&
+    if (state == (PlatformInfo.isWindows ? AppLifecycleState.inactive : AppLifecycleState.hidden) &&
         (currentUserSettings?.enablePipOnMinimize ?? false)) {
       // context.read<PlayerProvider>().setPip(true);
     }
@@ -71,7 +72,7 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final route = ModalRoute.of(context);
-    if(route != null) AnimeStream.routeObserver.subscribe(this, route);
+    if(route != null) LexStream.routeObserver.subscribe(this, route);
   }
 
   @override
@@ -113,7 +114,7 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
     controller.addListener(_listener);
 
     // Since pip is only for android! (f* IOS)
-    if (Platform.isAndroid) {
+    if (PlatformInfo.isAndroid) {
       try {
         // quirky hack... but we gotta do what we gotta do
         (controller as BetterPlayerWrapper).controller.addEventsListener((ev) {
@@ -130,7 +131,7 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
       } catch (e) {
         Logs.player.log("PiP listener couldnt be added: ${e.toString()}");
       }
-    } else if (Platform.isWindows || Platform.isLinux) {
+    } else if (PlatformInfo.isWindows || PlatformInfo.isLinux) {
       await dataProvider.startRPC();
       await dataProvider.updatePresence();
     }
@@ -222,7 +223,7 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
   // Mutex to avoid multiple skips at once
   bool _isSkippingOpOrEd = false;
 
-  bool get isDesktop => Platform.isWindows || Platform.isLinux;
+  bool get isDesktop => PlatformInfo.isWindows || PlatformInfo.isLinux;
 
   void hideControlsOnTimeout(PlayerDataProvider dp, PlayerProvider pp, {int timeoutSeconds = 5}) {
     if (_controlsTimer == null && (controller.isPlaying ?? false)) {
@@ -591,7 +592,7 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
     _controlsTimer?.cancel();
     _tapTimer?.cancel();
 
-    AnimeStream.routeObserver.unsubscribe(this);
+    LexStream.routeObserver.unsubscribe(this);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

@@ -4,14 +4,17 @@ import 'dart:typed_data';
 
 export 'package:http/http.dart' hide Response, Client, get, post, put, patch, delete, head;
 
-import 'package:animestream/core/app/values.dart';
-import 'package:animestream/core/network/caching/cache_manager.dart';
-import 'package:animestream/core/network/caching/domain/cache_entry.dart';
-import 'package:animestream/core/network/http_response.dart';
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as pkg_http;
+import 'package:lexstream/core/app/values.dart';
+import 'package:lexstream/core/network/caching/cache_manager.dart';
+import 'package:lexstream/core/network/caching/domain/cache_entry.dart';
+import 'package:lexstream/core/network/http_response.dart';
 
 class HTTP {
   HTTP._internal({CacheManager? cacheManager})
-      : _client = HttpClient(),
+      : _client = kIsWeb ? null : HttpClient(),
+        _webClient = kIsWeb ? pkg_http.Client() : null,
         _cache = cacheManager ?? CacheManager();
 
   static HTTP? _instance;
@@ -20,7 +23,8 @@ class HTTP {
     return _instance ??= HTTP._internal(cacheManager: cacheManager);
   }
 
-  final HttpClient _client;
+  final HttpClient? _client;
+  final pkg_http.Client? _webClient;
   final CacheManager? _cache;
 
   String _normalizeBody(String input) {
@@ -86,7 +90,69 @@ class HTTP {
       }
     }
 
-    final req = await _client.openUrl(method, uri);
+    if (kIsWeb) {
+      final webReq = pkg_http.Request(method, uri);
+      headers?.forEach((k, v) {
+        final lower = k.toLowerCase();
+        if (lower != 'user-agent' && lower != 'referer' && lower != 'origin') {
+          webReq.headers[k] = v;
+        }
+      });
+
+      if (body != null) {
+        final contentTypeEntry = headers?.entries.where((e) => e.key.toLowerCase() == 'content-type').firstOrNull;
+        final contentType = contentTypeEntry?.value.toLowerCase() ?? '';
+        if (contentType.contains('application/x-www-form-urlencoded') && body is Map) {
+          webReq.body = Uri(
+            queryParameters: body.map((k, v) => MapEntry(k.toString(), v.toString())),
+          ).query;
+        } else {
+          if (contentTypeEntry == null) {
+            webReq.headers['content-type'] = 'application/json';
+          }
+          webReq.body = body is String ? body : jsonEncode(body);
+        }
+      }
+
+      final streamedRes = await _webClient!.send(webReq).timeout(
+            const Duration(seconds: 30),
+            onTimeout: () => throw Exception('Request timeout'),
+          );
+      final bytes = await streamedRes.stream.toBytes();
+      final resBody = utf8.decode(bytes, allowMalformed: true);
+      final responseHeaders = <String, String>{
+        for (final entry in streamedRes.headers.entries) entry.key.toLowerCase(): entry.value,
+      };
+      final response = HttpResponse(
+        streamedRes.statusCode,
+        resBody,
+        bodyBytes: bytes,
+        reasonPhrase: streamedRes.reasonPhrase,
+        headers: responseHeaders,
+        request: HttpRequestInfo(uri),
+      );
+      if (shouldCache &&
+          _cache != null &&
+          (method == 'GET' || method == 'POST') &&
+          streamedRes.statusCode >= 200 &&
+          streamedRes.statusCode < 300 &&
+          resBody.trim().isNotEmpty) {
+        await _cache.put(
+          key,
+          CacheEntry(
+            key: key,
+            bodyBytes: bytes,
+            etag: responseHeaders['etag'],
+            lastModified: responseHeaders['last-modified'],
+            expiry: DateTime.now().add(cacheDuration!),
+          ),
+          cacheDuration,
+        );
+      }
+      return response;
+    }
+
+    final req = await _client!.openUrl(method, uri);
 
     if (AppValues.defaultClientUserAgent.isNotEmpty &&
         !(headers?.keys.any((k) => k.toLowerCase() == 'user-agent') ?? false)) {

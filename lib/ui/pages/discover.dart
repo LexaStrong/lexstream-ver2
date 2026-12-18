@@ -1,19 +1,20 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:animestream/ui/models/providers/mainNavProvider.dart';
-import 'package:animestream/ui/models/widgets/cards/animeCard.dart';
-import 'package:animestream/ui/models/widgets/infoPageWidgets/scrollingList.dart';
+import 'package:lexstream/ui/models/providers/mainNavProvider.dart';
+import 'package:lexstream/ui/models/widgets/cards/animeCard.dart';
+import 'package:lexstream/ui/models/widgets/infoPageWidgets/scrollingList.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/ui/models/widgets/header.dart';
-import 'package:animestream/ui/pages/genres.dart';
-import 'package:animestream/ui/pages/info.dart';
-import 'package:animestream/ui/pages/news.dart';
-import 'package:animestream/ui/pages/settingPages/common.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/ui/models/widgets/header.dart';
+import 'package:lexstream/ui/pages/genres.dart';
+import 'package:lexstream/ui/pages/info.dart';
+import 'package:lexstream/ui/pages/news.dart';
+import 'package:lexstream/ui/pages/settingPages/common.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class Discover extends StatefulWidget {
@@ -96,7 +97,7 @@ class _DiscoverState extends State<Discover> {
                 children: [
                   Container(
                     // margin: EdgeInsets.only(top: 30),
-                    height: (Platform.isWindows || Platform.isLinux) ? 450 : 370,
+                    height: (PlatformInfo.isWindows || PlatformInfo.isLinux) ? 450 : 370,
                     // width: double.infinity,
                     child: widget.mainNavProvider.trendingList.length > 0
                         ? _trendingAnimesPageView()
@@ -377,7 +378,7 @@ class _DiscoverState extends State<Discover> {
             title,
             style: basicTextStyle("Rubik", 20),
           ),
-          if (Platform.isWindows || Platform.isLinux) ScrollingList.scrollButtons(controller) else SizedBox.shrink()
+          if (PlatformInfo.isWindows || PlatformInfo.isLinux) ScrollingList.scrollButtons(controller) else SizedBox.shrink()
         ],
       ),
     );

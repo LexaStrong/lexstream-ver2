@@ -1,5 +1,5 @@
-name: animestream
-description: "A app made to stream and download anime!"
+name: lexstream
+description: "An app made to stream and download anime!"
 publish_to: "none" #Dont remove this!
 
 version: 1.4.8-beta6+2
@@ -91,14 +91,15 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_launcher_icons: ^0.14.4
-  inno_bundle: ^0.12.0
+  # Commented out for future Windows desktop installer updates:
+  # inno_bundle: ^0.12.0
 
-inno_bundle:
-  id: "59cae0c0-fb9d-11ef-b95e-5f3937b12ea5"
-  publisher: "FrostNova"
-  name: "animestream"
-  languages:
-    - english
+# inno_bundle:
+#   id: "59cae0c0-fb9d-11ef-b95e-5f3937b12ea5"
+#   publisher: "LexaStrong"
+#   name: "LexStream"
+#   languages:
+#     - english
 
 flutter_native_splash:
   android: true

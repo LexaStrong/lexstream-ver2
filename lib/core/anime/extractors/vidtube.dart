@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:animestream/core/anime/extractors/type.dart';
-import 'package:animestream/core/anime/providers/models.dart';
-import 'package:animestream/core/app/logging.dart';
+import 'package:lexstream/core/anime/extractors/type.dart';
+import 'package:lexstream/core/anime/providers/models.dart';
+import 'package:lexstream/core/app/logging.dart';
 import 'package:html/parser.dart';
-import 'package:animestream/core/network/network.dart';
+import 'package:lexstream/core/network/network.dart';
 
 class VidtubeExtractor implements AnimeExtractor {
   @override

@@ -1,5 +1,5 @@
-import 'package:animestream/core/commons/hlsParser/audioStream.dart';
-import 'package:animestream/core/commons/hlsParser/qualityStream.dart';
+import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
+import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
 import 'package:xml/xml.dart';
 
 /// Represents parsed subtitle stream inside DASH manifest

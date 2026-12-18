@@ -1,8 +1,9 @@
+import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:io';
 
-import 'package:animestream/core/app/runtimeDatas.dart';
-import 'package:animestream/core/data/downloadHistory.dart';
-import 'package:animestream/ui/models/snackBar.dart';
+import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/data/downloadHistory.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:flutter/material.dart';
 
 class FileExplorer extends StatefulWidget {
@@ -27,10 +28,10 @@ class _FileExplorerState extends State<FileExplorer> {
     }
   }
 
-  final _rootDir = (currentUserSettings?.downloadPath ?? "/storage/emulated/0/Download/animestream");
+  final _rootDir = (currentUserSettings?.downloadPath ?? "/storage/emulated/0/Download/lexstream");
 
   String _getFileName(String path) {
-    return Platform.isWindows ? path.split("\\").last : path.split("/").last;
+    return PlatformInfo.isWindows ? path.split("\\").last : path.split("/").last;
   }
 
   void _navBack() {
@@ -41,7 +42,7 @@ class _FileExplorerState extends State<FileExplorer> {
 
   bool get _canGoBack => currentDir.path != _rootDir;
   Future<void> _readDir() async {
-    currentDirPathSplit = currentDir.path.split(Platform.isWindows ? "\\" : "/");
+    currentDirPathSplit = currentDir.path.split(PlatformInfo.isWindows ? "\\" : "/");
     setState(() {
       _loadingFiles = true;
     });
@@ -60,7 +61,7 @@ class _FileExplorerState extends State<FileExplorer> {
     );
   }
 
-  Directory currentDir = Directory(currentUserSettings?.downloadPath ?? '/storage/emulated/0/Download/animestream');
+  Directory currentDir = Directory(currentUserSettings?.downloadPath ?? '/storage/emulated/0/Download/lexstream');
 
   List<FileSystemEntity> entities = [];
 

@@ -1,11 +1,11 @@
-import 'package:animestream/core/downloader/downloadManager.dart';
-import 'package:animestream/ui/models/providers/infoProvider.dart';
-import 'package:animestream/ui/models/snackBar.dart';
-import 'package:animestream/ui/models/widgets/contextMenu.dart';
-import 'package:animestream/ui/models/widgets/bottomBar.dart';
-import 'package:animestream/ui/models/widgets/infoPageWidgets/infoSection.dart';
-import 'package:animestream/ui/models/widgets/infoPageWidgets/watchSection.dart';
-import 'package:animestream/ui/models/widgets/navRail.dart';
+import 'package:lexstream/core/downloader/downloadManager.dart';
+import 'package:lexstream/ui/models/providers/infoProvider.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
+import 'package:lexstream/ui/models/widgets/contextMenu.dart';
+import 'package:lexstream/ui/models/widgets/bottomBar.dart';
+import 'package:lexstream/ui/models/widgets/infoPageWidgets/infoSection.dart';
+import 'package:lexstream/ui/models/widgets/infoPageWidgets/watchSection.dart';
+import 'package:lexstream/ui/models/widgets/navRail.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -22,7 +22,7 @@ class _InfoDesktopState extends State<InfoDesktop> {
 
   final pageScrollController = ScrollController();
 
-  final viewController = AnimeStreamBottomBarController(length: 3, nonViewIndices: [0], animDuration: 00);
+  final viewController = LexStreamBottomBarController(length: 3, nonViewIndices: [0], animDuration: 00);
 
   @override
   Widget build(BuildContext context) {
@@ -32,22 +32,22 @@ class _InfoDesktopState extends State<InfoDesktop> {
       body: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AnimeStreamNavRail(
+          LexStreamNavRail(
             controller: viewController,
             shouldExpand: true,
             initialIndex: context.read<InfoProvider>().initialSection == InfoView.info ? 1 : 2,
             destinations: [
-              AnimeStreamNavDestination(
+              LexStreamNavDestination(
                   icon: Icons.arrow_back,
                   label: "Back",
                   onClick: () {
                     Navigator.of(context).pop();
                   }),
-              AnimeStreamNavDestination(
+              LexStreamNavDestination(
                 icon: Icons.info_outline_rounded,
                 label: "Info",
               ),
-              AnimeStreamNavDestination(
+              LexStreamNavDestination(
                 icon: Icons.play_arrow_rounded,
                 label: "Watch",
               ),
