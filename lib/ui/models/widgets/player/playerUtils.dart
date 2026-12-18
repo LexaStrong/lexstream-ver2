@@ -4,9 +4,14 @@ import 'package:lexstream/core/commons/utils.dart';
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 
-Future<BetterPlayerDataSource> dataSourceConfig(String url, {Map<String, String>? headers = null}) async {
+Future<BetterPlayerDataSource> dataSourceConfig(
+  String url, {
+  Map<String, String>? headers = null,
+}) async {
   final format = await _getFormat(url, headers);
-  final isHlsOrDash = format == BetterPlayerVideoFormat.hls || format == BetterPlayerVideoFormat.dash;
+  final isHlsOrDash =
+      format == BetterPlayerVideoFormat.hls ||
+      format == BetterPlayerVideoFormat.dash;
 
   return BetterPlayerDataSource(
     BetterPlayerDataSourceType.network,
@@ -42,9 +47,15 @@ String? _getVideoExtension(String url) {
   return null;
 }
 
-Future<BetterPlayerVideoFormat> _getFormat(String url, Map<String, String>? headers) async {
+Future<BetterPlayerVideoFormat> _getFormat(
+  String url,
+  Map<String, String>? headers,
+) async {
   final lower = url.toLowerCase();
-  if (lower.contains('.mkv') || lower.contains('.mp4') || lower.contains('.webm') || lower.contains('.mov')) {
+  if (lower.contains('.mkv') ||
+      lower.contains('.mp4') ||
+      lower.contains('.webm') ||
+      lower.contains('.mov')) {
     return BetterPlayerVideoFormat.other;
   }
   if (lower.contains('.m3u8') || lower.contains('.m3u')) {
@@ -61,25 +72,22 @@ Future<BetterPlayerVideoFormat> _getFormat(String url, Map<String, String>? head
     final urlPath = Uri.parse(url).path.toLowerCase();
 
     //guessing game
-    if (urlPath.endsWith(".m3u8") || urlPath.endsWith(".m3u")) return BetterPlayerVideoFormat.hls;
-    if (urlPath.endsWith(".mpd") || urlPath.endsWith(".dash")) return BetterPlayerVideoFormat.dash;
+    if (urlPath.endsWith(".m3u8") || urlPath.endsWith(".m3u"))
+      return BetterPlayerVideoFormat.hls;
+    if (urlPath.endsWith(".mpd") || urlPath.endsWith(".dash"))
+      return BetterPlayerVideoFormat.dash;
     return BetterPlayerVideoFormat.other;
-
   } else if (mime.contains("mpegurl") || mime.contains("mp2t")) {
     return BetterPlayerVideoFormat.hls;
-
   } else if (mime.contains("dash")) {
     return BetterPlayerVideoFormat.dash;
-    
   } else {
     return BetterPlayerVideoFormat.other;
   }
 }
 
 class PlayerLoadingWidget extends StatelessWidget {
-  const PlayerLoadingWidget({
-    super.key,
-  });
+  const PlayerLoadingWidget({super.key});
 
   // Why not have some fun :)
   final messages = const [
@@ -103,16 +111,21 @@ class PlayerLoadingWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-              height: 200,
-              width: 200,
-              child: Image.asset(
-                "lib/assets/icons/logo_foreground.png",
-                opacity: AlwaysStoppedAnimation(0.6),
-              )),
+            height: 200,
+            width: 200,
+            child: Image.asset(
+              "lib/assets/icons/logo_foreground.png",
+              opacity: AlwaysStoppedAnimation(0.6),
+            ),
+          ),
           Text(
             messages[Random().nextInt(messages.length)],
-            style: TextStyle(color: Colors.grey, fontFamily: "Rubik", fontWeight: FontWeight.bold),
-          )
+            style: TextStyle(
+              color: Colors.grey,
+              fontFamily: "Rubik",
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ],
       ),
     );

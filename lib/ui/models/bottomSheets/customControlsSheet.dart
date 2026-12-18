@@ -20,7 +20,8 @@ class CustomControlsBottomSheet extends StatefulWidget {
   });
 
   @override
-  State<CustomControlsBottomSheet> createState() => CustomControls_BottomSheetState();
+  State<CustomControlsBottomSheet> createState() =>
+      CustomControls_BottomSheetState();
 }
 
 class CustomControls_BottomSheetState extends State<CustomControlsBottomSheet> {
@@ -56,28 +57,31 @@ class CustomControls_BottomSheetState extends State<CustomControlsBottomSheet> {
       currentSources = dp.state.streams;
       _isLoading = false;
     } else {
-      await SourceManager.instance.getStreams(dp.selectedSource, dp.epLinks[index].episodeLink,
-          dub: dp.preferDubs, metadata: dp.epLinks[index].metadata, (list, finished) {
-        if (list.length > 0) {
-          if (mounted)
-            setState(() {
-              if (finished) _isLoading = false;
-              currentSources += list;
-            });
-          print("got one!");
-          dp.updateStreams(currentSources);
-          if (list[0].server == dp.state.currentStream.server &&
-              !alreadyCalledaSource &&
-              index != dp.state.currentEpIndex) {
-            dp.updateCurrentStream(
-              list[0],
-            );
-            Navigator.pop(context);
-            alreadyCalledaSource = true;
-            play();
+      await SourceManager.instance.getStreams(
+        dp.selectedSource,
+        dp.epLinks[index].episodeLink,
+        dub: dp.preferDubs,
+        metadata: dp.epLinks[index].metadata,
+        (list, finished) {
+          if (list.length > 0) {
+            if (mounted)
+              setState(() {
+                if (finished) _isLoading = false;
+                currentSources += list;
+              });
+            print("got one!");
+            dp.updateStreams(currentSources);
+            if (list[0].server == dp.state.currentStream.server &&
+                !alreadyCalledaSource &&
+                index != dp.state.currentEpIndex) {
+              dp.updateCurrentStream(list[0]);
+              Navigator.pop(context);
+              alreadyCalledaSource = true;
+              play();
+            }
           }
-        }
-      });
+        },
+      );
     }
   }
 
@@ -107,25 +111,25 @@ class CustomControls_BottomSheetState extends State<CustomControlsBottomSheet> {
           Expanded(
             child: currentSources.length > 0
                 ? _isLoading
-                    ? SingleChildScrollView(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _list(),
-                            Center(
-                              child: Container(
-                                height: 100,
-                                child: Center(
-                                  child: CircularProgressIndicator(
-                                    color: appTheme.accentColor,
+                      ? SingleChildScrollView(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _list(),
+                              Center(
+                                child: Container(
+                                  height: 100,
+                                  child: Center(
+                                    child: CircularProgressIndicator(
+                                      color: appTheme.accentColor,
+                                    ),
                                   ),
                                 ),
                               ),
-                            )
-                          ],
-                        ),
-                      )
-                    : _list()
+                            ],
+                          ),
+                        )
+                      : _list()
                 : Container(
                     height: 100,
                     child: Center(
@@ -195,7 +199,7 @@ class CustomControls_BottomSheetState extends State<CustomControlsBottomSheet> {
                           fontSize: 14,
                           color: Colors.grey[500],
                         ),
-                      )
+                      ),
                   ],
                 ),
                 Padding(

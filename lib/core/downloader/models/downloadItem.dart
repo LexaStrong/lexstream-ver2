@@ -41,7 +41,9 @@ class DownloadItem {
   }
 
   // Again a notifier for status updation on UI
-  final ValueNotifier<DownloadStatus> statusNotifier = ValueNotifier(DownloadStatus.queued);
+  final ValueNotifier<DownloadStatus> statusNotifier = ValueNotifier(
+    DownloadStatus.queued,
+  );
 
   // The Download status
   DownloadStatus get status => statusNotifier.value;

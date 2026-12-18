@@ -36,10 +36,7 @@ class DatabaseAccountCard extends StatelessWidget {
               onLogout: onLogout,
               accountName: name,
             )
-          : LoginCard(
-              onLogin: onLogin,
-              accountName: name,
-            ),
+          : LoginCard(onLogin: onLogin, accountName: name),
     );
   }
 }

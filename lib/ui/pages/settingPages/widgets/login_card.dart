@@ -39,10 +39,7 @@ class LoginCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   "Not logged in",
-                  style: TextStyle(
-                    color: appTheme.textSubColor,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: appTheme.textSubColor, fontSize: 13),
                 ),
               ],
             ),

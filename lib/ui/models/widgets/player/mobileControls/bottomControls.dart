@@ -24,11 +24,14 @@ class BottomControls extends StatelessWidget {
     final dataProvider = context.read<PlayerDataProvider>();
     final playerProvider = context.read<PlayerProvider>();
 
-    final locked = context.select<PlayerDataProvider, bool>((p) => p.state.controlsLocked);
-    // but-. I mean button states
-    final (showSubs, viewMode) = context.select<PlayerProvider, (bool, ViewMode)>(
-      (p) => (p.state.showSubs, p.state.currentViewMode),
+    final locked = context.select<PlayerDataProvider, bool>(
+      (p) => p.state.controlsLocked,
     );
+    // but-. I mean button states
+    final (showSubs, viewMode) = context
+        .select<PlayerProvider, (bool, ViewMode)>(
+          (p) => (p.state.showSubs, p.state.currentViewMode),
+        );
     // final a = dataProvider.state.currentAudioTrack;
     // playerProvider.controller.setAudioTrack(a.url, a.language, a.name);
 
@@ -69,17 +72,29 @@ class BottomControls extends StatelessWidget {
                                     ),
                                   ),
                                   ListView.builder(
-                                    itemCount: dataProvider.state.qualities.length,
+                                    itemCount:
+                                        dataProvider.state.qualities.length,
                                     shrinkWrap: true,
                                     physics: NeverScrollableScrollPhysics(),
                                     itemBuilder: (BuildContext context, index) {
                                       return Container(
-                                        padding: EdgeInsets.only(left: 25, right: 25),
+                                        padding: EdgeInsets.only(
+                                          left: 25,
+                                          right: 25,
+                                        ),
                                         child: ElevatedButton(
                                           onPressed: () async {
                                             // final src = dataProvider.state.qualities[index].url;
-                                            dataProvider.updateCurrentQuality(dataProvider.state.qualities[index]);
-                                            playerProvider.setQuality(dataProvider.state.qualities[index]);
+                                            dataProvider.updateCurrentQuality(
+                                              dataProvider
+                                                  .state
+                                                  .qualities[index],
+                                            );
+                                            playerProvider.setQuality(
+                                              dataProvider
+                                                  .state
+                                                  .qualities[index],
+                                            );
                                             // selectedQuality = dataProvider.state.qualities[index]['quality'] ?? '720';
                                             // dataProvider.updateCurrentQuality(dataProvider.state.qualities[index]);
                                             // playerProvider.playVideo(src,
@@ -89,12 +104,19 @@ class BottomControls extends StatelessWidget {
                                           },
                                           style: ElevatedButton.styleFrom(
                                             shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(10),
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
                                               // side: BorderSide(color: Colors.white)
                                             ),
                                             backgroundColor:
-                                                dataProvider.state.qualities[index].url ==
-                                                    dataProvider.state.currentQuality.url
+                                                dataProvider
+                                                        .state
+                                                        .qualities[index]
+                                                        .url ==
+                                                    dataProvider
+                                                        .state
+                                                        .currentQuality
+                                                        .url
                                                 ? appTheme.accentColor
                                                 : appTheme.backgroundSubColor,
                                           ),
@@ -102,8 +124,14 @@ class BottomControls extends StatelessWidget {
                                             "${dataProvider.state.qualities[index].quality}",
                                             style: TextStyle(
                                               color:
-                                                  dataProvider.state.qualities[index].url ==
-                                                      dataProvider.state.currentQuality.url
+                                                  dataProvider
+                                                          .state
+                                                          .qualities[index]
+                                                          .url ==
+                                                      dataProvider
+                                                          .state
+                                                          .currentQuality
+                                                          .url
                                                   ? appTheme.onAccent
                                                   : appTheme.accentColor,
                                               fontFamily: "Poppins",
@@ -120,7 +148,10 @@ class BottomControls extends StatelessWidget {
                         );
                       },
                       tooltip: "qualities",
-                      icon: Icon(Icons.high_quality_rounded, color: Colors.white),
+                      icon: Icon(
+                        Icons.high_quality_rounded,
+                        color: Colors.white,
+                      ),
                     ),
                     IconButton(
                       onPressed: () {
@@ -143,45 +174,74 @@ class BottomControls extends StatelessWidget {
                           backgroundColor: appTheme.modalSheetBackgroundColor,
                           context: context,
                           builder: (context) => Container(
-                            padding: EdgeInsets.only(left: 20, right: 20, top: 15),
+                            padding: EdgeInsets.only(
+                              left: 20,
+                              right: 20,
+                              top: 15,
+                            ),
                             height: MediaQuery.of(context).size.height - 80,
                             child: Column(
                               children: [
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 20),
-                                  child: Text("Select Episode", style: textStyle().copyWith(fontSize: 23)),
+                                  child: Text(
+                                    "Select Episode",
+                                    style: textStyle().copyWith(fontSize: 23),
+                                  ),
                                 ),
                                 Container(
-                                  height: MediaQuery.of(context).size.height - 150,
+                                  height:
+                                      MediaQuery.of(context).size.height - 150,
                                   child: GridView.builder(
                                     itemCount: dataProvider.epLinks.length,
-                                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 2,
-                                      childAspectRatio: 4,
-                                    ),
+                                    gridDelegate:
+                                        SliverGridDelegateWithFixedCrossAxisCount(
+                                          crossAxisCount: 2,
+                                          childAspectRatio: 4,
+                                        ),
                                     shrinkWrap: true,
-                                    padding: EdgeInsets.only(left: 10, right: 10),
+                                    padding: EdgeInsets.only(
+                                      left: 10,
+                                      right: 10,
+                                    ),
                                     itemBuilder: (context, index) {
                                       return GestureDetector(
                                         onTap: () {
                                           Navigator.pop(context);
-                                          if (index == dataProvider.state.currentEpIndex) return;
-                                          sheet2(index, context, playerProvider, dataProvider);
+                                          if (index ==
+                                              dataProvider.state.currentEpIndex)
+                                            return;
+                                          sheet2(
+                                            index,
+                                            context,
+                                            playerProvider,
+                                            dataProvider,
+                                          );
                                         },
                                         child: Container(
                                           margin: EdgeInsets.all(5),
                                           height: 50,
                                           decoration: BoxDecoration(
-                                            color: index == dataProvider.state.currentEpIndex
+                                            color:
+                                                index ==
+                                                    dataProvider
+                                                        .state
+                                                        .currentEpIndex
                                                 ? appTheme.accentColor
                                                 : appTheme.backgroundSubColor,
-                                            borderRadius: BorderRadius.circular(12),
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
                                           ),
                                           alignment: Alignment.center,
                                           child: Text(
                                             "Episode ${index + 1}",
                                             style: TextStyle(
-                                              color: index == dataProvider.state.currentEpIndex
+                                              color:
+                                                  index ==
+                                                      dataProvider
+                                                          .state
+                                                          .currentEpIndex
                                                   ? appTheme.backgroundColor
                                                   : appTheme.textMainColor,
                                               fontFamily: "Rubik",
@@ -212,7 +272,11 @@ class BottomControls extends StatelessWidget {
                         showDialog(
                           context: context,
                           builder: (context) {
-                            return playBackSpeedDialog(context, playerProvider, dataProvider);
+                            return playBackSpeedDialog(
+                              context,
+                              playerProvider,
+                              dataProvider,
+                            );
                           },
                         );
                       },
@@ -225,14 +289,21 @@ class BottomControls extends StatelessWidget {
                       },
                       onLongPress: () {
                         Navigator.of(context)
-                            .push(MaterialPageRoute(builder: (ctx) => SubtitleSettingPage(fromWatchPage: true)))
+                            .push(
+                              MaterialPageRoute(
+                                builder: (ctx) =>
+                                    SubtitleSettingPage(fromWatchPage: true),
+                              ),
+                            )
                             .then((v) {
                               dataProvider.initSubsettings();
                             });
                       },
                       tooltip: "Subtitles",
                       icon: Icon(
-                        !showSubs ? Icons.subtitles_outlined : Icons.subtitles_rounded,
+                        !showSubs
+                            ? Icons.subtitles_outlined
+                            : Icons.subtitles_rounded,
                         color: Colors.white,
                       ),
                     ),
@@ -246,20 +317,39 @@ class BottomControls extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Padding(
-                                  padding: const EdgeInsets.only(bottom: 20, top: 20),
-                                  child: Text("Audio Track", style: textStyle().copyWith(fontSize: 23)),
+                                  padding: const EdgeInsets.only(
+                                    bottom: 20,
+                                    top: 20,
+                                  ),
+                                  child: Text(
+                                    "Audio Track",
+                                    style: textStyle().copyWith(fontSize: 23),
+                                  ),
                                 ),
                                 ListView.builder(
-                                  itemCount: dataProvider.state.audioTracks.length,
+                                  itemCount:
+                                      dataProvider.state.audioTracks.length,
                                   shrinkWrap: true,
                                   itemBuilder: (BuildContext context, index) {
                                     return Container(
-                                      padding: EdgeInsets.only(left: 25, right: 25),
+                                      padding: EdgeInsets.only(
+                                        left: 25,
+                                        right: 25,
+                                      ),
                                       child: ElevatedButton(
                                         onPressed: () async {
                                           // final src = dataProvider.state.qualities[index].url;
-                                          dataProvider.updateCurrentAudioTrack(dataProvider.state.audioTracks[index]);
-                                          playerProvider.controller.setAudioTrack(dataProvider.state.currentAudioTrack);
+                                          dataProvider.updateCurrentAudioTrack(
+                                            dataProvider
+                                                .state
+                                                .audioTracks[index],
+                                          );
+                                          playerProvider.controller
+                                              .setAudioTrack(
+                                                dataProvider
+                                                    .state
+                                                    .currentAudioTrack,
+                                              );
                                           // selectedQuality = dataProvider.state.qualities[index]['quality'] ?? '720';
                                           // dataProvider.updateCurrentQuality(dataProvider.state.qualities[index]);
                                           // playerProvider.playVideo(src,
@@ -269,12 +359,20 @@ class BottomControls extends StatelessWidget {
                                         },
                                         style: ElevatedButton.styleFrom(
                                           shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(10),
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
                                             // side: BorderSide(color: Colors.white)
                                           ),
                                           backgroundColor:
-                                              dataProvider.state.audioTracks[index].url ==
-                                                  dataProvider.state.currentAudioTrack.url
+                                              dataProvider
+                                                      .state
+                                                      .audioTracks[index]
+                                                      .url ==
+                                                  dataProvider
+                                                      .state
+                                                      .currentAudioTrack
+                                                      .url
                                               ? appTheme.accentColor
                                               : appTheme.backgroundSubColor,
                                         ),
@@ -282,8 +380,14 @@ class BottomControls extends StatelessWidget {
                                           "${dataProvider.state.audioTracks[index].name} (${dataProvider.state.audioTracks[index].language})",
                                           style: TextStyle(
                                             color:
-                                                dataProvider.state.audioTracks[index].url ==
-                                                    dataProvider.state.currentAudioTrack.url
+                                                dataProvider
+                                                        .state
+                                                        .audioTracks[index]
+                                                        .url ==
+                                                    dataProvider
+                                                        .state
+                                                        .currentAudioTrack
+                                                        .url
                                                 ? appTheme.onAccent
                                                 : appTheme.accentColor,
                                             fontFamily: "Poppins",
@@ -325,15 +429,28 @@ class BottomControls extends StatelessWidget {
           );
   }
 
-  void sheet2(int index, BuildContext context, PlayerProvider pp, PlayerDataProvider dp) {
+  void sheet2(
+    int index,
+    BuildContext context,
+    PlayerProvider pp,
+    PlayerDataProvider dp,
+  ) {
     showModalBottomSheet(
       context: context,
       backgroundColor: appTheme.modalSheetBackgroundColor,
-      builder: (context) => CustomControlsBottomSheet(index: index, dataProvider: dp, playerProvider: pp),
+      builder: (context) => CustomControlsBottomSheet(
+        index: index,
+        dataProvider: dp,
+        playerProvider: pp,
+      ),
     );
   }
 
-  Widget playBackSpeedDialog(BuildContext context, PlayerProvider pp, PlayerDataProvider dp) {
+  Widget playBackSpeedDialog(
+    BuildContext context,
+    PlayerProvider pp,
+    PlayerDataProvider dp,
+  ) {
     final playbackSpeeds = pp.playbackSpeeds;
     return Container(
       height: MediaQuery.of(context).size.height / 2,
@@ -346,7 +463,11 @@ class BottomControls extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 10),
               child: Text(
                 "Speed",
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, fontFamily: "Rubik"),
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: "Rubik",
+                ),
               ),
             ),
             Expanded(
@@ -354,40 +475,42 @@ class BottomControls extends StatelessWidget {
                 builder: (context, setState) => Container(
                   // height: 230,
                   width: 250,
-                  child: ListView.builder(
-                    itemCount: playbackSpeeds.length,
-                    itemBuilder: (context, index) {
-                      return Container(
-                        margin: EdgeInsets.only(bottom: 5),
-                        clipBehavior: Clip.hardEdge,
-                        decoration: BoxDecoration(
-                          color: appTheme.backgroundSubColor,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () {
-                              pp.setSpeed(playbackSpeeds[index]);
-                              setState(() {});
-                            },
-                            child: Row(
-                              children: [
-                                Radio<double>(
-                                  value: playbackSpeeds[index],
-                                  groupValue: pp.state.speed,
-                                  onChanged: (val) {
-                                    pp.setSpeed(val ?? 1);
-                                    setState(() {});
-                                  },
-                                ),
-                                Text(playbackSpeeds[index].toString() + "x"),
-                              ],
+                  child: RadioGroup<double>(
+                    groupValue: pp.state.speed,
+                    onChanged: (val) {
+                      pp.setSpeed(val ?? 1);
+                      setState(() {});
+                    },
+                    child: ListView.builder(
+                      itemCount: playbackSpeeds.length,
+                      itemBuilder: (context, index) {
+                        return Container(
+                          margin: EdgeInsets.only(bottom: 5),
+                          clipBehavior: Clip.hardEdge,
+                          decoration: BoxDecoration(
+                            color: appTheme.backgroundSubColor,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Material(
+                            color: Colors.transparent,
+                            child: InkWell(
+                              onTap: () {
+                                pp.setSpeed(playbackSpeeds[index]);
+                                setState(() {});
+                              },
+                              child: Row(
+                                children: [
+                                  Radio<double>(
+                                    value: playbackSpeeds[index],
+                                  ),
+                                  Text(playbackSpeeds[index].toString() + "x"),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),

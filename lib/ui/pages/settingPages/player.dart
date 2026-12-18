@@ -20,8 +20,11 @@ class PlayerSettingState extends State<PlayerSetting> {
   @override
   void initState() {
     if (widget.fromWatchPage) {
-      SystemChrome.setPreferredOrientations(
-          [DeviceOrientation.portraitUp, DeviceOrientation.landscapeRight, DeviceOrientation.landscapeLeft]);
+      SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.landscapeRight,
+        DeviceOrientation.landscapeLeft,
+      ]);
       SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     }
     super.initState();
@@ -105,7 +108,12 @@ class PlayerSettingState extends State<PlayerSetting> {
                                     thumbColor: appTheme.accentColor,
                                     activeTrackColor: appTheme.accentColor,
                                     inactiveTrackColor: appTheme.textSubColor,
-                                    valueIndicatorShape: RoundedSliderValueIndicator(height: 30, width: 35, radius: 5),
+                                    valueIndicatorShape:
+                                        RoundedSliderValueIndicator(
+                                          height: 30,
+                                          width: 35,
+                                          radius: 5,
+                                        ),
                                     valueIndicatorTextStyle: TextStyle(
                                       color: appTheme.backgroundColor,
                                       fontFamily: "NotoSans",
@@ -115,8 +123,12 @@ class PlayerSettingState extends State<PlayerSetting> {
                                     valueIndicatorColor: appTheme.accentColor,
                                     trackHeight: 13,
                                     trackShape: MarginedTrack(),
-                                    thumbShape: RoundedRectangularThumbShape(width: 10, radius: 5),
-                                    activeTickMarkColor: appTheme.backgroundColor,
+                                    thumbShape: RoundedRectangularThumbShape(
+                                      width: 10,
+                                      radius: 5,
+                                    ),
+                                    activeTickMarkColor:
+                                        appTheme.backgroundColor,
                                   ),
                                   child: Slider(
                                     onChanged: (val) {
@@ -125,11 +137,18 @@ class PlayerSettingState extends State<PlayerSetting> {
                                       });
                                     },
                                     onChangeEnd: (val) {
-                                      writeSettings(SettingsModel(skipDuration: skipDurationSliderValue.toInt()));
+                                      writeSettings(
+                                        SettingsModel(
+                                          skipDuration: skipDurationSliderValue
+                                              .toInt(),
+                                        ),
+                                      );
                                     },
                                     value: skipDurationSliderValue,
                                     divisions: 9,
-                                    label: skipDurationSliderValue.round().toString(),
+                                    label: skipDurationSliderValue
+                                        .round()
+                                        .toString(),
                                     max: 50,
                                     min: 5,
                                   ),
@@ -153,7 +172,12 @@ class PlayerSettingState extends State<PlayerSetting> {
                                     thumbColor: appTheme.accentColor,
                                     activeTrackColor: appTheme.accentColor,
                                     inactiveTrackColor: appTheme.textSubColor,
-                                    valueIndicatorShape: RoundedSliderValueIndicator(height: 30, width: 40, radius: 5),
+                                    valueIndicatorShape:
+                                        RoundedSliderValueIndicator(
+                                          height: 30,
+                                          width: 40,
+                                          radius: 5,
+                                        ),
                                     valueIndicatorTextStyle: TextStyle(
                                       color: appTheme.backgroundColor,
                                       fontFamily: "NotoSans",
@@ -162,9 +186,13 @@ class PlayerSettingState extends State<PlayerSetting> {
                                     ),
                                     valueIndicatorColor: appTheme.accentColor,
                                     trackHeight: 13,
-                                    thumbShape: RoundedRectangularThumbShape(width: 10, radius: 5),
+                                    thumbShape: RoundedRectangularThumbShape(
+                                      width: 10,
+                                      radius: 5,
+                                    ),
                                     trackShape: MarginedTrack(),
-                                    activeTickMarkColor: appTheme.backgroundColor,
+                                    activeTickMarkColor:
+                                        appTheme.backgroundColor,
                                   ),
                                   child: Slider(
                                     onChanged: (val) {
@@ -174,11 +202,18 @@ class PlayerSettingState extends State<PlayerSetting> {
                                     },
                                     onChangeEnd: (val) {
                                       writeSettings(
-                                          SettingsModel(megaSkipDuration: megaSkipDurationSliderValue.toInt()));
+                                        SettingsModel(
+                                          megaSkipDuration:
+                                              megaSkipDurationSliderValue
+                                                  .toInt(),
+                                        ),
+                                      );
                                     },
                                     value: megaSkipDurationSliderValue,
                                     divisions: 26,
-                                    label: megaSkipDurationSliderValue.round().toString(),
+                                    label: megaSkipDurationSliderValue
+                                        .round()
+                                        .toString(),
                                     max: 150,
                                     min: 20,
                                   ),
@@ -201,19 +236,29 @@ class PlayerSettingState extends State<PlayerSetting> {
                                   alignment: Alignment.center,
                                   child: SegmentedButton(
                                     style: SegmentedButton.styleFrom(
-                                        backgroundColor: appTheme.backgroundSubColor,
-                                        selectedBackgroundColor: appTheme.accentColor,
-                                        selectedForegroundColor: appTheme.onAccent,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10),
-                                        ),
-                                        side: BorderSide(color: appTheme.textSubColor)),
+                                      backgroundColor:
+                                          appTheme.backgroundSubColor,
+                                      selectedBackgroundColor:
+                                          appTheme.accentColor,
+                                      selectedForegroundColor:
+                                          appTheme.onAccent,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      side: BorderSide(
+                                        color: appTheme.textSubColor,
+                                      ),
+                                    ),
                                     multiSelectionEnabled: false,
                                     showSelectedIcon: false,
                                     onSelectionChanged: (val) {
                                       setState(() {
                                         preferredQuality = val.first;
-                                        writeSettings(SettingsModel(preferredQuality: val.first));
+                                        writeSettings(
+                                          SettingsModel(
+                                            preferredQuality: val.first,
+                                          ),
+                                        );
                                       });
                                     },
                                     segments: [
@@ -230,16 +275,21 @@ class PlayerSettingState extends State<PlayerSetting> {
                           ),
                           InkWell(
                             onTap: () {
-                              Navigator.of(context)
-                                  .push(MaterialPageRoute(builder: (context) => SubtitleSettingPage()));
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (context) => SubtitleSettingPage(),
+                                ),
+                              );
                             },
                             child: item(
                               // padding: EdgeInsets.only(top: 10, bottom: 10),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         "Subtitle settings",
@@ -247,40 +297,56 @@ class PlayerSettingState extends State<PlayerSetting> {
                                       ),
                                       Text(
                                         "customize the subtitles",
-                                        style: textStyle().copyWith(color: appTheme.textSubColor, fontSize: 12),
+                                        style: textStyle().copyWith(
+                                          color: appTheme.textSubColor,
+                                          fontSize: 12,
+                                        ),
                                       ),
                                     ],
                                   ),
-                                  Icon(Icons.arrow_forward_ios_rounded)
+                                  Icon(Icons.arrow_forward_ios_rounded),
                                 ],
                               ),
                             ),
                           ),
                           ToggleItem(
-                              label: "Enable super speeds",
-                              value: enableSuperSpeeds,
-                              description: "Enable extra player speeds",
-                              onTapFunction: () {
-                                enableSuperSpeeds = !enableSuperSpeeds;
-                                writeSettings(SettingsModel(enableSuperSpeeds: enableSuperSpeeds));
-                              }),
-                            ToggleItem(
-                              onTapFunction: () {
-                                doubleTapToSkip = !doubleTapToSkip;
-                                writeSettings(SettingsModel(doubleTapToSkip: doubleTapToSkip));
-                              },
-                              label: "Double tap to seek",
-                              description: "Double tap left/right to jump $skipDuration seconds",
-                              value: doubleTapToSkip,
-                              mobileOnly: true,
-                            ),
+                            label: "Enable super speeds",
+                            value: enableSuperSpeeds,
+                            description: "Enable extra player speeds",
+                            onTapFunction: () {
+                              enableSuperSpeeds = !enableSuperSpeeds;
+                              writeSettings(
+                                SettingsModel(
+                                  enableSuperSpeeds: enableSuperSpeeds,
+                                ),
+                              );
+                            },
+                          ),
+                          ToggleItem(
+                            onTapFunction: () {
+                              doubleTapToSkip = !doubleTapToSkip;
+                              writeSettings(
+                                SettingsModel(doubleTapToSkip: doubleTapToSkip),
+                              );
+                            },
+                            label: "Double tap to seek",
+                            description:
+                                "Double tap left/right to jump $skipDuration seconds",
+                            value: doubleTapToSkip,
+                            mobileOnly: true,
+                          ),
                           ToggleItem(
                             label: "Auto Picture-in-Picture",
-                            description: "Enter PiP automatically when minimized",
+                            description:
+                                "Enter PiP automatically when minimized",
                             value: enablePipOnMinimize,
                             onTapFunction: () {
                               enablePipOnMinimize = !enablePipOnMinimize;
-                              writeSettings(SettingsModel(enablePipOnMinimize: enablePipOnMinimize));
+                              writeSettings(
+                                SettingsModel(
+                                  enablePipOnMinimize: enablePipOnMinimize,
+                                ),
+                              );
                             },
                           ),
                           ToggleItem(
@@ -289,31 +355,43 @@ class PlayerSettingState extends State<PlayerSetting> {
                             value: autoOpEdSkip,
                             onTapFunction: () {
                               autoOpEdSkip = !autoOpEdSkip;
-                              writeSettings(SettingsModel(autoOpEdSkip: autoOpEdSkip));
+                              writeSettings(
+                                SettingsModel(autoOpEdSkip: autoOpEdSkip),
+                              );
                             },
                           ),
                           ToggleItem(
                             onTapFunction: () {
                               enableHoldToSpeedUp = !enableHoldToSpeedUp;
-                              writeSettings(SettingsModel(enableHoldToSpeedUp: enableHoldToSpeedUp));
+                              writeSettings(
+                                SettingsModel(
+                                  enableHoldToSpeedUp: enableHoldToSpeedUp,
+                                ),
+                              );
                             },
                             label: "Hold to Speed Up",
-                            description: "Long press the player to speed up the video",
+                            description:
+                                "Long press the player to speed up the video",
                             value: enableHoldToSpeedUp,
                           ),
                           ToggleItem(
                             onTapFunction: () {
                               enablePlayerGestures = !enablePlayerGestures;
-                              writeSettings(SettingsModel(enablePlayerGestures: enablePlayerGestures));
+                              writeSettings(
+                                SettingsModel(
+                                  enablePlayerGestures: enablePlayerGestures,
+                                ),
+                              );
                             },
                             label: "Player Gestures",
-                            description: "Gestures for brightness & volume controls",
+                            description:
+                                "Gestures for brightness & volume controls",
                             value: enablePlayerGestures,
                             mobileOnly: true,
-                            )
+                          ),
                         ],
                       ),
-                    )
+                    ),
                   ],
                 )
               : Container(),
@@ -347,11 +425,17 @@ class PlayerSettingState extends State<PlayerSetting> {
   @override
   void dispose() {
     if (widget.fromWatchPage) {
-      SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeRight, DeviceOrientation.landscapeLeft]);
+      SystemChrome.setPreferredOrientations([
+        DeviceOrientation.landscapeRight,
+        DeviceOrientation.landscapeLeft,
+      ]);
       SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     } else {
-      SystemChrome.setPreferredOrientations(
-          [DeviceOrientation.portraitUp, DeviceOrientation.landscapeRight, DeviceOrientation.landscapeLeft]);
+      SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.landscapeRight,
+        DeviceOrientation.landscapeLeft,
+      ]);
       SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     }
     super.dispose();

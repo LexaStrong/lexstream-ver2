@@ -53,20 +53,19 @@ class AnimeCardExtended extends StatelessWidget {
         child: InkWell(
           focusColor: appTheme.textSubColor,
           onTap: () async {
-            if (!isAnime) return floatingSnackBar("Mangas/Novels arent supported");
+            if (!isAnime)
+              return floatingSnackBar("Mangas/Novels arent supported");
             if (shouldNavigate)
               Navigator.of(context)
                   .push(
-                MaterialPageRoute(
-                  builder: (context) => Info(
-                    id: id,
-                    initialSection: openTo,
-                  ),
-                ),
-              )
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          Info(id: id, initialSection: openTo),
+                    ),
+                  )
                   .then((val) {
-                if (afterNavigation != null) afterNavigation?.call();
-              });
+                    if (afterNavigation != null) afterNavigation?.call();
+                  });
           },
           child: Container(
             width: customWidth ?? 305,
@@ -82,7 +81,9 @@ class AnimeCardExtended extends StatelessWidget {
                       child: CachedNetworkImage(
                         imageUrl: bannerImageUrl!,
                         errorWidget: (context, url, error) {
-                          return Image.asset("lib/assets/images/broken_heart.png");
+                          return Image.asset(
+                            "lib/assets/images/broken_heart.png",
+                          );
                         },
                         fit: BoxFit.cover,
                         width: double.infinity,
@@ -106,8 +107,10 @@ class AnimeCardExtended extends StatelessWidget {
                           width: 100,
                           height: 130,
                           errorWidget: (context, url, error) {
-                          return Image.asset("lib/assets/images/broken_heart.png");
-                        },
+                            return Image.asset(
+                              "lib/assets/images/broken_heart.png",
+                            );
+                          },
                         ),
                       ),
                       Expanded(
@@ -139,10 +142,14 @@ class AnimeCardExtended extends StatelessWidget {
                                       width: 52,
                                       padding: EdgeInsets.all(5),
                                       decoration: BoxDecoration(
-                                          color: appTheme.accentColor.withValues(alpha: 0.8),
-                                          borderRadius: BorderRadius.circular(10)),
+                                        color: appTheme.accentColor.withValues(
+                                          alpha: 0.8,
+                                        ),
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
                                       child: Row(
-                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
                                         children: [
                                           Icon(
                                             Icons.star,
@@ -151,7 +158,9 @@ class AnimeCardExtended extends StatelessWidget {
                                             size: 15,
                                           ),
                                           Padding(
-                                            padding: const EdgeInsets.only(left: 3),
+                                            padding: const EdgeInsets.only(
+                                              left: 3,
+                                            ),
                                             child: Text(
                                               "$rating",
                                               style: TextStyle(
@@ -169,10 +178,18 @@ class AnimeCardExtended extends StatelessWidget {
                                     ),
                                     // if (totalEpisodes != null || watchedEpisodeCount != null)
                                     Padding(
-                                      padding: const EdgeInsets.only(left: 13, right: 13),
+                                      padding: const EdgeInsets.only(
+                                        left: 13,
+                                        right: 13,
+                                      ),
                                       child: Text(
                                         '•',
-                                        style: TextStyle(fontSize: 17, color: Theme.of(context).colorScheme.secondary),
+                                        style: TextStyle(
+                                          fontSize: 17,
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .secondary,
+                                        ),
                                       ),
                                     ),
                                     Container(
@@ -184,7 +201,9 @@ class AnimeCardExtended extends StatelessWidget {
                                               fontFamily: "NunitoSans",
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold,
-                                              color: Theme.of(context).colorScheme.primary,
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .primary,
                                             ),
                                           ),
                                           Text(
@@ -193,19 +212,21 @@ class AnimeCardExtended extends StatelessWidget {
                                               fontFamily: "NunitoSans",
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold,
-                                              color: Theme.of(context).colorScheme.onSecondaryContainer,
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onSecondaryContainer,
                                             ),
                                           ),
                                         ],
                                       ),
-                                    )
+                                    ),
                                   ],
                                 ),
                               ),
                             ],
                           ),
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),

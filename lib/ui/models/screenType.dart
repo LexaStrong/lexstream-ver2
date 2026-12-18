@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum ScreenType {
-  small,
-  medium,
-  expanded,
-  large,
-}
+enum ScreenType { small, medium, expanded, large }
 
 extension ScreenTypeExtension on BuildContext {
   double get width => MediaQuery.of(this).size.width;
@@ -22,4 +17,4 @@ extension ScreenTypeExtension on BuildContext {
         return ScreenType.large;
     }
   }
-} 
+}

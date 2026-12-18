@@ -22,7 +22,11 @@ class ProfileCard extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         if (userModal != null && userModal!.id != -1) {
-          Navigator.of(context).push(MaterialPageRoute(builder: (context) => UserStats(userModal: userModal!)));
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => UserStats(userModal: userModal!),
+            ),
+          );
         }
       },
       child: ClipRRect(
@@ -40,7 +44,9 @@ class ProfileCard extends StatelessWidget {
                   image: DecorationImage(
                     image: userModal?.banner != null
                         ? NetworkImage(userModal!.banner!)
-                        : const AssetImage('lib/assets/images/profile_banner.jpg') as ImageProvider,
+                        : const AssetImage(
+                            'lib/assets/images/profile_banner.jpg',
+                          ) as ImageProvider,
                     fit: BoxFit.cover,
                     opacity: 0.5,
                   ),
@@ -51,7 +57,10 @@ class ProfileCard extends StatelessWidget {
               height: 120,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.black.withAlpha(180), Colors.black.withAlpha(40)],
+                  colors: [
+                    Colors.black.withAlpha(180),
+                    Colors.black.withAlpha(40),
+                  ],
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                 ),
@@ -64,7 +73,8 @@ class ProfileCard extends StatelessWidget {
                   CircleAvatar(
                     backgroundImage: userModal?.avatar != null
                         ? NetworkImage(userModal!.avatar!)
-                        : const AssetImage("lib/assets/images/ghost.png") as ImageProvider,
+                        : const AssetImage("lib/assets/images/ghost.png")
+                              as ImageProvider,
                     radius: 30,
                   ),
                   const SizedBox(width: 16),
@@ -99,10 +109,17 @@ class ProfileCard extends StatelessWidget {
                     onPressed: onLogout,
                     icon: Row(
                       children: [
-                        Icon(Icons.logout, color: appTheme.textMainColor, size: 22),
+                        Icon(
+                          Icons.logout,
+                          color: appTheme.textMainColor,
+                          size: 22,
+                        ),
                         Text(
                           " Logout",
-                          style: TextStyle(fontFamily: "Rubik", color: appTheme.textMainColor),
+                          style: TextStyle(
+                            fontFamily: "Rubik",
+                            color: appTheme.textMainColor,
+                          ),
                         ),
                       ],
                     ),
@@ -110,7 +127,9 @@ class ProfileCard extends StatelessWidget {
                     style: IconButton.styleFrom(
                       backgroundColor: Colors.white.withAlpha(30),
                       padding: const EdgeInsets.all(12),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                   ),
                 ],

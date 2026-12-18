@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
@@ -29,10 +28,7 @@ class ToggleItem extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.only(top: 10, bottom: 10, left: 10, right: 10),
         child: Container(
-          padding: EdgeInsets.only(
-            left: 10,
-            right: 10,
-          ),
+          padding: EdgeInsets.only(left: 10, right: 10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -40,14 +36,14 @@ class ToggleItem extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      label,
-                      style: textStyle(),
-                    ),
+                    Text(label, style: textStyle()),
                     if (description != null)
                       Text(
                         description!,
-                        style: textStyle().copyWith(color: appTheme.textSubColor, fontSize: 12),
+                        style: textStyle().copyWith(
+                          color: appTheme.textSubColor,
+                          fontSize: 12,
+                        ),
                       ),
                   ],
                 ),
@@ -60,7 +56,7 @@ class ToggleItem extends StatelessWidget {
                 inactiveTrackColor: appTheme.backgroundColor,
                 activeThumbColor: appTheme.backgroundColor,
                 activeTrackColor: appTheme.accentColor,
-              )
+              ),
             ],
           ),
         ),

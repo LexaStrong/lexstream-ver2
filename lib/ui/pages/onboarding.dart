@@ -66,12 +66,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
       if (!mounted) return;
       setState(() {
         _catalogAnimes = trending
-            .map((e) => OnboardingAnime(
-                  id: e.id,
-                  title: e.title,
-                  cover: e.cover,
-                  rating: e.rating != null ? e.rating! / 10 : null,
-                ))
+            .map(
+              (e) => OnboardingAnime(
+                id: e.id,
+                title: e.title,
+                cover: e.cover,
+                rating: e.rating != null ? e.rating! / 10 : null,
+              ),
+            )
             .toList();
       });
     } catch (_) {
@@ -96,12 +98,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
         if (!mounted) return;
         setState(() {
           _catalogAnimes = res
-              .map((e) => OnboardingAnime(
-                    id: e.id,
-                    title: e.title,
-                    cover: e.cover,
-                    rating: e.rating,
-                  ))
+              .map(
+                (e) => OnboardingAnime(
+                  id: e.id,
+                  title: e.title,
+                  cover: e.cover,
+                  rating: e.rating,
+                ),
+              )
               .toList();
         });
       } catch (_) {
@@ -119,7 +123,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
       case 1:
         return _selectedGenres.length >= _minGenres;
       case 2:
-        return _selectedAnimes.length >= _minAnimes && _selectedAnimes.length <= _maxAnimes;
+        return _selectedAnimes.length >= _minAnimes &&
+            _selectedAnimes.length <= _maxAnimes;
       default:
         return false;
     }
@@ -202,7 +207,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 720),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: isMobile ? 18 : 32, vertical: 16),
+              padding: EdgeInsets.symmetric(
+                horizontal: isMobile ? 18 : 32,
+                vertical: 16,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -211,12 +219,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       if (_step > 0)
                         IconButton(
                           onPressed: _prevStep,
-                          icon: Icon(Icons.arrow_back_rounded, color: appTheme.textMainColor),
+                          icon: Icon(
+                            Icons.arrow_back_rounded,
+                            color: appTheme.textMainColor,
+                          ),
                         )
                       else if (widget.isEditing)
                         IconButton(
                           onPressed: () => Navigator.of(context).pop(false),
-                          icon: Icon(Icons.close_rounded, color: appTheme.textMainColor),
+                          icon: Icon(
+                            Icons.close_rounded,
+                            color: appTheme.textMainColor,
+                          ),
                         )
                       else
                         const SizedBox(width: 12),
@@ -264,13 +278,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         foregroundColor: appTheme.onAccent,
                         disabledBackgroundColor: appTheme.backgroundSubColor,
                         disabledForegroundColor: appTheme.textSubColor,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                       ),
                       child: _saving
                           ? SizedBox(
                               height: 22,
                               width: 22,
-                              child: CircularProgressIndicator(strokeWidth: 2.5, color: appTheme.onAccent),
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                                color: appTheme.onAccent,
+                              ),
                             )
                           : Text(
                               _step == 2 ? "Start Watching" : "Continue",
@@ -337,15 +356,23 @@ class _OnboardingPageState extends State<OnboardingPage> {
           TextField(
             controller: _usernameController,
             maxLength: 24,
-            style: TextStyle(color: appTheme.textMainColor, fontFamily: "Poppins"),
+            style: TextStyle(
+              color: appTheme.textMainColor,
+              fontFamily: "Poppins",
+            ),
             onChanged: (_) => setState(() {}),
             onSubmitted: (_) => _nextStep(),
             decoration: InputDecoration(
               hintText: "e.g. LexaStrong",
-              hintStyle: TextStyle(color: appTheme.textSubColor.withValues(alpha: 0.6)),
+              hintStyle: TextStyle(
+                color: appTheme.textSubColor.withValues(alpha: 0.6),
+              ),
               filled: true,
               fillColor: appTheme.backgroundSubColor,
-              prefixIcon: Icon(Icons.person_rounded, color: appTheme.accentColor),
+              prefixIcon: Icon(
+                Icons.person_rounded,
+                color: appTheme.accentColor,
+              ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
                 borderSide: BorderSide.none,
@@ -378,7 +405,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
         Text(
           "Select at least $_minGenres genres (${_selectedGenres.length} selected)",
           style: TextStyle(
-            color: _selectedGenres.length >= _minGenres ? appTheme.accentColor : appTheme.textSubColor,
+            color: _selectedGenres.length >= _minGenres
+                ? appTheme.accentColor
+                : appTheme.textSubColor,
             fontFamily: "NunitoSans",
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -408,14 +437,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   selectedColor: appTheme.accentColor,
                   checkmarkColor: appTheme.onAccent,
                   labelStyle: TextStyle(
-                    color: selected ? appTheme.onAccent : appTheme.textMainColor,
+                    color: selected
+                        ? appTheme.onAccent
+                        : appTheme.textMainColor,
                     fontFamily: "Poppins",
                     fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                     side: BorderSide(
-                      color: selected ? appTheme.accentColor : Colors.transparent,
+                      color: selected
+                          ? appTheme.accentColor
+                          : Colors.transparent,
                     ),
                   ),
                 );
@@ -444,7 +477,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
         Text(
           "${_selectedAnimes.length} / $_maxAnimes selected (minimum $_minAnimes)",
           style: TextStyle(
-            color: _selectedAnimes.length >= _minAnimes ? appTheme.accentColor : appTheme.textSubColor,
+            color: _selectedAnimes.length >= _minAnimes
+                ? appTheme.accentColor
+                : appTheme.textSubColor,
             fontFamily: "NunitoSans",
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -465,7 +500,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     anime.displayTitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: appTheme.onAccent, fontSize: 12, fontFamily: "Poppins"),
+                    style: TextStyle(
+                      color: appTheme.onAccent,
+                      fontSize: 12,
+                      fontFamily: "Poppins",
+                    ),
                   ),
                   backgroundColor: appTheme.accentColor,
                   deleteIconColor: appTheme.onAccent,
@@ -479,16 +518,24 @@ class _OnboardingPageState extends State<OnboardingPage> {
         TextField(
           controller: _searchController,
           onChanged: _onSearchChanged,
-          style: TextStyle(color: appTheme.textMainColor, fontFamily: "Poppins"),
+          style: TextStyle(
+            color: appTheme.textMainColor,
+            fontFamily: "Poppins",
+          ),
           decoration: InputDecoration(
             hintText: "Search anime to add...",
-            hintStyle: TextStyle(color: appTheme.textSubColor.withValues(alpha: 0.7)),
+            hintStyle: TextStyle(
+              color: appTheme.textSubColor.withValues(alpha: 0.7),
+            ),
             filled: true,
             fillColor: appTheme.backgroundSubColor,
             prefixIcon: Icon(Icons.search_rounded, color: appTheme.accentColor),
             suffixIcon: _searchController.text.isNotEmpty
                 ? IconButton(
-                    icon: Icon(Icons.clear_rounded, color: appTheme.textSubColor),
+                    icon: Icon(
+                      Icons.clear_rounded,
+                      color: appTheme.textSubColor,
+                    ),
                     onPressed: () {
                       _searchController.clear();
                       _loadInitialAnimes();
@@ -504,7 +551,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
         const SizedBox(height: 12),
         Expanded(
           child: _loadingAnime
-              ? Center(child: CircularProgressIndicator(color: appTheme.accentColor))
+              ? Center(
+                  child: CircularProgressIndicator(color: appTheme.accentColor),
+                )
               : GridView.builder(
                   gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: isMobile ? 130 : 160,
@@ -515,7 +564,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   itemCount: _catalogAnimes.length,
                   itemBuilder: (context, index) {
                     final anime = _catalogAnimes[index];
-                    final selected = _selectedAnimes.any((a) => a.id == anime.id);
+                    final selected = _selectedAnimes.any(
+                      (a) => a.id == anime.id,
+                    );
                     return InkWell(
                       onTap: () => _toggleAnime(anime),
                       borderRadius: BorderRadius.circular(12),
@@ -523,7 +574,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: selected ? appTheme.accentColor : Colors.transparent,
+                            color: selected
+                                ? appTheme.accentColor
+                                : Colors.transparent,
                             width: 2.5,
                           ),
                           color: appTheme.backgroundSubColor,
@@ -536,7 +589,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                               Image.network(
                                 anime.cover,
                                 fit: BoxFit.cover,
-                                errorBuilder: (_, _, _) => Container(color: appTheme.backgroundSubColor),
+                                errorBuilder: (_, _, _) => Container(
+                                  color: appTheme.backgroundSubColor,
+                                ),
                               ),
                             Align(
                               alignment: Alignment.bottomCenter,
@@ -547,7 +602,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
                                   gradient: LinearGradient(
                                     begin: Alignment.bottomCenter,
                                     end: Alignment.topCenter,
-                                    colors: [Colors.black87, Colors.transparent],
+                                    colors: [
+                                      Colors.black87,
+                                      Colors.transparent,
+                                    ],
                                   ),
                                 ),
                                 child: Text(
@@ -570,7 +628,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
                                 child: CircleAvatar(
                                   radius: 13,
                                   backgroundColor: appTheme.accentColor,
-                                  child: Icon(Icons.check_rounded, size: 16, color: appTheme.onAccent),
+                                  child: Icon(
+                                    Icons.check_rounded,
+                                    size: 16,
+                                    color: appTheme.onAccent,
+                                  ),
                                 ),
                               ),
                           ],

@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/ui/models/widgets/player/desktopControls/desktopControls.dart';
 import 'package:lexstream/ui/models/widgets/player/mobileControls/mobileControls.dart';

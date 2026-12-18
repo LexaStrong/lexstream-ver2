@@ -37,15 +37,16 @@ class _NewsDetailsState extends State<NewsDetails> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: Icon(
-            Icons.arrow_back_rounded,
-            color: appTheme.textMainColor,
-          ),
+          icon: Icon(Icons.arrow_back_rounded, color: appTheme.textMainColor),
         ),
         backgroundColor: appTheme.backgroundColor,
         title: Text(
           "News",
-          style: TextStyle(color: appTheme.textMainColor, fontFamily: "Poppins", fontSize: 25),
+          style: TextStyle(
+            color: appTheme.textMainColor,
+            fontFamily: "Poppins",
+            fontSize: 25,
+          ),
         ),
       ),
       body: !loaded
@@ -56,7 +57,12 @@ class _NewsDetailsState extends State<NewsDetails> {
               child: Column(
                 children: [
                   Container(
-                    padding: EdgeInsets.only(left: 20, right: 20, bottom: 25, top: 25),
+                    padding: EdgeInsets.only(
+                      left: 20,
+                      right: 20,
+                      bottom: 25,
+                      top: 25,
+                    ),
                     child: Text(
                       news.title,
                       style: TextStyle(
@@ -71,14 +77,15 @@ class _NewsDetailsState extends State<NewsDetails> {
                     Container(
                       child: Image.network(
                         news.image!,
-                        frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-                          if (wasSynchronouslyLoaded) return child;
-                          return AnimatedOpacity(
-                            opacity: frame == null ? 0 : 1,
-                            duration: Duration(milliseconds: 200),
-                            child: child,
-                          );
-                        },
+                        frameBuilder:
+                            (context, child, frame, wasSynchronouslyLoaded) {
+                              if (wasSynchronouslyLoaded) return child;
+                              return AnimatedOpacity(
+                                opacity: frame == null ? 0 : 1,
+                                duration: Duration(milliseconds: 200),
+                                child: child,
+                              );
+                            },
                       ),
                     ),
                   Container(
@@ -86,14 +93,16 @@ class _NewsDetailsState extends State<NewsDetails> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ...news.info.map((e) => Container(
-                              padding: EdgeInsets.only(bottom: 20),
-                              child: Text(
-                                e,
-                                style: detailStyle(false),
-                                textAlign: TextAlign.justify,
-                              ),
-                            ))
+                        ...news.info.map(
+                          (e) => Container(
+                            padding: EdgeInsets.only(bottom: 20),
+                            child: Text(
+                              e,
+                              style: detailStyle(false),
+                              textAlign: TextAlign.justify,
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -120,9 +129,10 @@ class _NewsDetailsState extends State<NewsDetails> {
 
   TextStyle detailStyle(bool bold) {
     return TextStyle(
-        color: appTheme.textMainColor,
-        fontFamily: 'NotoSans',
-        fontSize: 18,
-        fontWeight: bold ? FontWeight.bold : FontWeight.normal);
+      color: appTheme.textMainColor,
+      fontFamily: 'NotoSans',
+      fontSize: 18,
+      fontWeight: bold ? FontWeight.bold : FontWeight.normal,
+    );
   }
 }

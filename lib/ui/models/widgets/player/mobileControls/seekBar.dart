@@ -19,7 +19,9 @@ class _SeekBarState extends State<SeekBar> {
   @override
   Widget build(BuildContext context) {
     final pp = context.read<PlayerProvider>();
-    final position = context.select<PlayerDataProvider, int>((p) => p.state.sliderValue);
+    final position = context.select<PlayerDataProvider, int>(
+      (p) => p.state.sliderValue,
+    );
 
     final double max = (pp.controller.duration ?? 0) / 1000;
     final double safe = max > 0.0 ? max : 1.0;
@@ -31,7 +33,9 @@ class _SeekBarState extends State<SeekBar> {
         min: 0,
         max: safe,
         value: val,
-        secondaryTrackValue: buffered != null ? (buffered / 1000).clamp(0, safe) : null,
+        secondaryTrackValue: buffered != null
+            ? (buffered / 1000).clamp(0, safe)
+            : null,
         onChanged: (val) {
           setState(() {
             _dragValue = val;

@@ -11,26 +11,26 @@ class Astral implements ThemeItem {
 
   @override
   LexStreamTheme get lightVariant => LexStreamTheme(
-        accentColor: Color(0xffA34B16),
-        backgroundColor: Color(0xffFFF0DA),
-        backgroundSubColor: Color(0xffF3D9B8),
-        textMainColor: Color(0xff3B2114),
-        textSubColor: Color(0xff79533D),
-        modalSheetBackgroundColor: Color(0xffFFE6C5),
-        onAccent: Color(0xffFFF8EF),
-      );
+    accentColor: Color(0xffA34B16),
+    backgroundColor: Color(0xffFFF0DA),
+    backgroundSubColor: Color(0xffF3D9B8),
+    textMainColor: Color(0xff3B2114),
+    textSubColor: Color(0xff79533D),
+    modalSheetBackgroundColor: Color(0xffFFE6C5),
+    onAccent: Color(0xffFFF8EF),
+  );
 
   @override
   String get name => "Astral";
 
   @override
   LexStreamTheme get theme => LexStreamTheme(
-        accentColor: Color(0xffFFB454),
-        backgroundColor: Color(0xff191411),
-        backgroundSubColor: Color(0xff28201A),
-        textMainColor: Color(0xffF4E8DA),
-        textSubColor: Color(0xffBBA896),
-        modalSheetBackgroundColor: Color(0xff28201A),
-        onAccent: Color(0xff301B00),
-      );
+    accentColor: Color(0xffFFB454),
+    backgroundColor: Color(0xff191411),
+    backgroundSubColor: Color(0xff28201A),
+    textMainColor: Color(0xffF4E8DA),
+    textSubColor: Color(0xffBBA896),
+    modalSheetBackgroundColor: Color(0xff28201A),
+    onAccent: Color(0xff301B00),
+  );
 }

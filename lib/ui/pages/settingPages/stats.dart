@@ -28,10 +28,14 @@ class _UserStatsState extends State<UserStats> {
   Future<void> fetchUserStats() async {
     try {
       final res = await AnilistQueries().getUserStats(user.name);
-      final genreRes = res.genres.isNotEmpty ? await AnilistQueries().getGenreThumbnail(res.genres[0].genre) : [];
+      final genreRes = res.genres.isNotEmpty
+          ? await AnilistQueries().getGenreThumbnail(res.genres[0].genre)
+          : [];
       setState(() {
         stats = res;
-        genreThumbnail = genreRes.isNotEmpty ? genreRes[Random().nextInt(genreRes.length)] : null;
+        genreThumbnail = genreRes.isNotEmpty
+            ? genreRes[Random().nextInt(genreRes.length)]
+            : null;
         timeSpent = convertMinutes(res.minutesWatched);
       });
     } catch (err) {
@@ -47,14 +51,20 @@ class _UserStatsState extends State<UserStats> {
 
   ({int minutes, int hours, int days, int months, int years})? timeSpent;
 
-  TextStyle textStyle(double fontSize, {bool bold = false, String fontFamily = "NotoSans"}) => TextStyle(
-        color: appTheme.textMainColor,
-        fontFamily: fontFamily,
-        fontSize: fontSize,
-        fontWeight: bold ? FontWeight.bold : null,
-      );
+  TextStyle textStyle(
+    double fontSize, {
+    bool bold = false,
+    String fontFamily = "NotoSans",
+  }) => TextStyle(
+    color: appTheme.textMainColor,
+    fontFamily: fontFamily,
+    fontSize: fontSize,
+    fontWeight: bold ? FontWeight.bold : null,
+  );
 
-  ({int minutes, int hours, int days, int months, int years}) convertMinutes(int minutes) {
+  ({int minutes, int hours, int days, int months, int years}) convertMinutes(
+    int minutes,
+  ) {
     int minutesInYear = 60 * 24 * 365;
     int minutesInMonth = 60 * 24 * 30;
     int minutesInDay = 60 * 24;
@@ -63,10 +73,20 @@ class _UserStatsState extends State<UserStats> {
     int years = minutes ~/ minutesInYear;
     int months = (minutes % minutesInYear) ~/ minutesInMonth;
     int days = ((minutes % minutesInYear) % minutesInMonth) ~/ minutesInDay;
-    int hours = (((minutes % minutesInYear) % minutesInMonth) % minutesInDay) ~/ minutesInHour;
-    int remainingMinutes = (((minutes % minutesInYear) % minutesInMonth) % minutesInDay) % minutesInHour;
+    int hours =
+        (((minutes % minutesInYear) % minutesInMonth) % minutesInDay) ~/
+        minutesInHour;
+    int remainingMinutes =
+        (((minutes % minutesInYear) % minutesInMonth) % minutesInDay) %
+        minutesInHour;
 
-    return (minutes: remainingMinutes, hours: hours, days: days, months: months, years: years);
+    return (
+      minutes: remainingMinutes,
+      hours: hours,
+      days: days,
+      months: months,
+      years: years,
+    );
   }
 
   @override
@@ -76,23 +96,28 @@ class _UserStatsState extends State<UserStats> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: Icon(
-            Icons.arrow_back_rounded,
-            color: appTheme.textMainColor,
-          ),
+          icon: Icon(Icons.arrow_back_rounded, color: appTheme.textMainColor),
         ),
         backgroundColor: appTheme.backgroundColor,
         title: Text(
           "Stats",
-          style: TextStyle(color: appTheme.textMainColor, fontFamily: "Poppins", fontSize: 25),
+          style: TextStyle(
+            color: appTheme.textMainColor,
+            fontFamily: "Poppins",
+            fontSize: 25,
+          ),
         ),
       ),
       body: stats != null
           ? Container(
               padding: pagePadding(context).copyWith(top: 0),
               child: Container(
-                margin:
-                    EdgeInsets.only(top: 30, left: 15, right: 15, bottom: MediaQuery.of(context).padding.bottom + 10),
+                margin: EdgeInsets.only(
+                  top: 30,
+                  left: 15,
+                  right: 15,
+                  bottom: MediaQuery.of(context).padding.bottom + 10,
+                ),
                 child: MediaQuery.sizeOf(context).width < 1200
                     ? SingleChildScrollView(
                         child: Column(
@@ -103,16 +128,17 @@ class _UserStatsState extends State<UserStats> {
                         // crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(flex: 2, child: _profileSection(true)),
-                          Expanded(flex: 3, child: SingleChildScrollView(child: _tableSection())),
+                          Expanded(
+                            flex: 3,
+                            child: SingleChildScrollView(
+                              child: _tableSection(),
+                            ),
+                          ),
                         ],
                       ),
               ),
             )
-          : Center(
-              child: LexStreamLoading(
-                color: appTheme.accentColor,
-              ),
-            ),
+          : Center(child: LexStreamLoading(color: appTheme.accentColor)),
     );
   }
 
@@ -122,9 +148,10 @@ class _UserStatsState extends State<UserStats> {
         Container(
           margin: EdgeInsets.only(top: 35),
           decoration: BoxDecoration(
-              // color: appTheme.backgroundSubColor,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: appTheme.textMainColor.withAlpha(30))),
+            // color: appTheme.backgroundSubColor,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: appTheme.textMainColor.withAlpha(30)),
+          ),
           child: Column(
             children: [
               Container(
@@ -142,21 +169,33 @@ class _UserStatsState extends State<UserStats> {
                       flex: 2,
                       child: Text(
                         "Genre",
-                        style: textStyle(18, bold: true, fontFamily: "Rubik").copyWith(color: appTheme.accentColor),
+                        style: textStyle(
+                          18,
+                          bold: true,
+                          fontFamily: "Rubik",
+                        ).copyWith(color: appTheme.accentColor),
                       ),
                     ),
                     Expanded(
                       child: Text(
                         "Watched",
                         textAlign: TextAlign.center,
-                        style: textStyle(18, bold: true, fontFamily: "Rubik").copyWith(color: appTheme.accentColor),
+                        style: textStyle(
+                          18,
+                          bold: true,
+                          fontFamily: "Rubik",
+                        ).copyWith(color: appTheme.accentColor),
                       ),
                     ),
                     Expanded(
                       child: Text(
                         "Minutes",
                         textAlign: TextAlign.right,
-                        style: textStyle(18, bold: true, fontFamily: "Rubik").copyWith(color: appTheme.accentColor),
+                        style: textStyle(
+                          18,
+                          bold: true,
+                          fontFamily: "Rubik",
+                        ).copyWith(color: appTheme.accentColor),
                       ),
                     ),
                   ],
@@ -175,7 +214,9 @@ class _UserStatsState extends State<UserStats> {
                     decoration: BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
-                          color: isLast ? Colors.transparent : appTheme.textMainColor.withAlpha(30),
+                          color: isLast
+                              ? Colors.transparent
+                              : appTheme.textMainColor.withAlpha(30),
                           width: 1,
                         ),
                       ),
@@ -198,7 +239,10 @@ class _UserStatsState extends State<UserStats> {
                         ),
                         Expanded(
                           child: Container(
-                            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -214,7 +258,10 @@ class _UserStatsState extends State<UserStats> {
                           child: Text(
                             genre.minutesWatched.toString(),
                             textAlign: TextAlign.right,
-                            style: textStyle(17, bold: true).copyWith(color: appTheme.textMainColor),
+                            style: textStyle(
+                              17,
+                              bold: true,
+                            ).copyWith(color: appTheme.textMainColor),
                           ),
                         ),
                       ],
@@ -231,14 +278,17 @@ class _UserStatsState extends State<UserStats> {
 
   Column _profileSection(bool center) {
     return Column(
-      mainAxisAlignment: center ? MainAxisAlignment.center : MainAxisAlignment.start,
+      mainAxisAlignment: center
+          ? MainAxisAlignment.center
+          : MainAxisAlignment.start,
       children: [
         Container(
           alignment: Alignment.center,
           child: CircleAvatar(
             backgroundImage: user.avatar != null
                 ? NetworkImage(user.avatar!)
-                : AssetImage('lib/assets/images/chisato_AI.jpg') as ImageProvider,
+                : AssetImage('lib/assets/images/chisato_AI.jpg')
+                      as ImageProvider,
             backgroundColor: Colors.grey,
             radius: 50,
           ),
@@ -246,10 +296,7 @@ class _UserStatsState extends State<UserStats> {
         Container(
           alignment: Alignment.center,
           padding: const EdgeInsets.only(top: 15),
-          child: Text(
-            "${user.name}",
-            style: textStyle(22, bold: true),
-          ),
+          child: Text("${user.name}", style: textStyle(22, bold: true)),
         ),
         Container(
           margin: EdgeInsets.only(top: 30),
@@ -270,32 +317,20 @@ class _UserStatsState extends State<UserStats> {
                     "Animes watched/watching: ",
                     style: textStyle(18, bold: true),
                   ),
-                  Text(
-                    "${stats!.notInPlanned}",
-                    style: textStyle(18),
-                  ),
+                  Text("${stats!.notInPlanned}", style: textStyle(18)),
                 ],
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    "Episodes watched: ",
-                    style: textStyle(18, bold: true),
-                  ),
-                  Text(
-                    "${stats!.episodesWatched}",
-                    style: textStyle(18),
-                  ),
+                  Text("Episodes watched: ", style: textStyle(18, bold: true)),
+                  Text("${stats!.episodesWatched}", style: textStyle(18)),
                 ],
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    "Total time: ",
-                    style: textStyle(18, bold: true),
-                  ),
+                  Text("Total time: ", style: textStyle(18, bold: true)),
                   Text(
                     "${stats!.minutesWatched} minutes ",
                     style: textStyle(17),
@@ -307,10 +342,11 @@ class _UserStatsState extends State<UserStats> {
                         builder: (context) => AlertDialog(
                           actions: [
                             TextButton(
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                },
-                                child: Text("aight!"))
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: Text("aight!"),
+                            ),
                           ],
                           content: Text(
                             "Its about ${timeSpent!.years} years, ${timeSpent!.months} months, ${timeSpent!.days} days, ${timeSpent!.hours} hours and ${timeSpent!.minutes} minutes!",
@@ -352,7 +388,8 @@ class _UserStatsState extends State<UserStats> {
                     image: DecorationImage(
                       image: genreThumbnail != null
                           ? NetworkImage(genreThumbnail!)
-                          : AssetImage('lib/assets/images/chisato.jpeg') as ImageProvider,
+                          : AssetImage('lib/assets/images/chisato.jpeg')
+                                as ImageProvider,
                       fit: BoxFit.cover,
                       opacity: 0.55,
                     ),
@@ -368,7 +405,9 @@ class _UserStatsState extends State<UserStats> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        stats?.genres.isNotEmpty == true ? stats!.genres.first.genre : "No Genre Data",
+                        stats?.genres.isNotEmpty == true
+                            ? stats!.genres.first.genre
+                            : "No Genre Data",
                         style: textStyle(35, fontFamily: "Poppins", bold: true),
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
@@ -400,14 +439,8 @@ class _UserStatsState extends State<UserStats> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          label,
-          style: textStyle(18, bold: true),
-        ),
-        Text(
-          value,
-          style: textStyle(17),
-        ),
+        Text(label, style: textStyle(18, bold: true)),
+        Text(value, style: textStyle(17)),
       ],
     );
   }

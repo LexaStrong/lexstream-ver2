@@ -41,14 +41,15 @@ PreferredSizeWidget settingPagesAppBar(BuildContext context) {
         bottom: 10,
       ),
       child: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(
-            Icons.arrow_back_rounded,
-            color: appTheme.textMainColor,
-            size: 35,
-          )),
+        onPressed: () {
+          Navigator.pop(context);
+        },
+        icon: Icon(
+          Icons.arrow_back_rounded,
+          color: appTheme.textMainColor,
+          size: 35,
+        ),
+      ),
     ),
   );
 }
@@ -66,14 +67,15 @@ Widget settingPagesTitleHeader(BuildContext context, String title) {
           bottom: 10,
         ),
         child: IconButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: Icon(
-              Icons.arrow_back_rounded,
-              color: appTheme.textMainColor,
-              size: 35,
-            )),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(
+            Icons.arrow_back_rounded,
+            color: appTheme.textMainColor,
+            size: 35,
+          ),
+        ),
       ),
       Container(
         padding: EdgeInsets.only(top: 40, left: 20, bottom: 40),

@@ -40,7 +40,7 @@ LexStreamTheme lightModeValues = LexStreamTheme(
   backgroundSubColor: Color.fromARGB(255, 179, 179, 179),
   modalSheetBackgroundColor: Colors.white,
   accentColor: Colors.black, // ignore this field
-  onAccent: Colors.white
+  onAccent: Colors.white,
 );
 
 // Represents a generic dark theme (used only for its values)
@@ -51,5 +51,5 @@ LexStreamTheme darkModeValues = LexStreamTheme(
   textSubColor: Color.fromARGB(255, 180, 180, 180),
   modalSheetBackgroundColor: Color(0xff121212),
   accentColor: Colors.black, // ignore this field
-  onAccent: Colors.white
+  onAccent: Colors.white,
 );

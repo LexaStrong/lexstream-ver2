@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/commons/extensions.dart';
@@ -35,7 +34,8 @@ class _GenresPageState extends State<GenresPage> {
 
   void scrollListener() async {
     //fetch more when scroll space is less than 300px
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 300) {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 300) {
       if (!_isLazyLoading) {
         print("loading...");
         getList(lazyLoaded: true);
@@ -70,7 +70,9 @@ class _GenresPageState extends State<GenresPage> {
       );
       res.forEach((e) {
         final defaultTitle = e.title['english'] ?? e.title['romaji'] ?? '';
-        final title = (currentUserSettings?.nativeTitle ?? false) ? e.title['native'] ?? defaultTitle : defaultTitle;
+        final title = (currentUserSettings?.nativeTitle ?? false)
+            ? e.title['native'] ?? defaultTitle
+            : defaultTitle;
         searchResultsAsWidgets.add(
           Cards.animeCard(
             e.id,
@@ -144,10 +146,11 @@ class _GenresPageState extends State<GenresPage> {
                     child: Text(
                       "Results",
                       style: TextStyle(
-                          color: appTheme.textMainColor,
-                          fontFamily: "NotoSans",
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold),
+                        color: appTheme.textMainColor,
+                        fontFamily: "NotoSans",
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                   ElevatedButton(
@@ -160,31 +163,44 @@ class _GenresPageState extends State<GenresPage> {
                         builder: (context) => StatefulBuilder(
                           builder: (context, setChildState) => Container(
                             width: double.infinity,
-                            padding:
-                                EdgeInsets.only(left: 15, right: 15, bottom: MediaQuery.of(context).padding.bottom),
+                            padding: EdgeInsets.only(
+                              left: 15,
+                              right: 15,
+                              bottom: MediaQuery.of(context).padding.bottom,
+                            ),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
                                   "Filters",
                                   style: TextStyle(
-                                      color: appTheme.textMainColor,
-                                      fontFamily: "Rubik",
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold),
+                                    color: appTheme.textMainColor,
+                                    fontFamily: "Rubik",
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                                _scrollablelListWithTitle(setChildState,
-                                    title: "Genres", mainList: genres, selectedList: selectedGenres),
-                                _scrollablelListWithTitle(setChildState,
-                                    title: "Tags", mainList: tags, selectedList: selectedTags),
+                                _scrollablelListWithTitle(
+                                  setChildState,
+                                  title: "Genres",
+                                  mainList: genres,
+                                  selectedList: selectedGenres,
+                                ),
+                                _scrollablelListWithTitle(
+                                  setChildState,
+                                  title: "Tags",
+                                  mainList: tags,
+                                  selectedList: selectedTags,
+                                ),
                                 _scrollablelRadioListWithTitle(
-                                    title: "Sort",
-                                    value: sortType,
-                                    setChildState: setChildState,
-                                    options: sortTypesString,
-                                    onTap: (e) {
-                                      sortType = e;
-                                    }),
+                                  title: "Sort",
+                                  value: sortType,
+                                  setChildState: setChildState,
+                                  options: sortTypesString,
+                                  onTap: (e) {
+                                    sortType = e;
+                                  },
+                                ),
                                 _filterItemTitle("Rating range"),
                                 RangeSlider(
                                   values: ratingRange,
@@ -192,10 +208,16 @@ class _GenresPageState extends State<GenresPage> {
                                   max: 10,
                                   divisions: 9,
                                   activeColor: appTheme.accentColor,
-                                  labels: RangeLabels(ratingRange.start.toString(), ratingRange.end.toString()),
+                                  labels: RangeLabels(
+                                    ratingRange.start.toString(),
+                                    ratingRange.end.toString(),
+                                  ),
                                   onChanged: (rv) {
                                     setChildState(() {
-                                      ratingRange = RangeValues(rv.start.roundToDouble(), rv.end.roundToDouble());
+                                      ratingRange = RangeValues(
+                                        rv.start.roundToDouble(),
+                                        rv.end.roundToDouble(),
+                                      );
                                     });
                                   },
                                 ),
@@ -210,10 +232,16 @@ class _GenresPageState extends State<GenresPage> {
                                           onPressed: () {
                                             Navigator.of(context).pop();
                                           },
-                                          style: ElevatedButton.styleFrom(backgroundColor: appTheme.accentColor),
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor:
+                                                appTheme.accentColor,
+                                          ),
                                           child: Text(
                                             "Cancel",
-                                            style: TextStyle(color: appTheme.backgroundColor, fontFamily: "Poppins"),
+                                            style: TextStyle(
+                                              color: appTheme.backgroundColor,
+                                              fontFamily: "Poppins",
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -221,26 +249,34 @@ class _GenresPageState extends State<GenresPage> {
                                         onPressed: () {
                                           // call twice on windows cus of the screen size :)
                                           getList().then((_) {
-                                            if (PlatformInfo.isWindows) getList(lazyLoaded: true);
+                                            if (PlatformInfo.isWindows)
+                                              getList(lazyLoaded: true);
                                           });
                                           Navigator.of(context).pop();
                                         },
-                                        style: ElevatedButton.styleFrom(backgroundColor: appTheme.accentColor),
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: appTheme.accentColor,
+                                        ),
                                         child: Text(
                                           "Apply",
-                                          style: TextStyle(color: appTheme.backgroundColor, fontFamily: "Poppins"),
+                                          style: TextStyle(
+                                            color: appTheme.backgroundColor,
+                                            fontFamily: "Poppins",
+                                          ),
                                         ),
                                       ),
                                     ],
                                   ),
-                                )
+                                ),
                               ],
                             ),
                           ),
                         ),
                       );
                     },
-                    style: ElevatedButton.styleFrom(backgroundColor: appTheme.backgroundColor),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: appTheme.backgroundColor,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -251,7 +287,7 @@ class _GenresPageState extends State<GenresPage> {
                         Text(
                           "filters",
                           style: TextStyle(color: appTheme.textMainColor),
-                        )
+                        ),
                       ],
                     ),
                   ),
@@ -260,11 +296,7 @@ class _GenresPageState extends State<GenresPage> {
             ),
             Expanded(
               child: Container(
-                padding: EdgeInsets.only(
-                  left: 10,
-                  right: 10,
-                  top: 20,
-                ),
+                padding: EdgeInsets.only(left: 10, right: 10, top: 20),
                 child: searchResultsAsWidgets.isEmpty && !_searching
                     ? Container(
                         margin: EdgeInsets.only(top: 40),
@@ -273,51 +305,71 @@ class _GenresPageState extends State<GenresPage> {
                               ? Column(
                                   children: [
                                     Container(
-                                        padding: EdgeInsets.only(bottom: 10),
-                                        child: Image.asset(
-                                          'lib/assets/images/ghost.png',
-                                          color: appTheme.textMainColor,
-                                        )),
+                                      padding: EdgeInsets.only(bottom: 10),
+                                      child: Image.asset(
+                                        'lib/assets/images/ghost.png',
+                                        color: appTheme.textMainColor,
+                                      ),
+                                    ),
                                     Text(
                                       "~~nooo matches~~",
                                       style: TextStyle(
-                                          color: appTheme.textMainColor, fontFamily: "NunitoSans", fontSize: 17),
+                                        color: appTheme.textMainColor,
+                                        fontFamily: "NunitoSans",
+                                        fontSize: 17,
+                                      ),
                                     ),
                                   ],
                                 )
                               : Text(
                                   'Apply filters to discover animes!',
-                                  style:
-                                      TextStyle(color: appTheme.textMainColor, fontFamily: "NunitoSans", fontSize: 16),
+                                  style: TextStyle(
+                                    color: appTheme.textMainColor,
+                                    fontFamily: "NunitoSans",
+                                    fontSize: 16,
+                                  ),
                                   textAlign: TextAlign.center,
                                 ),
                         ),
                       )
                     : Container(
                         foregroundDecoration: BoxDecoration(
-                            gradient: LinearGradient(
-                                colors: [
-                                  appTheme.backgroundColor,
-                                  appTheme.backgroundColor.withAlpha(0),
-                                  appTheme.backgroundColor.withAlpha(0),
-                                  appTheme.backgroundColor
-                                ],
-                                begin: Alignment.bottomCenter,
-                                end: Alignment.topCenter,
-                                stops: [0.00, 0.04, 0.96, 1])),
+                          gradient: LinearGradient(
+                            colors: [
+                              appTheme.backgroundColor,
+                              appTheme.backgroundColor.withAlpha(0),
+                              appTheme.backgroundColor.withAlpha(0),
+                              appTheme.backgroundColor,
+                            ],
+                            begin: Alignment.bottomCenter,
+                            end: Alignment.topCenter,
+                            stops: [0.00, 0.04, 0.96, 1],
+                          ),
+                        ),
                         child: SingleChildScrollView(
                           controller: _scrollController,
                           child: Column(
                             children: [
                               GridView.builder(
                                 physics: NeverScrollableScrollPhysics(),
-                                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                                    maxCrossAxisExtent: PlatformInfo.isMobileLayout(context) ? 140 : 180,
-                                    mainAxisExtent: PlatformInfo.isMobileLayout(context) ? 220 : 260,
-                                    // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
-                                    // childAspectRatio: 120 / 220,
-                                    mainAxisSpacing: 10),
-                                padding: EdgeInsets.only(top: 20, bottom: MediaQuery.of(context).padding.bottom),
+                                gridDelegate:
+                                    SliverGridDelegateWithMaxCrossAxisExtent(
+                                      maxCrossAxisExtent:
+                                          PlatformInfo.isMobileLayout(context)
+                                          ? 140
+                                          : 180,
+                                      mainAxisExtent:
+                                          PlatformInfo.isMobileLayout(context)
+                                          ? 220
+                                          : 260,
+                                      // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
+                                      // childAspectRatio: 120 / 220,
+                                      mainAxisSpacing: 10,
+                                    ),
+                                padding: EdgeInsets.only(
+                                  top: 20,
+                                  bottom: MediaQuery.of(context).padding.bottom,
+                                ),
                                 shrinkWrap: true,
                                 itemCount: searchResultsAsWidgets.length,
                                 itemBuilder: (context, index) => Container(
@@ -327,13 +379,18 @@ class _GenresPageState extends State<GenresPage> {
                               ),
                               if (_searching)
                                 Container(
-                                  margin: EdgeInsets.only(top: 40, bottom: MediaQuery.of(context).padding.bottom + 10),
+                                  margin: EdgeInsets.only(
+                                    top: 40,
+                                    bottom:
+                                        MediaQuery.of(context).padding.bottom +
+                                        10,
+                                  ),
                                   child: Center(
                                     child: CircularProgressIndicator(
                                       color: appTheme.accentColor,
                                     ),
                                   ),
-                                )
+                                ),
                             ],
                           ),
                         ),
@@ -362,12 +419,13 @@ class _GenresPageState extends State<GenresPage> {
     );
   }
 
-  Column _scrollablelRadioListWithTitle<T>(
-      {required StateSetter setChildState,
-      required String title,
-      required T value,
-      required List<String> options,
-      required void Function(String selectedItem) onTap}) {
+  Column _scrollablelRadioListWithTitle<T>({
+    required StateSetter setChildState,
+    required String title,
+    required T value,
+    required List<String> options,
+    required void Function(String selectedItem) onTap,
+  }) {
     return Column(
       children: [
         Container(
@@ -402,14 +460,20 @@ class _GenresPageState extends State<GenresPage> {
                         height: 40,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                            color: value == e ? appTheme.accentColor : appTheme.backgroundSubColor,
-                            borderRadius: BorderRadius.circular(13)),
+                          color: value == e
+                              ? appTheme.accentColor
+                              : appTheme.backgroundSubColor,
+                          borderRadius: BorderRadius.circular(13),
+                        ),
                         child: Text(
                           e,
                           style: TextStyle(
-                              color: value == e ? appTheme.backgroundColor : appTheme.textMainColor,
-                              fontFamily: "NotoSans",
-                              fontWeight: FontWeight.bold),
+                            color: value == e
+                                ? appTheme.backgroundColor
+                                : appTheme.textMainColor,
+                            fontFamily: "NotoSans",
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
@@ -422,8 +486,12 @@ class _GenresPageState extends State<GenresPage> {
     );
   }
 
-  Column _scrollablelListWithTitle(StateSetter setChildState,
-      {required String title, required List<String> mainList, required List<String> selectedList}) {
+  Column _scrollablelListWithTitle(
+    StateSetter setChildState, {
+    required String title,
+    required List<String> mainList,
+    required List<String> selectedList,
+  }) {
     return Column(
       children: [
         Row(
@@ -443,94 +511,111 @@ class _GenresPageState extends State<GenresPage> {
               ),
             ),
             IconButton(
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) => StatefulBuilder(
-                      builder: (context, setDialogState) => AlertDialog(
-                        backgroundColor: Color(0xff121212),
-                        content: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                                padding: EdgeInsets.only(bottom: 20),
-                                child: Text(
-                                  title,
-                                  style: TextStyle(color: appTheme.textMainColor, fontFamily: "Rubik", fontSize: 23),
-                                )),
-                            Container(
-                              height: 550,
-                              width: 500,
-                              child: Scrollbar(
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => StatefulBuilder(
+                    builder: (context, setDialogState) => AlertDialog(
+                      backgroundColor: Color(0xff121212),
+                      content: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.only(bottom: 20),
+                            child: Text(
+                              title,
+                              style: TextStyle(
+                                color: appTheme.textMainColor,
+                                fontFamily: "Rubik",
+                                fontSize: 23,
+                              ),
+                            ),
+                          ),
+                          Container(
+                            height: 550,
+                            width: 500,
+                            child: Scrollbar(
+                              controller: _tagsScrollController,
+                              interactive: true,
+                              child: GridView(
                                 controller: _tagsScrollController,
-                                interactive: true,
-                                child: GridView(
-                                    controller: _tagsScrollController,
-                                    shrinkWrap: true,
-                                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                shrinkWrap: true,
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
                                       crossAxisCount: 2,
                                       mainAxisSpacing: 15,
                                       crossAxisSpacing: 15,
                                     ),
-                                    children: mainList
-                                        .map(
-                                          (e) => GestureDetector(
-                                            onTap: () {
-                                              if (selectedList.contains(e))
-                                                selectedList.remove(e);
-                                              else
-                                                selectedList.add(e);
-                                              setChildState(() {});
-                                              setDialogState(() {});
-                                            },
-                                            child: AnimatedContainer(
-                                              duration: Duration(milliseconds: 150),
-                                              padding: EdgeInsets.only(left: 10, right: 10),
-                                              height: 40,
-                                              alignment: Alignment.center,
-                                              decoration: BoxDecoration(
-                                                  color: selectedList.contains(e)
-                                                      ? appTheme.accentColor
-                                                      : appTheme.backgroundSubColor,
-                                                  borderRadius: BorderRadius.circular(13)),
-                                              child: Text(
-                                                e,
-                                                style: TextStyle(
-                                                    color: selectedList.contains(e)
-                                                        ? appTheme.backgroundColor
-                                                        : appTheme.textMainColor,
-                                                    fontFamily: "NotoSans",
-                                                    fontWeight: FontWeight.bold),
-                                              ),
+                                children: mainList
+                                    .map(
+                                      (e) => GestureDetector(
+                                        onTap: () {
+                                          if (selectedList.contains(e))
+                                            selectedList.remove(e);
+                                          else
+                                            selectedList.add(e);
+                                          setChildState(() {});
+                                          setDialogState(() {});
+                                        },
+                                        child: AnimatedContainer(
+                                          duration: Duration(milliseconds: 150),
+                                          padding: EdgeInsets.only(
+                                            left: 10,
+                                            right: 10,
+                                          ),
+                                          height: 40,
+                                          alignment: Alignment.center,
+                                          decoration: BoxDecoration(
+                                            color: selectedList.contains(e)
+                                                ? appTheme.accentColor
+                                                : appTheme.backgroundSubColor,
+                                            borderRadius: BorderRadius.circular(
+                                              13,
                                             ),
                                           ),
-                                        )
-                                        .toList()),
+                                          child: Text(
+                                            e,
+                                            style: TextStyle(
+                                              color: selectedList.contains(e)
+                                                  ? appTheme.backgroundColor
+                                                  : appTheme.textMainColor,
+                                              fontFamily: "NotoSans",
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                    .toList(),
                               ),
                             ),
-                            Container(
-                              margin: EdgeInsets.only(top: 10),
-                              child: ElevatedButton(
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                },
-                                style: ElevatedButton.styleFrom(backgroundColor: appTheme.accentColor),
-                                child: Text(
-                                  "close",
-                                  style: TextStyle(color: appTheme.backgroundColor, fontFamily: "Poppins"),
+                          ),
+                          Container(
+                            margin: EdgeInsets.only(top: 10),
+                            child: ElevatedButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: appTheme.accentColor,
+                              ),
+                              child: Text(
+                                "close",
+                                style: TextStyle(
+                                  color: appTheme.backgroundColor,
+                                  fontFamily: "Poppins",
                                 ),
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
-                  );
-                },
-                icon: Icon(
-                  Icons.grid_3x3_rounded,
-                  color: appTheme.textMainColor,
-                ))
+                  ),
+                );
+              },
+              icon: Icon(Icons.grid_3x3_rounded, color: appTheme.textMainColor),
+            ),
           ],
         ),
         SingleChildScrollView(
@@ -555,14 +640,20 @@ class _GenresPageState extends State<GenresPage> {
                         height: 40,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                            color: selectedList.contains(e) ? appTheme.accentColor : appTheme.backgroundSubColor,
-                            borderRadius: BorderRadius.circular(13)),
+                          color: selectedList.contains(e)
+                              ? appTheme.accentColor
+                              : appTheme.backgroundSubColor,
+                          borderRadius: BorderRadius.circular(13),
+                        ),
                         child: Text(
                           e,
                           style: TextStyle(
-                              color: selectedList.contains(e) ? appTheme.backgroundColor : appTheme.textMainColor,
-                              fontFamily: "NotoSans",
-                              fontWeight: FontWeight.bold),
+                            color: selectedList.contains(e)
+                                ? appTheme.backgroundColor
+                                : appTheme.textMainColor,
+                            fontFamily: "NotoSans",
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),

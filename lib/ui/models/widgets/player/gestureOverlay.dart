@@ -1,6 +1,6 @@
 import 'package:lexstream/core/commons/platform_info.dart';
+
 import 'dart:async';
-import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:flutter/gestures.dart';
@@ -131,11 +131,14 @@ class _GestureOverlayState extends State<GestureOverlay> {
 
     // Add dead zones at top and bottom to prevent accidental triggers (like status bar pulldown)
     final verticalSafeArea = (screenHeight * 0.1).clamp(40.0, 80.0);
-    if (details.localPosition.dy < verticalSafeArea || details.localPosition.dy > screenHeight - verticalSafeArea) {
+    if (details.localPosition.dy < verticalSafeArea ||
+        details.localPosition.dy > screenHeight - verticalSafeArea) {
       return;
     }
 
-    final isAtFreeSpace = details.localPosition.dx > freeSpace && details.localPosition.dx < (screenWidth - freeSpace);
+    final isAtFreeSpace =
+        details.localPosition.dx > freeSpace &&
+        details.localPosition.dx < (screenWidth - freeSpace);
 
     // Add dead zones at left and right edges to prevent interference with system 'back' gestures
     final horizontalSafeArea = 40.0;
@@ -156,7 +159,8 @@ class _GestureOverlayState extends State<GestureOverlay> {
   }
 
   void _onVerticalDragUpdate(DragUpdateDetails details) {
-    if (widget.controlsLocked || _dragStartY == null || _startValue == null) return;
+    if (widget.controlsLocked || _dragStartY == null || _startValue == null)
+      return;
 
     final double dragDistance = _dragStartY! - details.localPosition.dy;
     final double changePercentage = dragDistance / _verticalDragSensitivity;
@@ -177,7 +181,10 @@ class _GestureOverlayState extends State<GestureOverlay> {
 
   // Speed Control
   void _onLongPressStart(LongPressStartDetails details) {
-    if (widget.isDesktop || widget.controlsLocked || !widget.enableHoldToSpeedUp) return;
+    if (widget.isDesktop ||
+        widget.controlsLocked ||
+        !widget.enableHoldToSpeedUp)
+      return;
 
     _isSpeedingUp = true;
     _lastSpeedChangeOffset = null;
@@ -222,9 +229,15 @@ class _GestureOverlayState extends State<GestureOverlay> {
         behavior: HitTestBehavior.translucent,
         onTapDown: _handleTapDown,
         onTap: _handleTap,
-        onVerticalDragStart: isDesktop || disableGestures ? null : _onVerticalDragStart,
-        onVerticalDragUpdate: isDesktop || disableGestures ? null : _onVerticalDragUpdate,
-        onVerticalDragEnd: isDesktop || disableGestures ? null : _onVerticalDragEnd,
+        onVerticalDragStart: isDesktop || disableGestures
+            ? null
+            : _onVerticalDragStart,
+        onVerticalDragUpdate: isDesktop || disableGestures
+            ? null
+            : _onVerticalDragUpdate,
+        onVerticalDragEnd: isDesktop || disableGestures
+            ? null
+            : _onVerticalDragEnd,
         onLongPressStart: _onLongPressStart,
         onLongPressMoveUpdate: _onLongPressMoveUpdate,
         onLongPressEnd: _onLongPressEnd,

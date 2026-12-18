@@ -1,4 +1,5 @@
 import 'package:lexstream/core/commons/platform_info.dart';
+
 import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
@@ -28,10 +29,14 @@ class _FileExplorerState extends State<FileExplorer> {
     }
   }
 
-  final _rootDir = (currentUserSettings?.downloadPath ?? "/storage/emulated/0/Download/lexstream");
+  final _rootDir =
+      (currentUserSettings?.downloadPath ??
+      "/storage/emulated/0/Download/lexstream");
 
   String _getFileName(String path) {
-    return PlatformInfo.isWindows ? path.split("\\").last : path.split("/").last;
+    return PlatformInfo.isWindows
+        ? path.split("\\").last
+        : path.split("/").last;
   }
 
   void _navBack() {
@@ -42,7 +47,9 @@ class _FileExplorerState extends State<FileExplorer> {
 
   bool get _canGoBack => currentDir.path != _rootDir;
   Future<void> _readDir() async {
-    currentDirPathSplit = currentDir.path.split(PlatformInfo.isWindows ? "\\" : "/");
+    currentDirPathSplit = currentDir.path.split(
+      PlatformInfo.isWindows ? "\\" : "/",
+    );
     setState(() {
       _loadingFiles = true;
     });
@@ -61,7 +68,10 @@ class _FileExplorerState extends State<FileExplorer> {
     );
   }
 
-  Directory currentDir = Directory(currentUserSettings?.downloadPath ?? '/storage/emulated/0/Download/lexstream');
+  Directory currentDir = Directory(
+    currentUserSettings?.downloadPath ??
+        '/storage/emulated/0/Download/lexstream',
+  );
 
   List<FileSystemEntity> entities = [];
 
@@ -116,8 +126,10 @@ class _FileExplorerState extends State<FileExplorer> {
 
   Widget _currentPathAndFile() {
     return Container(
-      decoration:
-          BoxDecoration(color: appTheme.backgroundSubColor.withAlpha(100), borderRadius: BorderRadius.circular(10)),
+      decoration: BoxDecoration(
+        color: appTheme.backgroundSubColor.withAlpha(100),
+        borderRadius: BorderRadius.circular(10),
+      ),
       padding: EdgeInsets.symmetric(vertical: 12, horizontal: 13),
       margin: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
       child: Row(
@@ -129,7 +141,10 @@ class _FileExplorerState extends State<FileExplorer> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    currentDirPathSplit.sublist(0, currentDirPathSplit.length - 1).join('/') + "/",
+                    currentDirPathSplit
+                            .sublist(0, currentDirPathSplit.length - 1)
+                            .join('/') +
+                        "/",
                     style: TextStyle(fontSize: 12),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -146,15 +161,17 @@ class _FileExplorerState extends State<FileExplorer> {
             SizedBox(
               height: 20,
               width: 20,
-              child: CircularProgressIndicator(
-                color: appTheme.textSubColor,
-              ),
+              child: CircularProgressIndicator(color: appTheme.textSubColor),
             )
           else
             Text(
               "${entities.length} items",
-              style: TextStyle(fontSize: 12, fontFamily: "NunitoSans", fontWeight: FontWeight.bold),
-            )
+              style: TextStyle(
+                fontSize: 12,
+                fontFamily: "NunitoSans",
+                fontWeight: FontWeight.bold,
+              ),
+            ),
         ],
       ),
     );
@@ -172,44 +189,50 @@ class _FileExplorerState extends State<FileExplorer> {
         children: [
           Padding(
             padding: const EdgeInsets.only(right: 12),
-            child: Icon(
-              Icons.folder_rounded,
-              size: 28,
-            ),
+            child: Icon(Icons.folder_rounded, size: 28),
           ),
           Expanded(
-              child: Text(
-            _getFileName(entity.path),
-            style: _titleStyle(),
-            overflow: TextOverflow.ellipsis,
-          )),
+            child: Text(
+              _getFileName(entity.path),
+              style: _titleStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           InkWell(
-              onTapUp: (details) {
-                final offset = details.globalPosition;
-                showMenu(
-                    context: context,
-                    color: appTheme.backgroundSubColor,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                    positionBuilder: (context, constraints) {
-                      return RelativeRect.fromLTRB(
-                        offset.dx,
-                        offset.dy,
-                        MediaQuery.of(context).size.width - offset.dx,
-                        MediaQuery.of(context).size.height - offset.dy,
-                      );
+            onTapUp: (details) {
+              final offset = details.globalPosition;
+              showMenu(
+                context: context,
+                color: appTheme.backgroundSubColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                positionBuilder: (context, constraints) {
+                  return RelativeRect.fromLTRB(
+                    offset.dx,
+                    offset.dy,
+                    MediaQuery.of(context).size.width - offset.dx,
+                    MediaQuery.of(context).size.height - offset.dy,
+                  );
+                },
+                items: [
+                  PopupMenuItem(
+                    onTap: () {
+                      _deleteDialog(entity, null).then((val) => _readDir());
                     },
-                    items: [
-                      PopupMenuItem(
-                          onTap: () {
-                            _deleteDialog(entity, null).then((val) => _readDir());
-                          },
-                          child: Text(
-                            "Delete",
-                            style: TextStyle(fontFamily: "NotoSans", color: appTheme.textMainColor),
-                          )),
-                    ]);
-              },
-              child: Icon(Icons.more_vert_rounded))
+                    child: Text(
+                      "Delete",
+                      style: TextStyle(
+                        fontFamily: "NotoSans",
+                        color: appTheme.textMainColor,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+            child: Icon(Icons.more_vert_rounded),
+          ),
         ],
       ),
     );
@@ -221,7 +244,9 @@ class _FileExplorerState extends State<FileExplorer> {
 
   Container _fileTile(FileSystemEntity entity) {
     final ep = _episodeNumRegex.firstMatch(entity.path)?.group(1);
-    final isSubtitleFile = entity.path.contains(RegExp(r'\.(ass|srt|vtt|txt)$', caseSensitive: false));
+    final isSubtitleFile = entity.path.contains(
+      RegExp(r'\.(ass|srt|vtt|txt)$', caseSensitive: false),
+    );
     return _tappable(
       entity: entity,
       onTap: () {
@@ -236,44 +261,52 @@ class _FileExplorerState extends State<FileExplorer> {
       child: Row(
         children: [
           Padding(
-            padding: const EdgeInsets.only(right: 16), //12 means symmetrical to folder structure, but feels off here
-            child: Icon(
-              _getTypeIcon(entity.path.split(".").last),
-              size: 28,
-            ),
+            padding: const EdgeInsets.only(
+              right: 16,
+            ), //12 means symmetrical to folder structure, but feels off here
+            child: Icon(_getTypeIcon(entity.path.split(".").last), size: 28),
           ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  ep != null ? "Episode $ep ${isSubtitleFile ? "subtitles" : ""}" : _getFileName(entity.path),
+                  ep != null
+                      ? "Episode $ep ${isSubtitleFile ? "subtitles" : ""}"
+                      : _getFileName(entity.path),
                   style: _titleStyle(),
                   overflow: TextOverflow.ellipsis,
                 ),
                 if (ep != null)
                   Text(
                     "${_toMegs(File(entity.path).lengthSync())} MB",
-                    style: TextStyle(color: appTheme.textSubColor, fontFamily: "NotoSans", fontSize: 13),
+                    style: TextStyle(
+                      color: appTheme.textSubColor,
+                      fontFamily: "NotoSans",
+                      fontSize: 13,
+                    ),
                   ),
               ],
             ),
           ),
           IconButton(
-              onPressed: () {
-                _deleteDialog(entity, null).then((val) => _readDir());
-              },
-              icon: Icon(Icons.delete)),
+            onPressed: () {
+              _deleteDialog(entity, null).then((val) => _readDir());
+            },
+            icon: Icon(Icons.delete),
+          ),
         ],
       ),
     );
   }
 
-  Container _tappable({required Widget child, required FileSystemEntity entity, required void Function() onTap}) {
+  Container _tappable({
+    required Widget child,
+    required FileSystemEntity entity,
+    required void Function() onTap,
+  }) {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 8,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 8),
       // decoration: BoxDecoration(
       // borderRadius: BorderRadius.circular(12),
       // ),
@@ -290,36 +323,44 @@ class _FileExplorerState extends State<FileExplorer> {
 
   Future<T?> _deleteDialog<T>(FileSystemEntity entity, int? id) {
     return showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-              title: Text("You Sure?"),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: Text("no"),
-                ),
-                TextButton(
-                  onPressed: () async {
-                    await _deleteDownload(entity, id);
-                    Navigator.pop(context);
-                  },
-                  style: TextButton.styleFrom(
-                    backgroundColor: appTheme.accentColor,
-                    foregroundColor: appTheme.onAccent,
-                  ),
-                  child: Text("Yes"),
-                ),
-              ],
-              content: Padding(
-                padding: const EdgeInsets.all(5),
-                child: Text('Are you sure to delete "${_getFileName(entity.path)}" from your device?'),
-              ),
-            ));
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text("You Sure?"),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            child: Text("no"),
+          ),
+          TextButton(
+            onPressed: () async {
+              await _deleteDownload(entity, id);
+              Navigator.pop(context);
+            },
+            style: TextButton.styleFrom(
+              backgroundColor: appTheme.accentColor,
+              foregroundColor: appTheme.onAccent,
+            ),
+            child: Text("Yes"),
+          ),
+        ],
+        content: Padding(
+          padding: const EdgeInsets.all(5),
+          child: Text(
+            'Are you sure to delete "${_getFileName(entity.path)}" from your device?',
+          ),
+        ),
+      ),
+    );
   }
 
-  String _toMegs(int sizeInBytes) => (sizeInBytes / (1024 * 1024)).toStringAsFixed(1);
+  String _toMegs(int sizeInBytes) =>
+      (sizeInBytes / (1024 * 1024)).toStringAsFixed(1);
 
-  TextStyle _titleStyle() => TextStyle(fontFamily: "NunitoSans", fontWeight: FontWeight.bold, fontSize: 18);
+  TextStyle _titleStyle() => TextStyle(
+    fontFamily: "NunitoSans",
+    fontWeight: FontWeight.bold,
+    fontSize: 18,
+  );
 }

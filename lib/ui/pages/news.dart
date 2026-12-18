@@ -38,20 +38,21 @@ class _NewsState extends State<News> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: Icon(Icons.arrow_back_rounded,
-          color: appTheme.textMainColor,),
+          icon: Icon(Icons.arrow_back_rounded, color: appTheme.textMainColor),
         ),
         backgroundColor: appTheme.backgroundColor,
         title: Text(
           "News",
-          style: TextStyle(color: appTheme.textMainColor, fontFamily: "Poppins", fontSize: 25),
+          style: TextStyle(
+            color: appTheme.textMainColor,
+            fontFamily: "Poppins",
+            fontSize: 25,
+          ),
         ),
       ),
       body: !loaded
           ? Center(
-              child: CircularProgressIndicator(
-                color: appTheme.accentColor,
-              ),
+              child: CircularProgressIndicator(color: appTheme.accentColor),
             )
           : SingleChildScrollView(
               child: Padding(
@@ -74,19 +75,25 @@ class _NewsState extends State<News> {
                       physics: NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) => GestureDetector(
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (context) => NewsDetails(
-                                    url: newses[index]['url'],
-                                  )));
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  NewsDetails(url: newses[index]['url']),
+                            ),
+                          );
                         },
                         child: Container(
                           decoration: BoxDecoration(color: Colors.transparent),
                           padding: EdgeInsets.only(top: 5, left: 10, right: 10),
-                          child: Cards.NewsCard(newses[index]['title'], newses[index]['image'], newses[index]['date'],
-                              newses[index]['time']),
+                          child: Cards.NewsCard(
+                            newses[index]['title'],
+                            newses[index]['image'],
+                            newses[index]['date'],
+                            newses[index]['time'],
+                          ),
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),

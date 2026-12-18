@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/downloader/downloadManager.dart';
 import 'package:lexstream/core/anime/providers/models.dart';
@@ -38,19 +37,29 @@ class ServerSelectionBottomSheet extends StatefulWidget {
   final ServerSheetType type;
   final int episodeIndex;
 
-  const ServerSelectionBottomSheet({super.key, required this.provider, required this.episodeIndex, required this.type});
+  const ServerSelectionBottomSheet({
+    super.key,
+    required this.provider,
+    required this.episodeIndex,
+    required this.type,
+  });
 
   @override
-  State<ServerSelectionBottomSheet> createState() => ServerSelectionBottomSheetState();
+  State<ServerSelectionBottomSheet> createState() =>
+      ServerSelectionBottomSheetState();
 }
 
-class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> {
+class ServerSelectionBottomSheetState
+    extends State<ServerSelectionBottomSheet> {
   List<VideoStream> streamSources = [];
   List<DownloadStreamOptions> qualities = [];
 
   final src = SourceManager.instance;
 
-  Future<void> getStreams(InfoProvider provider, {bool directElseBlock = false}) async {
+  Future<void> getStreams(
+    InfoProvider provider, {
+    bool directElseBlock = false,
+  }) async {
     streamSources = [];
     if (widget.type == ServerSheetType.download && !directElseBlock) {
       try {
@@ -63,16 +72,23 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
             if (mounted)
               setState(() {
                 if (finished) {
-                  _isLoading = widget.type == ServerSheetType.download ? true : false;
+                  _isLoading = widget.type == ServerSheetType.download
+                      ? true
+                      : false;
                 }
                 streamSources = streamSources + list;
                 if (widget.type == ServerSheetType.download) {
                   list.forEach((element) async {
                     qualities.add(
                       DownloadStreamOptions(
-                        videoStream: QualityStream(quality: element.quality, url: element.url, resolution: "??"),
+                        videoStream: QualityStream(
+                          quality: element.quality,
+                          url: element.url,
+                          resolution: "??",
+                        ),
                         audioStreams: const [],
-                        server: "${element.server}  ${element.backup ? "- backup" : ""}",
+                        server:
+                            "${element.server}  ${element.backup ? "- backup" : ""}",
                         subtitleUrl: element.subtitle,
                         headers: element.customHeaders ?? {},
                       ),
@@ -102,7 +118,9 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
             setState(() {
               streamSources = streamSources + list;
               if (finished) {
-                _isLoading = (widget.type == ServerSheetType.download) ? true : false;
+                _isLoading = (widget.type == ServerSheetType.download)
+                    ? true
+                    : false;
 
                 // we're checking for "_isLoading" since its on download mode if its still on loading.
                 // by doing this, we can just skip a equality check.
@@ -111,11 +129,16 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
                     !_isLoading) {
                   final autoSelected = streamSources.firstWhereOrNull(
                     (element) =>
-                        element.server == widget.provider.previouslyUsedServer &&
-                        element.quality == widget.provider.previouslyUsedServerQuality,
+                        element.server ==
+                            widget.provider.previouslyUsedServer &&
+                        element.quality ==
+                            widget.provider.previouslyUsedServerQuality,
                   );
                   if (autoSelected != null) {
-                    _navigateToPlayer(title, streamSources.indexOf(autoSelected));
+                    _navigateToPlayer(
+                      title,
+                      streamSources.indexOf(autoSelected),
+                    );
                   }
                 }
               }
@@ -127,9 +150,14 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
                   } else {
                     qualities.add(
                       DownloadStreamOptions(
-                        videoStream: QualityStream(quality: element.quality, url: element.url, resolution: "??"),
+                        videoStream: QualityStream(
+                          quality: element.quality,
+                          url: element.url,
+                          resolution: "??",
+                        ),
                         audioStreams: const [],
-                        server: "${element.server}  ${element.backup ? "- backup" : ""}",
+                        server:
+                            "${element.server}  ${element.backup ? "- backup" : ""}",
                         subtitleUrl: element.subtitle,
                         headers: element.customHeaders ?? {},
                       ),
@@ -153,7 +181,9 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
       return ResolvedStreams.empty;
     });
 
-    final subtitleUrl = (source.subtitle?.isNotEmpty ?? false) ? source.subtitle : resolved.subtitleUrl;
+    final subtitleUrl = (source.subtitle?.isNotEmpty ?? false)
+        ? source.subtitle
+        : resolved.subtitleUrl;
 
     final options = resolved.videos.map(
       (video) => DownloadStreamOptions(
@@ -174,7 +204,9 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
 
     final titles = widget.provider.data.title;
     final defaultTitle = titles['english'] ?? titles['romaji'] ?? "";
-    title = (currentUserSettings?.nativeTitle ?? false) ? titles['native'] ?? defaultTitle : defaultTitle;
+    title = (currentUserSettings?.nativeTitle ?? false)
+        ? titles['native'] ?? defaultTitle
+        : defaultTitle;
 
     getStreams(widget.provider);
   }
@@ -199,9 +231,13 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
       titles: widget.provider.data.title,
     );
 
-    final controller = PlatformInfo.isAndroid ? BetterPlayerWrapper() : FvpWrapper();
+    final controller = PlatformInfo.isAndroid
+        ? BetterPlayerWrapper()
+        : FvpWrapper();
     final provider = widget.provider;
-    final navigatorState = (PlatformInfo.isWindows ? AppWrapper.navKey.currentState : Navigator.of(context));
+    final navigatorState = (PlatformInfo.isWindows
+        ? AppWrapper.navKey.currentState
+        : Navigator.of(context));
 
     Navigator.pop(context, true);
 
@@ -223,12 +259,15 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
                     altDatabases: provider.altDatabases,
                     preferDubs: provider.preferDubs,
                     lastWatchDuration:
-                        provider.lastWatchedDurationMap?[provider.watched < provider.epLinks.length
+                        provider.lastWatchedDurationMap?[provider.watched <
+                                provider.epLinks.length
                             ? provider.watched + 1
                             : provider.watched],
                   ),
                 ),
-                ChangeNotifierProvider(create: (context) => PlayerProvider(controller, true)),
+                ChangeNotifierProvider(
+                  create: (context) => PlayerProvider(controller, true),
+                ),
               ],
               child: Watch(controller: controller),
             ),
@@ -242,7 +281,12 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(left: 20, right: 20, top: 10, bottom: MediaQuery.of(context).padding.bottom),
+      padding: EdgeInsets.only(
+        left: 20,
+        right: 20,
+        top: 10,
+        bottom: MediaQuery.of(context).padding.bottom,
+      ),
       width: double.infinity,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -254,10 +298,16 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text("Select Server", style: textStyle().copyWith(fontSize: 23)),
+                Text(
+                  "Select Server",
+                  style: textStyle().copyWith(fontSize: 23),
+                ),
                 Text(
                   "Episode ${widget.episodeIndex + 1}",
-                  style: TextStyle(color: appTheme.textSubColor, fontFamily: "Rubik"),
+                  style: TextStyle(
+                    color: appTheme.textSubColor,
+                    fontFamily: "Rubik",
+                  ),
                 ),
               ],
             ),
@@ -270,21 +320,30 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
                       if (streamSources.isNotEmpty) _list(),
                       Container(
                         padding: EdgeInsets.only(bottom: 10),
-                        child: Center(child: CircularProgressIndicator(color: appTheme.accentColor)),
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: appTheme.accentColor,
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 )
               : streamSources.isNotEmpty
               ? ConstrainedBox(
-                  constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height / 2),
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.of(context).size.height / 2,
+                  ),
                   child: _list(),
                 )
               : Container(
                   height: 100,
                   padding: EdgeInsets.only(bottom: 10, top: 20),
                   child: Center(
-                    child: Text("Woah! empty list of servers!", style: TextStyle(fontFamily: "Rubik", fontSize: 18)),
+                    child: Text(
+                      "Woah! empty list of servers!",
+                      style: TextStyle(fontFamily: "Rubik", fontSize: 18),
+                    ),
                   ),
                 ),
         ],
@@ -295,7 +354,10 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
   ListView _list() {
     return widget.type == ServerSheetType.watch
         ? ListView.builder(
-            padding: EdgeInsets.symmetric(vertical: 10, horizontal: PlatformInfo.isAndroid ? 10 : 15),
+            padding: EdgeInsets.symmetric(
+              vertical: 10,
+              horizontal: PlatformInfo.isAndroid ? 10 : 15,
+            ),
             shrinkWrap: true,
             itemCount: streamSources.length,
             itemBuilder: (context, index) {
@@ -304,7 +366,10 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
               return SourceTile(
                 source: source,
                 onTap: () async {
-                  await widget.provider.updatePrevUsedServer(source.server, source.quality);
+                  await widget.provider.updatePrevUsedServer(
+                    source.server,
+                    source.quality,
+                  );
                   return _navigateToPlayer(title, index);
                 },
               );
@@ -313,8 +378,11 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
         : ListView.builder(
             itemCount: qualities.length,
             shrinkWrap: true,
-            itemBuilder: (BuildContext context, ind) =>
-                _DownloadTile(stream: qualities[ind], parentSheet: widget, title: title),
+            itemBuilder: (BuildContext context, ind) => _DownloadTile(
+              stream: qualities[ind],
+              parentSheet: widget,
+              title: title,
+            ),
           );
   }
 
@@ -325,7 +393,11 @@ class ServerSelectionBottomSheetState extends State<ServerSelectionBottomSheet> 
 }
 
 class _DownloadTile extends StatefulWidget {
-  const _DownloadTile({required this.stream, required this.parentSheet, required this.title});
+  const _DownloadTile({
+    required this.stream,
+    required this.parentSheet,
+    required this.title,
+  });
 
   final DownloadStreamOptions stream;
   final ServerSelectionBottomSheet parentSheet;
@@ -349,7 +421,8 @@ class _DownloadTileState extends State<_DownloadTile> {
     final preferedLangIdx = streams.indexWhere(
       (a) => widget.parentSheet.provider.preferDubs
           ? a.isEnglish
-          : a.language.toLowerCase() == "jp" || a.language.toLowerCase() == "japanese",
+          : a.language.toLowerCase() == "jp" ||
+                a.language.toLowerCase() == "japanese",
     );
     _selectedAudioIndex = preferedLangIdx != -1 ? preferedLangIdx : 0;
   }
@@ -361,7 +434,9 @@ class _DownloadTileState extends State<_DownloadTile> {
     final episodeNum = "${widget.parentSheet.episodeIndex + 1}";
     final fileName = "${widget.title} EP ${episodeNum.padLeft(2, '0')}";
 
-    final audioStreams = audioOverride != null ? [audioOverride] : widget.stream.audioStreams;
+    final audioStreams = audioOverride != null
+        ? [audioOverride]
+        : widget.stream.audioStreams;
 
     DownloadManager()
         .addDownloadTask(
@@ -415,11 +490,19 @@ class _DownloadTileState extends State<_DownloadTile> {
                           children: [
                             Text(
                               "${widget.stream.server}",
-                              style: TextStyle(color: appTheme.accentColor, fontSize: 18, fontFamily: "Rubik"),
+                              style: TextStyle(
+                                color: appTheme.accentColor,
+                                fontSize: 18,
+                                fontFamily: "Rubik",
+                              ),
                             ),
                             Text(
                               "${widget.stream.videoStream.quality}",
-                              style: TextStyle(color: appTheme.textMainColor, fontSize: 18, fontFamily: "Rubik"),
+                              style: TextStyle(
+                                color: appTheme.textMainColor,
+                                fontSize: 18,
+                                fontFamily: "Rubik",
+                              ),
                             ),
                           ],
                         ),
@@ -429,7 +512,10 @@ class _DownloadTileState extends State<_DownloadTile> {
                       AnimatedRotation(
                         turns: _expanded ? 0.5 : 0,
                         duration: Duration(milliseconds: 200),
-                        child: Icon(Icons.expand_more, color: appTheme.textSubColor),
+                        child: Icon(
+                          Icons.expand_more,
+                          color: appTheme.textSubColor,
+                        ),
                       ),
                   ],
                 ),
@@ -457,11 +543,19 @@ class _DownloadTileState extends State<_DownloadTile> {
           padding: EdgeInsets.only(top: 4, bottom: 8),
           child: Row(
             children: [
-              Icon(Icons.audiotrack_rounded, size: 16, color: appTheme.textSubColor),
+              Icon(
+                Icons.audiotrack_rounded,
+                size: 16,
+                color: appTheme.textSubColor,
+              ),
               SizedBox(width: 6),
               Text(
                 "Audio Track",
-                style: TextStyle(color: appTheme.textSubColor, fontSize: 14, fontFamily: "Rubik"),
+                style: TextStyle(
+                  color: appTheme.textSubColor,
+                  fontSize: 14,
+                  fontFamily: "Rubik",
+                ),
               ),
             ],
           ),
@@ -486,7 +580,11 @@ class _DownloadTileState extends State<_DownloadTile> {
               ),
               selectedColor: appTheme.accentColor,
               backgroundColor: appTheme.backgroundColor,
-              side: BorderSide(color: selected ? appTheme.accentColor : appTheme.textSubColor.withAlpha(80)),
+              side: BorderSide(
+                color: selected
+                    ? appTheme.accentColor
+                    : appTheme.textSubColor.withAlpha(80),
+              ),
               onSelected: (val) {
                 if (val) setState(() => _selectedAudioIndex = index);
               },
@@ -505,7 +603,9 @@ class _DownloadTileState extends State<_DownloadTile> {
             style: FilledButton.styleFrom(
               backgroundColor: appTheme.accentColor,
               foregroundColor: appTheme.onAccent,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
           ),
         ),

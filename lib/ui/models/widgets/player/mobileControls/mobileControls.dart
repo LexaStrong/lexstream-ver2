@@ -55,7 +55,9 @@ class _MobileControlsState extends State<MobileControls> {
         provider.controller.play();
         break;
       case LogicalKeyboardKey.mediaTrackNext:
-        if (dataProvider.state.currentEpIndex + 1 == dataProvider.epLinks.length) return;
+        if (dataProvider.state.currentEpIndex + 1 ==
+            dataProvider.epLinks.length)
+          return;
         provider.playPreloadedEpisode(dataProvider);
         break;
       case LogicalKeyboardKey.mediaTrackPrevious:
@@ -93,7 +95,9 @@ class _MobileControlsState extends State<MobileControls> {
         }
 
       default:
-        print("Unhandled key: ${event.logicalKey.keyLabel} (${event.logicalKey.keyId}) type: ${event.deviceType.name}");
+        print(
+          "Unhandled key: ${event.logicalKey.keyLabel} (${event.logicalKey.keyId}) type: ${event.deviceType.name}",
+        );
     }
   }
 
@@ -105,7 +109,9 @@ class _MobileControlsState extends State<MobileControls> {
     dataProvider = context.read<PlayerDataProvider>();
     provider = context.read<PlayerProvider>();
 
-    final locked = context.select<PlayerDataProvider, bool>((p) => p.state.controlsLocked);
+    final locked = context.select<PlayerDataProvider, bool>(
+      (p) => p.state.controlsLocked,
+    );
 
     return KeyboardListener(
       focusNode: _fn,
@@ -116,7 +122,12 @@ class _MobileControlsState extends State<MobileControls> {
           double LRpadding = 30;
           if (orientation == Orientation.portrait) LRpadding = 10;
           return Padding(
-            padding: EdgeInsets.only(top: 15, left: LRpadding, right: LRpadding, bottom: 5),
+            padding: EdgeInsets.only(
+              top: 15,
+              left: LRpadding,
+              right: LRpadding,
+              bottom: 5,
+            ),
             child: Column(
               children: [
                 Expanded(
@@ -124,7 +135,11 @@ class _MobileControlsState extends State<MobileControls> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       TopControls(context: context),
-                      Expanded(child: locked ? lockedCenterControls() : centerControls(context)),
+                      Expanded(
+                        child: locked
+                            ? lockedCenterControls()
+                            : centerControls(context),
+                      ),
                       Expanded(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.end,
@@ -134,7 +149,8 @@ class _MobileControlsState extends State<MobileControls> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 _TimeLabel(),
-                                if (megaSkipDuration != null) locked ? Container() : megaSkipButton(),
+                                if (megaSkipDuration != null)
+                                  locked ? Container() : megaSkipButton(),
                               ],
                             ),
                             Container(
@@ -149,13 +165,22 @@ class _MobileControlsState extends State<MobileControls> {
                                         trackHeight: 1.3,
                                         thumbColor: appTheme.accentColor,
                                         activeTrackColor: appTheme.accentColor,
-                                        inactiveTrackColor: Color.fromARGB(255, 121, 121, 121),
-                                        secondaryActiveTrackColor: Color.fromARGB(255, 167, 167, 167),
+                                        inactiveTrackColor: Color.fromARGB(
+                                          255,
+                                          121,
+                                          121,
+                                          121,
+                                        ),
+                                        secondaryActiveTrackColor:
+                                            Color.fromARGB(255, 167, 167, 167),
                                         thumbShape: locked
                                             ? SliderComponentShape.noThumb
-                                            : RoundSliderThumbShape(enabledThumbRadius: 6),
+                                            : RoundSliderThumbShape(
+                                                enabledThumbRadius: 6,
+                                              ),
                                         trackShape: EdgeToEdgeTrackShape(),
-                                        overlayShape: SliderComponentShape.noThumb,
+                                        overlayShape:
+                                            SliderComponentShape.noThumb,
                                       ),
                                     ),
                                   ),
@@ -217,7 +242,11 @@ class _MobileControlsState extends State<MobileControls> {
                     : isAtEd
                     ? "Skip Ed"
                     : "+$megaSkipDuration",
-                style: TextStyle(color: Colors.white, fontFamily: "Rubik", fontSize: 17),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontFamily: "Rubik",
+                  fontSize: 17,
+                ),
               ),
             ),
             Icon(Icons.fast_forward_rounded, color: Colors.white),
@@ -237,7 +266,9 @@ class _MobileControlsState extends State<MobileControls> {
             Container(
               width: 40,
               height: 40,
-              child: Center(child: CircularProgressIndicator(color: appTheme.accentColor)),
+              child: Center(
+                child: CircularProgressIndicator(color: appTheme.accentColor),
+              ),
             ),
         ],
       ),
@@ -260,7 +291,8 @@ class _MobileControlsState extends State<MobileControls> {
               child: InkWell(
                 borderRadius: BorderRadius.circular(10),
                 onTap: () async {
-                  if (dataProvider.state.currentEpIndex == 0) return floatingSnackBar("Already on the first episode");
+                  if (dataProvider.state.currentEpIndex == 0)
+                    return floatingSnackBar("Already on the first episode");
                   showSheet(
                     context,
                     CustomControlsBottomSheet(
@@ -270,7 +302,11 @@ class _MobileControlsState extends State<MobileControls> {
                     ),
                   );
                 },
-                child: Icon(Icons.skip_previous_rounded, color: Colors.white, size: 40),
+                child: Icon(
+                  Icons.skip_previous_rounded,
+                  color: Colors.white,
+                  size: 40,
+                ),
               ),
             ),
           ),
@@ -283,9 +319,15 @@ class _MobileControlsState extends State<MobileControls> {
               child: InkWell(
                 borderRadius: BorderRadius.circular(10),
                 onTap: () {
-                  provider.fastForward(skipDuration != null ? -skipDuration! : -10);
+                  provider.fastForward(
+                    skipDuration != null ? -skipDuration! : -10,
+                  );
                 },
-                child: Icon(Icons.fast_rewind_rounded, color: Colors.white, size: 40),
+                child: Icon(
+                  Icons.fast_rewind_rounded,
+                  color: Colors.white,
+                  size: 40,
+                ),
               ),
             ),
           ),
@@ -300,7 +342,11 @@ class _MobileControlsState extends State<MobileControls> {
                 onTap: () {
                   provider.fastForward(skipDuration ?? 10);
                 },
-                child: Icon(Icons.fast_forward_rounded, color: Colors.white, size: 40),
+                child: Icon(
+                  Icons.fast_forward_rounded,
+                  color: Colors.white,
+                  size: 40,
+                ),
               ),
             ),
           ),
@@ -314,8 +360,11 @@ class _MobileControlsState extends State<MobileControls> {
                 borderRadius: BorderRadius.circular(10),
                 onTap: () async {
                   //get next episode sources!
-                  if (dataProvider.state.currentEpIndex + 1 == dataProvider.epLinks.length)
-                    return floatingSnackBar("You are already in the final episode!");
+                  if (dataProvider.state.currentEpIndex + 1 ==
+                      dataProvider.epLinks.length)
+                    return floatingSnackBar(
+                      "You are already in the final episode!",
+                    );
                   if (dataProvider.state.preloadedSources.isNotEmpty) {
                     print("from preload");
                     provider.playPreloadedEpisode(dataProvider);
@@ -330,7 +379,11 @@ class _MobileControlsState extends State<MobileControls> {
                     );
                   }
                 },
-                child: Icon(Icons.skip_next_rounded, color: Colors.white, size: 40),
+                child: Icon(
+                  Icons.skip_next_rounded,
+                  color: Colors.white,
+                  size: 40,
+                ),
               ),
             ),
           ),
@@ -355,7 +408,9 @@ class _PlayStateIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final playState = context.select<PlayerProvider, PlayerState>((p) => p.state.playerState);
+    final playState = context.select<PlayerProvider, PlayerState>(
+      (p) => p.state.playerState,
+    );
     return Container(
       // padding: EdgeInsets.only(left: 35, right: 35),
       child: playState != PlayerState.buffering
@@ -377,7 +432,9 @@ class _PlayStateIndicator extends StatelessWidget {
                     }
                   },
                   child: Icon(
-                    playState == PlayerState.playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                    playState == PlayerState.playing
+                        ? Icons.pause_rounded
+                        : Icons.play_arrow_rounded,
                     color: Colors.white,
                     size: 45,
                   ),
@@ -388,7 +445,9 @@ class _PlayStateIndicator extends StatelessWidget {
               width: 65,
               height: 65,
               margin: EdgeInsets.only(left: 5, right: 5),
-              child: Center(child: CircularProgressIndicator(color: appTheme.accentColor)),
+              child: Center(
+                child: CircularProgressIndicator(color: appTheme.accentColor),
+              ),
             ),
     );
   }
@@ -421,7 +480,8 @@ class EdgeToEdgeTrackShape extends RoundedRectSliderTrackShape {
   }) {
     final double trackHeight = sliderTheme.trackHeight ?? 2.0;
     final double trackWidth = parentBox.size.width;
-    final double trackTop = offset.dy + (parentBox.size.height - trackHeight) / 2;
+    final double trackTop =
+        offset.dy + (parentBox.size.height - trackHeight) / 2;
     return Rect.fromLTWH(offset.dx, trackTop, trackWidth, trackHeight);
   }
 }

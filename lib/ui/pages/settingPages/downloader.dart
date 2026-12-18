@@ -15,7 +15,6 @@ class DownloaderSettings extends StatefulWidget {
 }
 
 class _DownloaderSettingsState extends State<DownloaderSettings> {
-
   @override
   void initState() {
     super.initState();
@@ -48,99 +47,122 @@ class _DownloaderSettingsState extends State<DownloaderSettings> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: appTheme.backgroundColor,
-        body: SingleChildScrollView(
-          child: Container(
-            padding: pagePadding(context, bottom: true),
-            child: Column(
-              children: [
-                settingPagesTitleHeader(context, "Downloader"),
-                ToggleItem(
-                    label: "Use faster downloading",
-                    value: fasterDownloads,
-                    onTapFunction: () {
-                      setState(() {
-                        fasterDownloads = !fasterDownloads;
-                      });
-                      writeSettings(SettingsModel(fasterDownloads: fasterDownloads));
-                    },
-                    description: "download 2x items per batch"),
-                ToggleItem(
-                    label: "Queued downloads",
-                    value: useQueuedDownloads,
-                    description: "Download items one by one",
-                    onTapFunction: () {
-                      setState(() {
-                        useQueuedDownloads = !useQueuedDownloads;
-                      });
-                      writeSettings(SettingsModel(useQueuedDownloads: useQueuedDownloads));
-                    }),
+      backgroundColor: appTheme.backgroundColor,
+      body: SingleChildScrollView(
+        child: Container(
+          padding: pagePadding(context, bottom: true),
+          child: Column(
+            children: [
+              settingPagesTitleHeader(context, "Downloader"),
+              ToggleItem(
+                label: "Use faster downloading",
+                value: fasterDownloads,
+                onTapFunction: () {
+                  setState(() {
+                    fasterDownloads = !fasterDownloads;
+                  });
+                  writeSettings(
+                    SettingsModel(fasterDownloads: fasterDownloads),
+                  );
+                },
+                description: "download 2x items per batch",
+              ),
+              ToggleItem(
+                label: "Queued downloads",
+                value: useQueuedDownloads,
+                description: "Download items one by one",
+                onTapFunction: () {
+                  setState(() {
+                    useQueuedDownloads = !useQueuedDownloads;
+                  });
+                  writeSettings(
+                    SettingsModel(useQueuedDownloads: useQueuedDownloads),
+                  );
+                },
+              ),
 
-                // f**k experimental notice
-                ToggleItem(
-                    label: "Use MKV Remuxer",
-                    value: useRemuxer,
-                    description: "Remux streams to MKV",
-                    onTapFunction: () {
-                      setState(() {
-                        useRemuxer = !useRemuxer;
-                      });
-                      writeSettings(SettingsModel(useMkvRemuxer: useRemuxer));
-                    }),
-                ToggleItem(
-                    label: "Write subtitle to video",
-                    value: writeSubtitleTrackToVideo,
-                    description: "only works while remuxing",
-                    onTapFunction: () {
-                      setState(() {
-                        writeSubtitleTrackToVideo = !writeSubtitleTrackToVideo;
-                      });
-                      writeSettings(SettingsModel(writeSubtitleTrackToVideo: writeSubtitleTrackToVideo));
-                    }),
-                InkWell(
-                  onTap: () async {
-                    String? dir;
-                    // if (Platform.isWindows) {
-                    //   dir = await FilePickerWindows().getDirectoryPath();
-                    // } else if (Platform.isLinux) {
-                    //   dir = await FilePickerLinux().getDirectoryPath();
-                    // } else {
-                      dir = await FilePicker.getDirectoryPath();
-                    // }
-                    if (dir == null) return;
-                    print("Path set to: $dir");
-                    await Settings().writeSettings(SettingsModel(downloadPath: dir));
-                    setState(() {});
-                    floatingSnackBar("might need to provide 'allow access to all files' while downloading!");
-                  },
-                  child: Container(
-                    padding: EdgeInsets.only(top: 10, bottom: 10, left: 20, right: 20),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Download path",
-                              style: textStyle(),
-                            ),
-                            Text(
-                              currentUserSettings?.downloadPath ?? "Default downloads directory",
-                              style: textStyle().copyWith(color: appTheme.textSubColor, fontSize: 12),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        ),
-                        Icon(Icons.navigate_next_rounded)
-                      ],
+              // f**k experimental notice
+              ToggleItem(
+                label: "Use MKV Remuxer",
+                value: useRemuxer,
+                description: "Remux streams to MKV",
+                onTapFunction: () {
+                  setState(() {
+                    useRemuxer = !useRemuxer;
+                  });
+                  writeSettings(SettingsModel(useMkvRemuxer: useRemuxer));
+                },
+              ),
+              ToggleItem(
+                label: "Write subtitle to video",
+                value: writeSubtitleTrackToVideo,
+                description: "only works while remuxing",
+                onTapFunction: () {
+                  setState(() {
+                    writeSubtitleTrackToVideo = !writeSubtitleTrackToVideo;
+                  });
+                  writeSettings(
+                    SettingsModel(
+                      writeSubtitleTrackToVideo: writeSubtitleTrackToVideo,
                     ),
+                  );
+                },
+              ),
+              InkWell(
+                onTap: () async {
+                  String? dir;
+                  // if (Platform.isWindows) {
+                  //   dir = await FilePickerWindows().getDirectoryPath();
+                  // } else if (Platform.isLinux) {
+                  //   dir = await FilePickerLinux().getDirectoryPath();
+                  // } else {
+                  dir = await FilePicker.getDirectoryPath();
+                  // }
+                  if (dir == null) return;
+                  print("Path set to: $dir");
+                  await Settings().writeSettings(
+                    SettingsModel(downloadPath: dir),
+                  );
+                  setState(() {});
+                  floatingSnackBar(
+                    "might need to provide 'allow access to all files' while downloading!",
+                  );
+                },
+                child: Container(
+                  padding: EdgeInsets.only(
+                    top: 10,
+                    bottom: 10,
+                    left: 20,
+                    right: 20,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("Download path", style: textStyle()),
+                          Text(
+                            currentUserSettings?.downloadPath ??
+                                "Default downloads directory",
+                            style: textStyle().copyWith(
+                              color: appTheme.textSubColor,
+                              fontSize: 12,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                      Icon(Icons.navigate_next_rounded),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ));
+        ),
+      ),
+    );
   }
 }

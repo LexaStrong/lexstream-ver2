@@ -53,7 +53,8 @@ class SubtitleSettings {
       strokeWidth: strokeWidth ?? this.strokeWidth,
       fontSize: fontSize ?? this.fontSize,
       bottomMargin: bottomMargin ?? this.bottomMargin,
-      backgroundTransparency: backgroundTransparency ?? this.backgroundTransparency,
+      backgroundTransparency:
+          backgroundTransparency ?? this.backgroundTransparency,
       bold: bold ?? this.bold,
       enableShadows: enableShadows ?? this.enableShadows,
     );
@@ -76,16 +77,21 @@ class SubtitleSettings {
 
   factory SubtitleSettings.fromMap(Map<dynamic, dynamic> map) {
     return SubtitleSettings(
-        textColor: Color(map['textColor'] as int? ?? Colors.white.toInt()),
-        strokeColor: Color(map['strokeColor'] as int? ?? Colors.black.toInt()),
-        backgroundColor: Color((map['backgroundColor'] ?? Colors.black.toInt()) as int),
-        fontFamily: map['fontFamily'] != null ? map['fontFamily'] as String : "Rubik",
-        strokeWidth: (map['strokeWidth'] ?? 1.1) as double,
-        fontSize: (map['fontSize'] ?? 24) as double,
-        bottomMargin: (map['bottomMargin'] ?? 30) as double,
-        backgroundTransparency: (map['backgroundTransparency'] ?? 0) as double,
-        bold: (map['bold'] ?? false) as bool,
-        enableShadows: (map['enableShadows'] ?? true) as bool);
+      textColor: Color(map['textColor'] as int? ?? Colors.white.toInt()),
+      strokeColor: Color(map['strokeColor'] as int? ?? Colors.black.toInt()),
+      backgroundColor: Color(
+        (map['backgroundColor'] ?? Colors.black.toInt()) as int,
+      ),
+      fontFamily: map['fontFamily'] != null
+          ? map['fontFamily'] as String
+          : "Rubik",
+      strokeWidth: (map['strokeWidth'] ?? 1.1) as double,
+      fontSize: (map['fontSize'] ?? 24) as double,
+      bottomMargin: (map['bottomMargin'] ?? 30) as double,
+      backgroundTransparency: (map['backgroundTransparency'] ?? 0) as double,
+      bold: (map['bold'] ?? false) as bool,
+      enableShadows: (map['enableShadows'] ?? true) as bool,
+    );
   }
 
   String toJson() => json.encode(toMap());

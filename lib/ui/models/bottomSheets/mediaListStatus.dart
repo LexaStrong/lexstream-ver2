@@ -11,21 +11,22 @@ import 'package:flutter/material.dart';
 class MediaListStatusBottomSheet extends StatefulWidget {
   final InfoProvider provider;
 
-  const MediaListStatusBottomSheet({
-    super.key,
-    required this.provider,
-  });
+  const MediaListStatusBottomSheet({super.key, required this.provider});
 
   @override
-  State<MediaListStatusBottomSheet> createState() => _MediaListStatusBottomSheetState();
+  State<MediaListStatusBottomSheet> createState() =>
+      _MediaListStatusBottomSheetState();
 }
 
-class _MediaListStatusBottomSheetState extends State<MediaListStatusBottomSheet> {
+class _MediaListStatusBottomSheetState
+    extends State<MediaListStatusBottomSheet> {
   @override
   void initState() {
     super.initState();
     itemList = makeItemList();
-    textEditingController.value = TextEditingValue(text: "${widget.provider.watched}");
+    textEditingController.value = TextEditingValue(
+      text: "${widget.provider.watched}",
+    );
   }
 
   final List<String> statuses = ["PLANNING", "CURRENT", "DROPPED", "COMPLETED"];
@@ -102,11 +103,13 @@ class _MediaListStatusBottomSheetState extends State<MediaListStatusBottomSheet>
                   color: Colors.black.withAlpha(51),
                   blurRadius: 20,
                   offset: Offset(0, 5),
-                )
+                ),
               ]
             : null,
       ),
-      width: isDialog ? min(500, MediaQuery.of(context).size.width * 0.85) : double.infinity,
+      width: isDialog
+          ? min(500, MediaQuery.of(context).size.width * 0.85)
+          : double.infinity,
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -150,24 +153,33 @@ class _MediaListStatusBottomSheetState extends State<MediaListStatusBottomSheet>
                       child: markedDelete
                           ? Text(
                               "REMOVED",
-                              style: TextStyle(fontWeight: FontWeight.bold, fontFamily: "Poppins", fontSize: 16),
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontFamily: "Poppins",
+                                fontSize: 16,
+                              ),
                             )
                           : LayoutBuilder(
-                            builder:(context, constraints) => DropdownMenu(
+                              builder: (context, constraints) => DropdownMenu(
                                 controller: menuController,
                                 onSelected: (value) {
-                                  if (value != initialSelection) selectedValue = value;
+                                  if (value != initialSelection)
+                                    selectedValue = value;
                                 },
                                 width: constraints.maxWidth,
                                 enableSearch: false,
                                 menuStyle: MenuStyle(
-                                  backgroundColor: WidgetStatePropertyAll(appTheme.backgroundColor),
+                                  backgroundColor: WidgetStatePropertyAll(
+                                    appTheme.backgroundColor,
+                                  ),
                                   shape: WidgetStatePropertyAll(
                                     RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(12),
                                       side: BorderSide(
                                         width: 1,
-                                        color: appTheme.textMainColor.withAlpha(51),
+                                        color: appTheme.textMainColor.withAlpha(
+                                          51,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -183,13 +195,20 @@ class _MediaListStatusBottomSheetState extends State<MediaListStatusBottomSheet>
                                   filled: true,
                                   fillColor: appTheme.backgroundColor,
                                   border: OutlineInputBorder(
-                                    borderSide: BorderSide(width: 1, color: appTheme.textMainColor.withAlpha(51)),
+                                    borderSide: BorderSide(
+                                      width: 1,
+                                      color: appTheme.textMainColor.withAlpha(
+                                        51,
+                                      ),
+                                    ),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderSide: BorderSide(
                                       width: 1,
-                                      color: appTheme.textMainColor.withAlpha(51),
+                                      color: appTheme.textMainColor.withAlpha(
+                                        51,
+                                      ),
                                     ),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -200,21 +219,34 @@ class _MediaListStatusBottomSheetState extends State<MediaListStatusBottomSheet>
                                     ),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 12,
+                                  ),
                                 ),
                                 initialSelection: getInitialSelection(),
                                 dropdownMenuEntries: itemList,
                               ),
-                          ),
+                            ),
                     ),
                   ),
                   IconButton.outlined(
                     style: ButtonStyle(
-                      side: WidgetStatePropertyAll(BorderSide(color: appTheme.textMainColor.withAlpha(51))),
-                      shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                      side: WidgetStatePropertyAll(
+                        BorderSide(color: appTheme.textMainColor.withAlpha(51)),
+                      ),
+                      shape: WidgetStatePropertyAll(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
                       padding: WidgetStatePropertyAll(EdgeInsets.zero),
                       minimumSize: WidgetStatePropertyAll(Size(55, 55)),
-                      backgroundColor: WidgetStatePropertyAll(markedDelete ? appTheme.accentColor : appTheme.backgroundColor),
+                      backgroundColor: WidgetStatePropertyAll(
+                        markedDelete
+                            ? appTheme.accentColor
+                            : appTheme.backgroundColor,
+                      ),
                     ),
                     onPressed: () {
                       setState(() {
@@ -223,7 +255,9 @@ class _MediaListStatusBottomSheetState extends State<MediaListStatusBottomSheet>
                     },
                     icon: Icon(
                       Icons.delete_outline_rounded,
-                      color: markedDelete ? appTheme.onAccent : appTheme.accentColor,
+                      color: markedDelete
+                          ? appTheme.onAccent
+                          : appTheme.accentColor,
                     ),
                   ),
                   // _ProgressButton(
@@ -271,10 +305,15 @@ class _MediaListStatusBottomSheetState extends State<MediaListStatusBottomSheet>
                   _ProgressButton(
                     icon: Icons.remove_rounded,
                     onPressed: () {
-                      final currentNumber =
-                          int.parse(textEditingController.value.text.isEmpty ? "0" : textEditingController.value.text);
+                      final currentNumber = int.parse(
+                        textEditingController.value.text.isEmpty
+                            ? "0"
+                            : textEditingController.value.text,
+                      );
                       if (currentNumber < 1) return;
-                      textEditingController.value = TextEditingValue(text: "${currentNumber - 1}");
+                      textEditingController.value = TextEditingValue(
+                        text: "${currentNumber - 1}",
+                      );
                     },
                     color: appTheme.textMainColor,
                     backgroundColor: appTheme.textMainColor.withAlpha(25),
@@ -295,7 +334,9 @@ class _MediaListStatusBottomSheetState extends State<MediaListStatusBottomSheet>
                         child: TextField(
                           controller: textEditingController,
                           onChanged: (value) {
-                            if (value.isNotEmpty && int.parse(value) > (provider.data.episodes ?? 9999)) {
+                            if (value.isNotEmpty &&
+                                int.parse(value) >
+                                    (provider.data.episodes ?? 9999)) {
                               textEditingController.value = TextEditingValue(
                                 text: "${provider.data.episodes ?? 0}",
                               );
@@ -332,25 +373,38 @@ class _MediaListStatusBottomSheetState extends State<MediaListStatusBottomSheet>
                   _ProgressButton(
                     icon: Icons.add_rounded,
                     onPressed: () {
-                      final currentNumber =
-                          int.parse(textEditingController.value.text.isEmpty ? "0" : textEditingController.value.text);
+                      final currentNumber = int.parse(
+                        textEditingController.value.text.isEmpty
+                            ? "0"
+                            : textEditingController.value.text,
+                      );
                       if (currentNumber + 1 >= (provider.data.episodes ?? 0)) {
-                        menuController.value = TextEditingValue(text: "COMPLETED");
+                        menuController.value = TextEditingValue(
+                          text: "COMPLETED",
+                        );
                         selectedValue = "COMPLETED";
                       }
-                      if (currentNumber + 1 > (provider.data.episodes ?? 0)) return;
-                      textEditingController.value = TextEditingValue(text: "${currentNumber + 1}");
+                      if (currentNumber + 1 > (provider.data.episodes ?? 0))
+                        return;
+                      textEditingController.value = TextEditingValue(
+                        text: "${currentNumber + 1}",
+                      );
                     },
                     color: appTheme.textMainColor,
                     backgroundColor: appTheme.textMainColor.withAlpha(25),
-                  )
+                  ),
                 ],
               ),
             ),
 
             // Buttons
             Padding(
-              padding: EdgeInsets.only(top: 32, bottom: isDialog ? 8 : MediaQuery.of(context).padding.bottom + 16),
+              padding: EdgeInsets.only(
+                top: 32,
+                bottom: isDialog
+                    ? 8
+                    : MediaQuery.of(context).padding.bottom + 16,
+              ),
               child: Row(
                 children: [
                   Expanded(
@@ -368,41 +422,55 @@ class _MediaListStatusBottomSheetState extends State<MediaListStatusBottomSheet>
                     child: _ActionButton(
                       label: "Save",
                       onPressed: () {
-                        final int progress = int.parse(textEditingController.value.text);
+                        final int progress = int.parse(
+                          textEditingController.value.text,
+                        );
                         if (markedDelete) {
                           SyncHandler()
                               .deleteAnimeEntry(
-                                  id: provider.data.listId ?? provider.id, otherIds: provider.altDatabases)
+                                id: provider.data.listId ?? provider.id,
+                                otherIds: provider.altDatabases,
+                              )
                               .then((val) {
-                            provider.refreshListStatus(null, 0);
-                          });
+                                provider.refreshListStatus(null, 0);
+                              });
                           floatingSnackBar("Entry deleted!");
                           if (mounted) Navigator.pop(context);
                           return;
                         }
-                        if (selectedValue != null || progress != provider.watched || provider.mediaListStatus == null) {
+                        if (selectedValue != null ||
+                            progress != provider.watched ||
+                            provider.mediaListStatus == null) {
                           SyncHandler()
                               .mutateAnimeList(
-                            id: provider.id,
-                            status: assignItemEnum(selectedValue ?? initialSelection!),
-                            previousStatus: assignItemEnum(initialSelection),
-                            progress: progress,
-                            otherIds: provider.altDatabases,
-                            meta: LocalMeta(
-                              title: provider.data.title,
-                              cover: provider.data.cover,
-                              totalEpisodes: provider.data.episodes,
-                              rating: provider.data.rating,
-                            ),
-                          )
+                                id: provider.id,
+                                status: assignItemEnum(
+                                  selectedValue ?? initialSelection!,
+                                ),
+                                previousStatus: assignItemEnum(
+                                  initialSelection,
+                                ),
+                                progress: progress,
+                                otherIds: provider.altDatabases,
+                                meta: LocalMeta(
+                                  title: provider.data.title,
+                                  cover: provider.data.cover,
+                                  totalEpisodes: provider.data.episodes,
+                                  rating: provider.data.rating,
+                                ),
+                              )
                               .then((value) {
-                            initialSelection = selectedValue ?? initialSelection;
-                            provider.refreshListStatus(selectedValue ?? initialSelection!, progress);
-                            floatingSnackBar("The list has been updated!");
-                            if (mounted) {
-                              Navigator.of(context).pop();
-                            }
-                          });
+                                initialSelection =
+                                    selectedValue ?? initialSelection;
+                                provider.refreshListStatus(
+                                  selectedValue ?? initialSelection!,
+                                  progress,
+                                );
+                                floatingSnackBar("The list has been updated!");
+                                if (mounted) {
+                                  Navigator.of(context).pop();
+                                }
+                              });
                         }
                       },
                       backgroundColor: appTheme.accentColor,
@@ -454,11 +522,7 @@ class _ProgressButton extends StatelessWidget {
             color: backgroundColor,
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(
-            icon,
-            color: color,
-            size: 24,
-          ),
+          child: Icon(icon, color: color, size: 24),
         ),
       ),
     );
@@ -486,9 +550,7 @@ class _ActionButton extends StatelessWidget {
         backgroundColor: backgroundColor,
         foregroundColor: textColor,
         padding: EdgeInsets.symmetric(vertical: 14),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         shadowColor: Colors.transparent,
         elevation: 0,
       ),

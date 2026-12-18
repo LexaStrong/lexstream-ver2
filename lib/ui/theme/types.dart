@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 class ThemeItem {
-  final String name;                      // Theme's name
-  final LexStreamTheme theme;           // Dark variant of the theme
-  final LexStreamTheme lightVariant;    // Light variant of the theme
-  final int id;                           // Theme ID
+  final String name; // Theme's name
+  final LexStreamTheme theme; // Dark variant of the theme
+  final LexStreamTheme lightVariant; // Light variant of the theme
+  final int id; // Theme ID
 
-  final bool dev;                        // Only for the dev versions (α, debug versions...)
+  final bool dev; // Only for the dev versions (α, debug versions...)
 
   ThemeItem({
     required this.id,
@@ -19,13 +19,13 @@ class ThemeItem {
 
 class LexStreamTheme {
   //core theme
-  Color backgroundColor;               //background
-  Color accentColor;                   //accent
-  Color textMainColor;                 //for main texts
-  Color textSubColor;                  //for description|sub texts
-  Color backgroundSubColor;            //for card tints and some button highlights
-  Color modalSheetBackgroundColor;     //for modal sheet (no issue being same as background)
-  Color onAccent; 
+  Color backgroundColor; //background
+  Color accentColor; //accent
+  Color textMainColor; //for main texts
+  Color textSubColor; //for description|sub texts
+  Color backgroundSubColor; //for card tints and some button highlights
+  Color modalSheetBackgroundColor; //for modal sheet (no issue being same as background)
+  Color onAccent;
 
   LexStreamTheme({
     required this.accentColor,

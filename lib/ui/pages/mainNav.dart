@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/app/update.dart';
@@ -26,7 +25,8 @@ class MainNavigator extends StatefulWidget {
   State<MainNavigator> createState() => MainNavigatorState();
 }
 
-class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMixin {
+class MainNavigatorState extends State<MainNavigator>
+    with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
@@ -39,16 +39,18 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
     DownloadHistory.initBox();
 
     //check for app updates & show prompt
-    checkForUpdates().then((data) => {
-          if (data != null)
-            {
-              showUpdateSheet(
-                context,
-                data,
-                // forceTrigger: true
-              ),
-            }
-        });
+    checkForUpdates().then(
+      (data) => {
+        if (data != null)
+          {
+            showUpdateSheet(
+              context,
+              data,
+              // forceTrigger: true
+            ),
+          },
+      },
+    );
 
     // load the stuff
     provider.init();
@@ -66,14 +68,18 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
   void rebuildCards() {
     mainNavProvider.recentlyUpdatedList.clear();
 
-    final isMobile = !mainNavProvider.tv && (mainNavProvider.isAndroid || PlatformInfo.isMobileLayout(context));
+    final isMobile =
+        !mainNavProvider.tv &&
+        (mainNavProvider.isAndroid || PlatformInfo.isMobileLayout(context));
 
     mainNavProvider.recentlyUpdatedListData.forEach((elem) {
       final title = elem.title['english'] ?? elem.title['romaji'] ?? '';
       mainNavProvider.recentlyUpdatedList.add(
         Cards.animeCard(
           elem.id,
-          (currentUserSettings?.nativeTitle ?? false) ? elem.title['native'] ?? title : title,
+          (currentUserSettings?.nativeTitle ?? false)
+              ? elem.title['native'] ?? title
+              : title,
           elem.cover,
           rating: (elem.rating ?? 0) / 10,
           isMobile: isMobile,
@@ -84,17 +90,33 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
     mainNavProvider.recommendedList.clear();
     mainNavProvider.recommendedListData.forEach((item) {
       final title = item.title['english'] ?? item.title['romaji'] ?? '';
-      mainNavProvider.recommendedList.add(Cards.animeCard(
-          item.id, (currentUserSettings?.nativeTitle ?? false) ? item.title['native'] ?? title : title, item.cover,
-          rating: item.rating, isMobile: isMobile));
+      mainNavProvider.recommendedList.add(
+        Cards.animeCard(
+          item.id,
+          (currentUserSettings?.nativeTitle ?? false)
+              ? item.title['native'] ?? title
+              : title,
+          item.cover,
+          rating: item.rating,
+          isMobile: isMobile,
+        ),
+      );
     });
 
     mainNavProvider.thisSeason.clear();
     mainNavProvider.thisSeasonData.forEach((item) {
       final title = item.title['english'] ?? item.title['romaji'] ?? '';
-      mainNavProvider.thisSeason.add(Cards.animeCard(
-          item.id, (currentUserSettings?.nativeTitle ?? false) ? item.title['native'] ?? title : title, item.cover,
-          rating: item.rating, isMobile: isMobile));
+      mainNavProvider.thisSeason.add(
+        Cards.animeCard(
+          item.id,
+          (currentUserSettings?.nativeTitle ?? false)
+              ? item.title['native'] ?? title
+              : title,
+          item.cover,
+          rating: item.rating,
+          isMobile: isMobile,
+        ),
+      );
     });
 
     setState(() {});
@@ -110,7 +132,8 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
   Widget build(BuildContext context) {
     mainNavProvider = context.watch<MainNavProvider>();
 
-    if (mainNavProvider.recentlyUpdatedList.isNotEmpty && mainNavProvider.thisSeason.isNotEmpty) {
+    if (mainNavProvider.recentlyUpdatedList.isNotEmpty &&
+        mainNavProvider.thisSeason.isNotEmpty) {
       rebuildCards();
     }
     double blurSigmaValue = currentUserSettings!.navbarTranslucency ?? 5;
@@ -133,7 +156,10 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
         popTimeoutWindow();
       },
       child: Scaffold(
-        body: MediaQuery.of(context).orientation == Orientation.landscape || PlatformInfo.isWindows || PlatformInfo.isLinux
+        body:
+            MediaQuery.of(context).orientation == Orientation.landscape ||
+                PlatformInfo.isWindows ||
+                PlatformInfo.isLinux
             ? Row(
                 children: [
                   // LexStreamNavRail(
@@ -153,36 +179,37 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
                     },
                     backgroundColor: appTheme.backgroundColor,
                     elevation: 1,
-                    indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    indicatorShape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                     indicatorColor: appTheme.accentColor,
                     destinations: [
                       NavigationRailDestination(
                         icon: Icon(
                           Icons.home,
-                          color: _barController.currentIndex == 0 ? appTheme.onAccent : appTheme.textMainColor,
+                          color: _barController.currentIndex == 0
+                              ? appTheme.onAccent
+                              : appTheme.textMainColor,
                         ),
-                        label: Text(
-                          "Home",
-                          style: TextStyle(fontSize: 18),
-                        ),
+                        label: Text("Home", style: TextStyle(fontSize: 18)),
                       ),
                       NavigationRailDestination(
                         icon: Icon(
                           Icons.auto_awesome,
-                          color: _barController.currentIndex == 1 ? appTheme.onAccent : appTheme.textMainColor,
+                          color: _barController.currentIndex == 1
+                              ? appTheme.onAccent
+                              : appTheme.textMainColor,
                         ),
-                        label: Text(
-                          "Discover",
-                          style: TextStyle(fontSize: 18),
-                        ),
+                        label: Text("Discover", style: TextStyle(fontSize: 18)),
                       ),
                       NavigationRailDestination(
-                        icon: Icon(Icons.search_rounded,
-                            color: _barController.currentIndex == 2 ? appTheme.onAccent : appTheme.textMainColor),
-                        label: Text(
-                          "Search",
-                          style: TextStyle(fontSize: 18),
+                        icon: Icon(
+                          Icons.search_rounded,
+                          color: _barController.currentIndex == 2
+                              ? appTheme.onAccent
+                              : appTheme.textMainColor,
                         ),
+                        label: Text("Search", style: TextStyle(fontSize: 18)),
                       ),
                     ],
                     selectedIndex: _barController.currentIndex,
@@ -192,12 +219,8 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
                       controller: _barController,
                       // physics: NeverScrollableScrollPhysics(),
                       children: [
-                        Home(
-                          mainNavProvider: mainNavProvider,
-                        ),
-                        Discover(
-                          mainNavProvider: mainNavProvider,
-                        ),
+                        Home(mainNavProvider: mainNavProvider),
+                        Discover(mainNavProvider: mainNavProvider),
                         Search(),
                       ],
                     ),
@@ -216,31 +239,30 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
               BottomBarView(
                 controller: _barController,
                 children: [
-                  Home(
-                    key: ValueKey("0"),
-                    mainNavProvider: mainNavProvider,
-                  ),
+                  Home(key: ValueKey("0"), mainNavProvider: mainNavProvider),
                   Discover(
                     key: ValueKey("1"),
                     mainNavProvider: mainNavProvider,
                   ),
-                  Search(
-                    key: ValueKey("2"),
-                  ),
+                  Search(key: ValueKey("2")),
                 ],
               ),
               LexStreamBottomBar(
                 borderRadius: 12,
                 accentColor: appTheme.accentColor,
-                backgroundColor:
-                    appTheme.backgroundSubColor.withValues(alpha: currentUserSettings?.navbarTranslucency ?? 0.5),
+                backgroundColor: appTheme.backgroundSubColor.withValues(
+                  alpha: currentUserSettings?.navbarTranslucency ?? 0.5,
+                ),
                 items: [
                   BottomBarItem(title: 'Home', icon: Icon(Icons.home)),
-                  BottomBarItem(title: 'Discover', icon: Icon(Icons.auto_awesome)),
-                  BottomBarItem(title: 'Search', icon: Icon(Icons.search))
+                  BottomBarItem(
+                    title: 'Discover',
+                    icon: Icon(Icons.auto_awesome),
+                  ),
+                  BottomBarItem(title: 'Search', icon: Icon(Icons.search)),
                 ],
                 controller: _barController,
-              )
+              ),
             ],
           )
         : Stack(
@@ -249,31 +271,27 @@ class MainNavigatorState extends State<MainNavigator> with TickerProviderStateMi
                 controller: _floatyBarController,
                 children: [
                   // NewHome(mainNavProvider: mainNavProvider),
-                  Home(
-                    key: ValueKey("0"),
-                    mainNavProvider: mainNavProvider,
-                  ),
+                  Home(key: ValueKey("0"), mainNavProvider: mainNavProvider),
                   Discover(
                     key: ValueKey("1"),
                     mainNavProvider: mainNavProvider,
                   ),
-                  Search(
-                    key: ValueKey("2"),
-                  ),
+                  Search(key: ValueKey("2")),
                 ],
               ),
               FloatyBottomBar(
                 controller: _floatyBarController,
                 accentColor: appTheme.accentColor,
-                backgroundColor:
-                    appTheme.backgroundSubColor.withValues(alpha: currentUserSettings?.navbarTranslucency ?? 0.5),
+                backgroundColor: appTheme.backgroundSubColor.withValues(
+                  alpha: currentUserSettings?.navbarTranslucency ?? 0.5,
+                ),
                 // borderRadius: 12,
                 items: [
                   FloatyBarItem(title: 'Home', icon: Icons.home),
                   FloatyBarItem(title: 'Discover', icon: Icons.auto_awesome),
                   FloatyBarItem(title: 'Search', icon: Icons.search),
                 ],
-              )
+              ),
             ],
           );
   }

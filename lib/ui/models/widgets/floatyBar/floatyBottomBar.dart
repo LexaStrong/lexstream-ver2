@@ -6,10 +6,7 @@ class FloatyBarItem {
   final String title;
   final IconData icon;
 
-  const FloatyBarItem({
-    required this.title,
-    required this.icon,
-  });
+  const FloatyBarItem({required this.title, required this.icon});
 }
 
 class FloatyBottomBar extends StatefulWidget {
@@ -49,12 +46,16 @@ class _FloatyBottomBarState extends State<FloatyBottomBar> {
   void initState() {
     super.initState();
     _currentIndex = widget.controller.currentIndex;
-    widget.controller.currentIndexNotifier.addListener(_onControllerIndexChanged);
+    widget.controller.currentIndexNotifier.addListener(
+      _onControllerIndexChanged,
+    );
   }
 
   @override
   void dispose() {
-    widget.controller.currentIndexNotifier.removeListener(_onControllerIndexChanged);
+    widget.controller.currentIndexNotifier.removeListener(
+      _onControllerIndexChanged,
+    );
     super.dispose();
   }
 
@@ -91,7 +92,9 @@ class _FloatyBottomBarState extends State<FloatyBottomBar> {
         alignment: Alignment.bottomCenter,
         child: Container(
           decoration: BoxDecoration(
-              color: appTheme.backgroundSubColor, borderRadius: BorderRadius.circular(widget.outerRadius + 2)),
+            color: appTheme.backgroundSubColor,
+            borderRadius: BorderRadius.circular(widget.outerRadius + 2),
+          ),
           padding: EdgeInsets.all(5),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -101,9 +104,14 @@ class _FloatyBottomBarState extends State<FloatyBottomBar> {
               final hasLeftGap = i > 0 && hasGapBetween(i - 1, i);
               final hasRightGap = i < lastIndex && hasGapBetween(i, i + 1);
               final leftNeighborIsActive = i > 0 && (i - 1) == _currentIndex;
-              final rightNeighborIsActive = i < lastIndex && (i + 1) == _currentIndex;
-              final segmentRadius = Radius.circular(isActive ? widget.activeRadius : widget.outerRadius);
-              final activeFacingCornerRadius = Radius.circular(widget.outerRadius / 2);
+              final rightNeighborIsActive =
+                  i < lastIndex && (i + 1) == _currentIndex;
+              final segmentRadius = Radius.circular(
+                isActive ? widget.activeRadius : widget.outerRadius,
+              );
+              final activeFacingCornerRadius = Radius.circular(
+                widget.outerRadius / 2,
+              );
 
               return GestureDetector(
                 onTap: () => _onItemTap(i),
@@ -117,33 +125,33 @@ class _FloatyBottomBarState extends State<FloatyBottomBar> {
                     right: hasRightGap ? widget.detachGap / 2 : 0,
                   ),
                   decoration: BoxDecoration(
-                    color: (isActive ? appTheme.accentColor : widget.accentColor.withAlpha(80)),
+                    color: (isActive
+                        ? appTheme.accentColor
+                        : widget.accentColor.withAlpha(80)),
                     borderRadius: BorderRadius.only(
                       topLeft: (!isActive && leftNeighborIsActive)
                           ? activeFacingCornerRadius
                           : (i == 0 || hasLeftGap)
-                              ? segmentRadius
-                              : Radius.zero,
+                          ? segmentRadius
+                          : Radius.zero,
                       bottomLeft: (!isActive && leftNeighborIsActive)
                           ? activeFacingCornerRadius
                           : (i == 0 || hasLeftGap)
-                              ? segmentRadius
-                              : Radius.zero,
+                          ? segmentRadius
+                          : Radius.zero,
                       topRight: (!isActive && rightNeighborIsActive)
                           ? activeFacingCornerRadius
                           : (i == lastIndex || hasRightGap)
-                              ? segmentRadius
-                              : Radius.zero,
+                          ? segmentRadius
+                          : Radius.zero,
                       bottomRight: (!isActive && rightNeighborIsActive)
                           ? activeFacingCornerRadius
                           : (i == lastIndex || hasRightGap)
-                              ? segmentRadius
-                              : Radius.zero,
+                          ? segmentRadius
+                          : Radius.zero,
                     ),
                   ),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isActive ? 16 : 18,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: isActive ? 16 : 18),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -151,22 +159,29 @@ class _FloatyBottomBarState extends State<FloatyBottomBar> {
                         Icon(
                           widget.items[i].icon,
                           size: 24,
-                          color: isActive ? appTheme.onAccent : appTheme.textMainColor,
+                          color: isActive
+                              ? appTheme.onAccent
+                              : appTheme.textMainColor,
                         ),
                       AnimatedSize(
                         duration: widget.animationDuration,
                         curve: Curves.easeInOut,
                         child: isActive
-                            ? Row(mainAxisSize: MainAxisSize.min, children: [
-                                // const SizedBox(width: 8),
-                                Text(widget.items[i].title,
+                            ? Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  // const SizedBox(width: 8),
+                                  Text(
+                                    widget.items[i].title,
                                     style: TextStyle(
                                       color: appTheme.onAccent,
                                       fontFamily: "NotoSans",
                                       fontSize: 15,
                                       fontWeight: FontWeight.bold,
-                                    )),
-                              ])
+                                    ),
+                                  ),
+                                ],
+                              )
                             : const SizedBox.shrink(),
                       ),
                     ],

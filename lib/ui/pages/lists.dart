@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/logging.dart';
 import 'package:lexstream/core/app/runtimeDatas.dart';
@@ -134,37 +133,39 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
       case SortType.AtoZ:
         return setState(() {
           final List<UserAnimeList> atozList = copyRawAnimeList(false);
-          atozList.forEach(
-            (element) {
-              element.list.sort(
-                (a, b) => a.title['english'] != null
-                    ? a.title['english']!.compareTo(b.title['english'] ?? b.title['romaji']!)
-                    : a.title['romaji']!.compareTo(b.title['english'] ?? b.title['romaji']!),
-              );
-            },
-          );
+          atozList.forEach((element) {
+            element.list.sort(
+              (a, b) => a.title['english'] != null
+                  ? a.title['english']!.compareTo(
+                      b.title['english'] ?? b.title['romaji']!,
+                    )
+                  : a.title['romaji']!.compareTo(
+                      b.title['english'] ?? b.title['romaji']!,
+                    ),
+            );
+          });
           injectToCorrespondingList(atozList);
         });
 
       case SortType.RecentlyUpdated:
         return setState(() {
-          final List<UserAnimeList> recentlyUpdatedList = copyRawAnimeList(true);
+          final List<UserAnimeList> recentlyUpdatedList = copyRawAnimeList(
+            true,
+          );
           injectToCorrespondingList(recentlyUpdatedList);
         });
       case SortType.TopRated:
         setState(() {
           final List<UserAnimeList> ratingList = copyRawAnimeList(false);
-          ratingList.forEach(
-            (element) {
-              element.list.sort((a, b) {
-                double? ratingA = a.rating;
-                double? ratingB = b.rating;
-                if (ratingA == null) ratingA = 0;
-                if (ratingB == null) ratingB = 0;
-                return ratingB.compareTo(ratingA);
-              });
-            },
-          );
+          ratingList.forEach((element) {
+            element.list.sort((a, b) {
+              double? ratingA = a.rating;
+              double? ratingB = b.rating;
+              if (ratingA == null) ratingA = 0;
+              if (ratingB == null) ratingB = 0;
+              return ratingB.compareTo(ratingA);
+            });
+          });
           injectToCorrespondingList(ratingList);
         });
     }
@@ -173,11 +174,13 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
   List<UserAnimeList> copyRawAnimeList(bool reverse) {
     final List<UserAnimeList> cloneList = [];
     for (final list in rawAnimeList) {
-      cloneList.add(UserAnimeList(
-        list: reverse ? List.from(list.list.reversed) : List.from(list.list),
-        name: list.name,
-        status: list.status,
-      ));
+      cloneList.add(
+        UserAnimeList(
+          list: reverse ? List.from(list.list.reversed) : List.from(list.list),
+          name: list.name,
+          status: list.status,
+        ),
+      );
     }
     return cloneList;
   }
@@ -191,7 +194,10 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
     return Scaffold(
       backgroundColor: appTheme.backgroundColor,
       body: Padding(
-        padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top, left: MediaQuery.of(context).padding.left),
+        padding: EdgeInsets.only(
+          top: MediaQuery.of(context).padding.top,
+          left: MediaQuery.of(context).padding.left,
+        ),
         child: dataLoaded
             ? Column(
                 children: [
@@ -233,7 +239,10 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
                           return [
                             sortOptionButton("A-Z", SortType.AtoZ),
                             sortOptionButton("Top rated", SortType.TopRated),
-                            sortOptionButton("Recent", SortType.RecentlyUpdated),
+                            sortOptionButton(
+                              "Recent",
+                              SortType.RecentlyUpdated,
+                            ),
                           ];
                         },
                         icon: Icon(
@@ -252,7 +261,9 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
                         isScrollable: true,
                         controller: tabController,
                         indicatorColor: appTheme.accentColor,
-                        overlayColor: WidgetStatePropertyAll(appTheme.accentColor.withValues(alpha: 0.3)),
+                        overlayColor: WidgetStatePropertyAll(
+                          appTheme.accentColor.withValues(alpha: 0.3),
+                        ),
                         labelColor: appTheme.textMainColor,
                         unselectedLabelColor: appTheme.textSubColor,
                         labelStyle: TextStyle(
@@ -301,15 +312,28 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
                       children: [
                         if (PlatformInfo.isWindows || PlatformInfo.isLinux)
                           LexStreamNavRail(
-                              shouldExpand: true,
-                              destinations: [
-                                const LexStreamNavDestination(icon: Icons.movie, label: "Watching"),
-                                const LexStreamNavDestination(icon: Icons.calendar_month, label: "Planned"),
-                                const LexStreamNavDestination(icon: Icons.highlight_off_outlined, label: "Dropped"),
-                                const LexStreamNavDestination(icon: Icons.task_alt_rounded, label: "Completed")
-                              ],
-                              controller: railController,
-                              initialIndex: 0),
+                            shouldExpand: true,
+                            destinations: [
+                              const LexStreamNavDestination(
+                                icon: Icons.movie,
+                                label: "Watching",
+                              ),
+                              const LexStreamNavDestination(
+                                icon: Icons.calendar_month,
+                                label: "Planned",
+                              ),
+                              const LexStreamNavDestination(
+                                icon: Icons.highlight_off_outlined,
+                                label: "Dropped",
+                              ),
+                              const LexStreamNavDestination(
+                                icon: Icons.task_alt_rounded,
+                                label: "Completed",
+                              ),
+                            ],
+                            controller: railController,
+                            initialIndex: 0,
+                          ),
                         getSelectedTabView(tabController.index).length == 0
                             //this wouldnt be shown! ik
                             ? Center(
@@ -323,22 +347,39 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
                                 ),
                               )
                             : Expanded(
-                                child: (PlatformInfo.isWindows || PlatformInfo.isLinux)
+                                child:
+                                    (PlatformInfo.isWindows ||
+                                        PlatformInfo.isLinux)
                                     ? Container(
                                         margin: EdgeInsets.all(12),
-                                        padding: EdgeInsets.only(bottom: 22, top: 5, right: 10, left: 10),
+                                        padding: EdgeInsets.only(
+                                          bottom: 22,
+                                          top: 5,
+                                          right: 10,
+                                          left: 10,
+                                        ),
                                         decoration: BoxDecoration(
-                                            color: appTheme.backgroundSubColor.withAlpha(175),
-                                            borderRadius: BorderRadius.circular(20)),
+                                          color: appTheme.backgroundSubColor
+                                              .withAlpha(175),
+                                          borderRadius: BorderRadius.circular(
+                                            20,
+                                          ),
+                                        ),
                                         child: BottomBarView(
-                                            children: List.generate(
-                                                tabController.length, (index) => itemGrid(context, index)),
-                                            controller: railController),
+                                          children: List.generate(
+                                            tabController.length,
+                                            (index) => itemGrid(context, index),
+                                          ),
+                                          controller: railController,
+                                        ),
                                       )
                                     : TabBarView(
                                         controller: tabController,
-                                        children:
-                                            List.generate(tabController.length, (index) => itemGrid(context, index))),
+                                        children: List.generate(
+                                          tabController.length,
+                                          (index) => itemGrid(context, index),
+                                        ),
+                                      ),
                               ),
                       ],
                     ),
@@ -348,9 +389,7 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
               )
             : Center(
                 child: Container(
-                  child: LexStreamLoading(
-                    color: appTheme.accentColor,
-                  ),
+                  child: LexStreamLoading(color: appTheme.accentColor),
                 ),
               ),
       ),
@@ -378,25 +417,26 @@ class _AnimeListsState extends State<AnimeLists> with TickerProviderStateMixin {
         Logs.app.log("refreshed lists!");
       },
       child: Container(
-        padding: EdgeInsets.only(
-          left: 10,
-          right: 10,
-        ),
+        padding: EdgeInsets.only(left: 10, right: 10),
         child: GridView.builder(
           shrinkWrap: true,
           gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: PlatformInfo.isMobileLayout(context) ? 140 : 180,
-              mainAxisExtent: PlatformInfo.isMobileLayout(context) ? 220 : 265,
-              // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
-              childAspectRatio: 120 / 220,
-              mainAxisSpacing: 10),
-          padding: EdgeInsets.only(top: 20, bottom: MediaQuery.of(context).padding.bottom),
+            maxCrossAxisExtent: PlatformInfo.isMobileLayout(context)
+                ? 140
+                : 180,
+            mainAxisExtent: PlatformInfo.isMobileLayout(context) ? 220 : 265,
+            // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
+            childAspectRatio: 120 / 220,
+            mainAxisSpacing: 10,
+          ),
+          padding: EdgeInsets.only(
+            top: 20,
+            bottom: MediaQuery.of(context).padding.bottom,
+          ),
           // shrinkWrap: true,
           itemCount: getSelectedTabView(currentTabIndex).length,
           itemBuilder: (context, index) {
-            return Container(
-              child: getSelectedTabView(currentTabIndex)[index],
-            );
+            return Container(child: getSelectedTabView(currentTabIndex)[index]);
           },
         ),
       ),

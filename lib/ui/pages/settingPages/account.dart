@@ -44,7 +44,10 @@ class _AccountSettingState extends State<AccountSetting> {
 
   Future<void> _initData() async {
     await _checkLogins();
-    if (!anilistLoggedIn && !simklLoggedIn && !malLoggedIn && !discordLoggedIn) {
+    if (!anilistLoggedIn &&
+        !simklLoggedIn &&
+        !malLoggedIn &&
+        !discordLoggedIn) {
       if (mounted) {
         setState(() => loading = false);
       }
@@ -82,7 +85,8 @@ class _AccountSettingState extends State<AccountSetting> {
       if (mounted) setState(() => user = res);
     } catch (err) {
       if (err is AnilistApiException) {
-        if (err.statusCode == 401 || err.message.toLowerCase().contains("invalid token")) {
+        if (err.statusCode == 401 ||
+            err.message.toLowerCase().contains("invalid token")) {
           floatingSnackBar("Anilist token is invalid. Login again!");
           await AnilistLogin().removeToken();
           DatabaseHandler.invalidateTracker();
@@ -188,9 +192,7 @@ class _AccountSettingState extends State<AccountSetting> {
                   ? Container(
                       padding: const EdgeInsets.only(top: 30),
                       child: Center(
-                        child: LexStreamLoading(
-                          color: appTheme.accentColor,
-                        ),
+                        child: LexStreamLoading(color: appTheme.accentColor),
                       ),
                     )
                   : Wrap(

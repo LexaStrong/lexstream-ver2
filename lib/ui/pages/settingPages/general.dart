@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/data/preferences.dart';
@@ -25,9 +24,11 @@ class GeneralSetting extends StatefulWidget {
 class _GeneralSettingState extends State<GeneralSetting> {
   @override
   initState() {
-    readSettings().then((val) => setState(() {
-          loaded = true;
-        }));
+    readSettings().then(
+      (val) => setState(() {
+        loaded = true;
+      }),
+    );
     super.initState();
   }
 
@@ -79,7 +80,9 @@ class _GeneralSettingState extends State<GeneralSetting> {
                         setState(() {
                           showErrorsButtonState = !showErrorsButtonState;
                         });
-                        writeSettings(SettingsModel(showErrors: showErrorsButtonState));
+                        writeSettings(
+                          SettingsModel(showErrors: showErrorsButtonState),
+                        );
                       },
                     ),
                     ToggleItem(
@@ -89,45 +92,64 @@ class _GeneralSettingState extends State<GeneralSetting> {
                         setState(() {
                           receivePreReleases = !receivePreReleases;
                         });
-                        writeSettings(SettingsModel(receivePreReleases: receivePreReleases));
+                        writeSettings(
+                          SettingsModel(receivePreReleases: receivePreReleases),
+                        );
                       },
                       description: "*maybe unstable",
                     ),
                     ToggleItem(
                       label: "Quick play",
                       description: "Automatically play the episodes using the last server you used",
-                      value: userPreferences?.autoSelectPreviouslyUsedServer ?? false,
+                      value:
+                          userPreferences?.autoSelectPreviouslyUsedServer ??
+                          false,
                       onTapFunction: () async {
-                        await UserPreferences.saveUserPreferences(UserPreferencesModel(
-                          autoSelectPreviouslyUsedServer: !(userPreferences?.autoSelectPreviouslyUsedServer ?? false),
-                        ));
+                        await UserPreferences.saveUserPreferences(
+                          UserPreferencesModel(
+                            autoSelectPreviouslyUsedServer:
+                                !(userPreferences
+                                        ?.autoSelectPreviouslyUsedServer ??
+                                    false),
+                          ),
+                        );
                         setState(() {});
                       },
                     ),
                     if (PlatformInfo.isWindows || PlatformInfo.isLinux)
                       ToggleItem(
                         label: "Enable Discord Rich Presence",
-                        value: currentUserSettings?.enableDiscordRichPresence ?? false,
+                        value:
+                            currentUserSettings?.enableDiscordRichPresence ??
+                            false,
                         onTapFunction: () async {
-                          await writeSettings(SettingsModel(
-                              enableDiscordRichPresence: !(currentUserSettings!.enableDiscordRichPresence ?? false)));
+                          await writeSettings(
+                            SettingsModel(
+                              enableDiscordRichPresence:
+                                  !(currentUserSettings!
+                                          .enableDiscordRichPresence ??
+                                      false),
+                            ),
+                          );
                           setState(() {});
                         },
                       ),
                     // if (kDebugMode)
-                      ClickableItem(
-                        onTap: () {
-                          showModalBottomSheet(
-                            context: context,
-                            showDragHandle: true,
-                            isScrollControlled: true,
-                            builder: (context) => _databaseSheet(context),
-                          );
-                        },
-                        label: "Default database [Beta]",
-                        description: (currentUserSettings?.database?.name ?? Databases.anilist.name),
-                        suffixIcon: Icon(Icons.arrow_drop_down),
-                      ),
+                    ClickableItem(
+                      onTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          showDragHandle: true,
+                          isScrollControlled: true,
+                          builder: (context) => _databaseSheet(context),
+                        );
+                      },
+                      label: "Default database [Beta]",
+                      description:
+                          (currentUserSettings?.database?.name ??
+                          Databases.anilist.name),
+                      suffixIcon: Icon(Icons.arrow_drop_down),
+                    ),
                     ClickableItem(
                       onTap: () {
                         showModalBottomSheet(
@@ -139,12 +161,18 @@ class _GeneralSettingState extends State<GeneralSetting> {
                       },
                       label: "Default provider",
                       description:
-                          (currentUserSettings?.preferredProvider ?? sources.first.identifier).replaceAll('_', ' '),
+                          (currentUserSettings?.preferredProvider ??
+                                  sources.first.identifier)
+                              .replaceAll('_', ' '),
                       suffixIcon: Icon(Icons.arrow_drop_down),
                     ),
                     ClickableItem(
                       onTap: () async {
-                        await Navigator.of(context).push(MaterialPageRoute(builder: (context) => const PluginPage()));
+                        await Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => const PluginPage(),
+                          ),
+                        );
                         if (mounted) setState(() {});
                       },
                       label: "Manage Providers",
@@ -153,7 +181,9 @@ class _GeneralSettingState extends State<GeneralSetting> {
                     ),
                     ClickableItem(
                       label: "Cache Manager",
-                      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (context) => CacheSetting())),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => CacheSetting()),
+                      ),
                       description: "Manage network & API cache",
                       suffixIcon: Icon(Icons.navigate_next_rounded),
                     ),
@@ -170,12 +200,14 @@ class _GeneralSettingState extends State<GeneralSetting> {
                         setState(() {
                           enableLogging = !enableLogging;
                         });
-                        writeSettings(SettingsModel(enableLogging: enableLogging));
+                        writeSettings(
+                          SettingsModel(enableLogging: enableLogging),
+                        );
                       },
                       label: "Enable Logging",
                       description: "Helps with debugging issues",
                       value: enableLogging,
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -187,11 +219,7 @@ class _GeneralSettingState extends State<GeneralSetting> {
   StatefulBuilder _databaseSheet(BuildContext context) {
     return StatefulBuilder(
       builder: (context, setcState) => Container(
-        padding: const EdgeInsets.only(
-          top: 10,
-          left: 20,
-          right: 20,
-        ),
+        padding: const EdgeInsets.only(top: 10, left: 20, right: 20),
         margin: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -206,44 +234,53 @@ class _GeneralSettingState extends State<GeneralSetting> {
               ),
             ),
             ListView.builder(
-                shrinkWrap: true,
-                itemCount: Databases.values.length,
-                itemBuilder: (context, index) {
-                  final activeDatabase = currentUserSettings?.database?.name ?? Databases.anilist.name;
-                  return Container(
-                    margin: const EdgeInsets.symmetric(vertical: 5),
-                    clipBehavior: Clip.hardEdge,
-                    decoration: BoxDecoration(
-                      color: Databases.values[index].name == activeDatabase
-                          ? appTheme.accentColor
-                          : appTheme.backgroundSubColor,
+              shrinkWrap: true,
+              itemCount: Databases.values.length,
+              itemBuilder: (context, index) {
+                final activeDatabase =
+                    currentUserSettings?.database?.name ??
+                    Databases.anilist.name;
+                return Container(
+                  margin: const EdgeInsets.symmetric(vertical: 5),
+                  clipBehavior: Clip.hardEdge,
+                  decoration: BoxDecoration(
+                    color: Databases.values[index].name == activeDatabase
+                        ? appTheme.accentColor
+                        : appTheme.backgroundSubColor,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
                       borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(20),
-                        onTap: () async {
-                          await writeSettings(SettingsModel(database: Databases.values[index]));
-                          DatabaseHandler.invalidateTracker();
-                          setState(() {});
-                          setcState(() {});
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-                          child: Text(
-                            Databases.values[index].name,
-                            style: textStyle().copyWith(
-                              color: Databases.values[index].name == activeDatabase
-                                  ? appTheme.onAccent
-                                  : appTheme.textMainColor,
-                            ),
+                      onTap: () async {
+                        await writeSettings(
+                          SettingsModel(database: Databases.values[index]),
+                        );
+                        DatabaseHandler.invalidateTracker();
+                        setState(() {});
+                        setcState(() {});
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 15,
+                        ),
+                        child: Text(
+                          Databases.values[index].name,
+                          style: textStyle().copyWith(
+                            color:
+                                Databases.values[index].name == activeDatabase
+                                ? appTheme.onAccent
+                                : appTheme.textMainColor,
                           ),
                         ),
                       ),
                     ),
-                  );
-                }),
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),
@@ -253,11 +290,7 @@ class _GeneralSettingState extends State<GeneralSetting> {
   StatefulBuilder _providerSheet(BuildContext context) {
     return StatefulBuilder(
       builder: (context, setcState) => Container(
-        padding: const EdgeInsets.only(
-          top: 10,
-          left: 20,
-          right: 20,
-        ),
+        padding: const EdgeInsets.only(top: 10, left: 20, right: 20),
         margin: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -272,43 +305,53 @@ class _GeneralSettingState extends State<GeneralSetting> {
               ),
             ),
             ListView.builder(
-                shrinkWrap: true,
-                itemCount: sources.length,
-                itemBuilder: (context, index) {
-                  final activeProvider = currentUserSettings?.preferredProvider ?? sources.first.identifier;
-                  return Container(
-                    margin: const EdgeInsets.symmetric(vertical: 5),
-                    clipBehavior: Clip.hardEdge,
-                    decoration: BoxDecoration(
-                      color: sources[index].identifier == activeProvider
-                          ? appTheme.accentColor
-                          : appTheme.backgroundSubColor,
+              shrinkWrap: true,
+              itemCount: sources.length,
+              itemBuilder: (context, index) {
+                final activeProvider =
+                    currentUserSettings?.preferredProvider ??
+                    sources.first.identifier;
+                return Container(
+                  margin: const EdgeInsets.symmetric(vertical: 5),
+                  clipBehavior: Clip.hardEdge,
+                  decoration: BoxDecoration(
+                    color: sources[index].identifier == activeProvider
+                        ? appTheme.accentColor
+                        : appTheme.backgroundSubColor,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
                       borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(20),
-                        onTap: () async {
-                          await writeSettings(SettingsModel(preferredProvider: sources[index].identifier));
-                          setState(() {});
-                          setcState(() {});
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-                          child: Text(
-                            sources[index].name,
-                            style: textStyle().copyWith(
-                              color: sources[index].identifier == activeProvider
-                                  ? appTheme.onAccent
-                                  : appTheme.textMainColor,
-                            ),
+                      onTap: () async {
+                        await writeSettings(
+                          SettingsModel(
+                            preferredProvider: sources[index].identifier,
+                          ),
+                        );
+                        setState(() {});
+                        setcState(() {});
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 15,
+                        ),
+                        child: Text(
+                          sources[index].name,
+                          style: textStyle().copyWith(
+                            color: sources[index].identifier == activeProvider
+                                ? appTheme.onAccent
+                                : appTheme.textMainColor,
                           ),
                         ),
                       ),
                     ),
-                  );
-                }),
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),

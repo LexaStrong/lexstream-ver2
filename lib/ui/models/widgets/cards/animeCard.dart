@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/commons/enums.dart';
@@ -57,7 +56,9 @@ class _AnimeCardState extends State<AnimeCard> {
 
   @override
   Widget build(BuildContext context) {
-    final isLargeLayout = !PlatformInfo.isMobileLayout(context) && (PlatformInfo.isDesktop || PlatformInfo.isWeb);
+    final isLargeLayout =
+        !PlatformInfo.isMobileLayout(context) &&
+        (PlatformInfo.isDesktop || PlatformInfo.isWeb);
     width = isLargeLayout ? 150 : 110;
     height = isLargeLayout ? 200 : 160;
     return Container(
@@ -71,11 +72,19 @@ class _AnimeCardState extends State<AnimeCard> {
         hoverColor: Colors.transparent,
         overlayColor: WidgetStatePropertyAll(Colors.transparent),
         onTap: () {
-          if (!widget.isAnime) return floatingSnackBar("Manga or Novels aren't supported");
+          if (!widget.isAnime)
+            return floatingSnackBar("Manga or Novels aren't supported");
           if (widget.shouldNavigate)
-            Navigator.of(context).push(MaterialPageRoute(builder: (context) => Info(id: widget.id, initialSection: widget.openTo,))).then((val) {
-              widget.afterNavigation?.call();
-            });
+            Navigator.of(context)
+                .push(
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        Info(id: widget.id, initialSection: widget.openTo),
+                  ),
+                )
+                .then((val) {
+                  widget.afterNavigation?.call();
+                });
         },
         child: ContextMenu(
           menuItems: [
@@ -152,9 +161,15 @@ class _AnimeCardState extends State<AnimeCard> {
                         : isFocused
                         ? width * 1.03
                         : width,
-                    margin: EdgeInsets.only(bottom: 10, top: widget.isMobile ? 0 : 5),
+                    margin: EdgeInsets.only(
+                      bottom: 10,
+                      top: widget.isMobile ? 0 : 5,
+                    ),
                     decoration: BoxDecoration(
-                      border: widget.isMobile || PlatformInfo.isWindows || PlatformInfo.isLinux
+                      border:
+                          widget.isMobile ||
+                              PlatformInfo.isWindows ||
+                              PlatformInfo.isLinux
                           ? null
                           : isFocused
                           ? Border.all(
@@ -176,8 +191,11 @@ class _AnimeCardState extends State<AnimeCard> {
                       imageUrl: widget.imageUrl,
                       fadeInDuration: Duration(milliseconds: 200),
                       fit: BoxFit.cover,
-                      placeholder: (context, url) =>
-                          Container(color: appTheme.backgroundSubColor, height: height, width: width),
+                      placeholder: (context, url) => Container(
+                        color: appTheme.backgroundSubColor,
+                        height: height,
+                        width: width,
+                      ),
                     ),
                   ),
                   Positioned(
@@ -199,7 +217,12 @@ class _AnimeCardState extends State<AnimeCard> {
                         color: appTheme.accentColor,
                       ),
                       width: width / 2,
-                      padding: EdgeInsets.only(left: 5, right: 5, top: 2, bottom: 2),
+                      padding: EdgeInsets.only(
+                        left: 5,
+                        right: 5,
+                        top: 2,
+                        bottom: 2,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -230,13 +253,18 @@ class _AnimeCardState extends State<AnimeCard> {
                   fontFamily: "NotoSans",
                   fontWeight: FontWeight.bold,
                   fontSize: 15,
-                  color: isFocused ? appTheme.accentColor : appTheme.textMainColor,
+                  color: isFocused
+                      ? appTheme.accentColor
+                      : appTheme.textMainColor,
                 ),
               ),
               if (widget.subText != null)
                 Text(
                   widget.subText!,
-                  style: TextStyle(fontFamily: "NunitoSans", color: appTheme.textSubColor),
+                  style: TextStyle(
+                    fontFamily: "NunitoSans",
+                    color: appTheme.textSubColor,
+                  ),
                 ),
             ],
           ),

@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/data/theme.dart';
@@ -59,7 +58,9 @@ class AppProvider with ChangeNotifier {
       accentColor: selectedTheme.accentColor,
       //set background color only if dark theme and amoled bg are true, otherwise set respective theme's default bg
       backgroundColor:
-          ((currentUserSettings?.amoledBackground ?? false) && dark) ? Colors.black : selectedTheme.backgroundColor,
+          ((currentUserSettings?.amoledBackground ?? false) && dark)
+          ? Colors.black
+          : selectedTheme.backgroundColor,
       backgroundSubColor: selectedTheme.backgroundSubColor,
       textMainColor: selectedTheme.textMainColor,
       textSubColor: selectedTheme.textSubColor,
@@ -88,12 +89,17 @@ class AppProvider with ChangeNotifier {
   Future<void> applyThemeMode(bool dark) async {
     isDark = dark;
     final themeId = await getTheme();
-    final theme = availableThemes.firstWhere((thm) => thm.id == themeId, orElse: () => availableThemes[0]);
+    final theme = availableThemes.firstWhere(
+      (thm) => thm.id == themeId,
+      orElse: () => availableThemes[0],
+    );
 
     if (dark) {
       appTheme = LexStreamTheme(
         accentColor: theme.theme.accentColor,
-        backgroundColor: (currentUserSettings?.amoledBackground ?? false) ? Colors.black : theme.theme.backgroundColor,
+        backgroundColor: (currentUserSettings?.amoledBackground ?? false)
+            ? Colors.black
+            : theme.theme.backgroundColor,
         backgroundSubColor: theme.theme.backgroundSubColor,
         textMainColor: theme.theme.textMainColor,
         textSubColor: theme.theme.textSubColor,

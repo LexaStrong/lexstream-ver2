@@ -16,7 +16,10 @@ class CommonInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-     final title = provider.data.title['english'] ?? provider.data.title['romaji'] ?? 'no title :(';
+    final title =
+        provider.data.title['english'] ??
+        provider.data.title['romaji'] ??
+        'no title :(';
     final size = MediaQuery.sizeOf(context);
     return Row(
       mainAxisSize: MainAxisSize.max,
@@ -38,9 +41,13 @@ class CommonInfo extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end, // Push content to bottom
             children: [
               ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: size.width > splitWidth ? size.width / 2.2 : (size.width / 1.6)),
+                constraints: BoxConstraints(
+                  maxWidth: size.width > splitWidth
+                      ? size.width / 2.2
+                      : (size.width / 1.6),
+                ),
                 child: Text(
-                 title,
+                  title,
                   style: TextStyle(
                     fontFamily: "Rubik",
                     fontWeight: FontWeight.bold,
@@ -51,7 +58,10 @@ class CommonInfo extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(top: 10, bottom: 20), // Top and bottom spacing
+                padding: EdgeInsets.only(
+                  top: 10,
+                  bottom: 20,
+                ), // Top and bottom spacing
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisSize: MainAxisSize.min,
@@ -106,7 +116,13 @@ class CommonInfo extends StatelessWidget {
                       },
                       child: Row(
                         children: [
-                          Text("${provider.watched}", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 28)),
+                          Text(
+                            "${provider.watched}",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 28,
+                            ),
+                          ),
                           Text(
                             " | ${provider.data.episodes ?? "??"}",
                             style: TextStyle(
@@ -114,13 +130,13 @@ class CommonInfo extends StatelessWidget {
                               fontSize: 26,
                               color: appTheme.textSubColor,
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
                   ],
                 ),
-              )
+              ),
             ],
           ),
         ),
@@ -140,10 +156,13 @@ class CommonInfo extends StatelessWidget {
           child: Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-                border: Border.all(
-                  color: hovered.value ? appTheme.textMainColor : appTheme.accentColor,
-                ),
-                borderRadius: BorderRadius.circular(10)),
+              border: Border.all(
+                color: hovered.value
+                    ? appTheme.textMainColor
+                    : appTheme.accentColor,
+              ),
+              borderRadius: BorderRadius.circular(10),
+            ),
             child: GestureDetector(
               onTap: onClick,
               child: Padding(

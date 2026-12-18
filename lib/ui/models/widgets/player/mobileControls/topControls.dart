@@ -8,16 +8,15 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 class TopControls extends StatelessWidget {
-  const TopControls({
-    super.key,
-    required this.context,
-  });
+  const TopControls({super.key, required this.context});
 
   final BuildContext context;
 
   @override
   Widget build(BuildContext context) {
-    final (epIdx, locked) = context.select<PlayerDataProvider, (int, bool)>((p) => (p.state.currentEpIndex ,p.state.controlsLocked));
+    final (epIdx, locked) = context.select<PlayerDataProvider, (int, bool)>(
+      (p) => (p.state.currentEpIndex, p.state.controlsLocked),
+    );
     final epTitle = context.read<PlayerProvider>().isOffline
         ? 'Episode ${epIdx + 1}'
         : context.read<PlayerDataProvider>().epLinks[epIdx].episodeTitle;
@@ -49,15 +48,16 @@ class TopControls extends StatelessWidget {
                             padding: const EdgeInsets.only(left: 20, top: 5),
                             alignment: Alignment.topLeft,
                             child: Text(
-                                (epTitle == null || epTitle.isEmpty)
-                                    ? "Episode ${epIdx + 1}"
-                                    : epTitle,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontFamily: 'NotoSans',
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.bold,
-                                )),
+                              (epTitle == null || epTitle.isEmpty)
+                                  ? "Episode ${epIdx + 1}"
+                                  : epTitle,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'NotoSans',
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
                           Container(
                             padding: const EdgeInsets.only(left: 20),
@@ -87,7 +87,10 @@ class TopControls extends StatelessWidget {
                       builder: (BuildContext context) => AlertDialog(
                         backgroundColor: Colors.black,
                         contentTextStyle: TextStyle(color: Colors.white),
-                        title: Text("VideoStream info", style: TextStyle(color: appTheme.accentColor)),
+                        title: Text(
+                          "VideoStream info",
+                          style: TextStyle(color: appTheme.accentColor),
+                        ),
                         content: Text(
                           "Resolution: ${dataProvider.state.currentQuality.resolution}"
                           "\nProvider: ${dataProvider.state.preferredServer}"
@@ -99,23 +102,23 @@ class TopControls extends StatelessWidget {
                       ),
                     );
                   },
-                  icon: Icon(
-                    Icons.info_rounded,
-                    color: Colors.white,
-                  ),
+                  icon: Icon(Icons.info_rounded, color: Colors.white),
                 ),
               if (!locked)
                 IconButton(
                   onPressed: () {
                     Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => PlayerSetting(
-                                  fromWatchPage: true,
-                                ))).then((val) {
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            PlayerSetting(fromWatchPage: true),
+                      ),
+                    ).then((val) {
                       context.read<PlayerDataProvider>().initSubsettings();
                       // Restore View state (subtitle screen may change the view type)
-                      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+                      SystemChrome.setEnabledSystemUIMode(
+                        SystemUiMode.immersiveSticky,
+                      );
                       SystemChrome.setPreferredOrientations([
                         DeviceOrientation.landscapeLeft,
                         DeviceOrientation.landscapeRight,
@@ -123,10 +126,7 @@ class TopControls extends StatelessWidget {
                     });
                   },
                   tooltip: "Player settings",
-                  icon: Icon(
-                    Icons.video_settings_rounded,
-                    color: Colors.white,
-                  ),
+                  icon: Icon(Icons.video_settings_rounded, color: Colors.white),
                 ),
               IconButton(
                 onPressed: () {

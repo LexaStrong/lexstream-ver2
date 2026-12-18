@@ -29,7 +29,8 @@ class InfoMobile extends StatefulWidget {
 class _InfoMobileState extends State<InfoMobile> {
   late InfoProvider provider;
 
-  late bool infoPage = context.read<InfoProvider>().initialSection == InfoView.info;
+  late bool infoPage =
+      context.read<InfoProvider>().initialSection == InfoView.info;
 
   FocusNode _watchInfoButtonFocusNode = FocusNode();
   final useNativeTitle = currentUserSettings?.nativeTitle ?? false;
@@ -37,7 +38,9 @@ class _InfoMobileState extends State<InfoMobile> {
   // just a small helper function to get the title based on preference!
   String getTitle(Map<String, String?> titles) {
     final normalTitle = titles['english'] ?? titles['romaji'] ?? '';
-    final customizedTitle = useNativeTitle ? titles['native'] ?? normalTitle : normalTitle;
+    final customizedTitle = useNativeTitle
+        ? titles['native'] ?? normalTitle
+        : normalTitle;
     return customizedTitle;
   }
 
@@ -52,144 +55,156 @@ class _InfoMobileState extends State<InfoMobile> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset(
-                    'lib/assets/images/broken_heart.png',
-                    scale: 7.5,
-                  ),
+                  Image.asset('lib/assets/images/broken_heart.png', scale: 7.5),
                   Padding(
-                    padding: const EdgeInsets.only(top: 15, left: 30, right: 30, bottom: 15),
+                    padding: const EdgeInsets.only(
+                      top: 15,
+                      left: 30,
+                      right: 30,
+                      bottom: 15,
+                    ),
                     child: const Text(
                       'oops! something went wrong',
                       style: TextStyle(
-                          color: Colors.white, fontFamily: "NunitoSans", fontSize: 25, fontWeight: FontWeight.bold),
+                        color: Colors.white,
+                        fontFamily: "NunitoSans",
+                        fontSize: 25,
+                        fontWeight: FontWeight.bold,
+                      ),
                       textAlign: TextAlign.center,
                     ),
                   ),
                   ElevatedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: appTheme.accentColor,
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: appTheme.accentColor,
+                    ),
+                    child: Text(
+                      "Go Back",
+                      style: TextStyle(
+                        color: appTheme.backgroundColor,
+                        fontWeight: FontWeight.bold,
                       ),
-                      child: Text(
-                        "Go Back",
-                        style: TextStyle(color: appTheme.backgroundColor, fontWeight: FontWeight.bold),
-                      )),
+                    ),
+                  ),
                 ],
               ),
             )
           : provider.dataLoaded
-              ? CustomScrollView(
-                  slivers: [
-                    SliverList.list(
-                      children: [
-                        _stack(),
-                        Container(
-                          margin: EdgeInsets.only(top: 30),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Container(
-                                // width: 120,
-                                child: ElevatedButton(
-                                  focusNode: _watchInfoButtonFocusNode,
-                                  onFocusChange: (val) {
-                                    setState(() {});
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: _watchInfoButtonFocusNode.hasFocus
-                                        ? appTheme.textMainColor
-                                        : appTheme.accentColor,
-                                    fixedSize: Size(135, 55),
-                                  ),
-                                  onPressed: () {
-                                    setState(() {
-                                      infoPage = !infoPage;
-                                    });
-                                  },
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        infoPage ? Icons.play_arrow_rounded : Icons.info_rounded,
-                                        color: appTheme.onAccent,
-                                        size: 28,
-                                      ),
-                                      Text(
-                                        infoPage ? "watch" : " info",
-                                        style: TextStyle(
-                                          color: appTheme.onAccent,
-                                          fontFamily: "Poppins",
-                                          fontSize: 18,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+          ? CustomScrollView(
+              slivers: [
+                SliverList.list(
+                  children: [
+                    _stack(),
+                    Container(
+                      margin: EdgeInsets.only(top: 30),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
+                            // width: 120,
+                            child: ElevatedButton(
+                              focusNode: _watchInfoButtonFocusNode,
+                              onFocusChange: (val) {
+                                setState(() {});
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor:
+                                    _watchInfoButtonFocusNode.hasFocus
+                                    ? appTheme.textMainColor
+                                    : appTheme.accentColor,
+                                fixedSize: Size(135, 55),
                               ),
-                                Container(
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      showModalBottomSheet(
-                                        context: context,
-                                        backgroundColor: appTheme.backgroundColor,
-                                        showDragHandle: true,
-                                        isScrollControlled: true,
-                                        builder: (context) => MediaListStatusBottomSheet(
-                                          provider: provider,
-                                        ),
-                                      );
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      shape: CircleBorder(
-                                        side: BorderSide(
-                                          color: appTheme.accentColor,
-                                        ),
-                                      ),
-                                      fixedSize: Size(50, 50),
-                                      backgroundColor: appTheme.backgroundColor,
-                                      padding: EdgeInsets.zero,
-                                    ),
-                                    child: Icon(
-                                      InfoProvider.getTrackerIcon(provider.mediaListStatus),
-                                      color: appTheme.accentColor,
-                                      size: 28,
+                              onPressed: () {
+                                setState(() {
+                                  infoPage = !infoPage;
+                                });
+                              },
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    infoPage
+                                        ? Icons.play_arrow_rounded
+                                        : Icons.info_rounded,
+                                    color: appTheme.onAccent,
+                                    size: 28,
+                                  ),
+                                  Text(
+                                    infoPage ? "watch" : " info",
+                                    style: TextStyle(
+                                      color: appTheme.onAccent,
+                                      fontFamily: "Poppins",
+                                      fontSize: 18,
                                     ),
                                   ),
-                                ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          margin: EdgeInsets.only(top: 45),
-                          padding: EdgeInsets.only(left: 20, right: 20),
-                          alignment: Alignment.center,
-                          // padding: EdgeInsets.only(left: 40, right: 25),
-                          child: Text(
-                            getTitle(provider.data.title),
-                            style: TextStyle(
-                              color: appTheme.textMainColor,
-                              fontFamily: "NunitoSans",
-                              fontSize: 25,
+                                ],
+                              ),
                             ),
-                            textAlign: TextAlign.center,
                           ),
+                          Container(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                showModalBottomSheet(
+                                  context: context,
+                                  backgroundColor: appTheme.backgroundColor,
+                                  showDragHandle: true,
+                                  isScrollControlled: true,
+                                  builder: (context) =>
+                                      MediaListStatusBottomSheet(
+                                        provider: provider,
+                                      ),
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                shape: CircleBorder(
+                                  side: BorderSide(color: appTheme.accentColor),
+                                ),
+                                fixedSize: Size(50, 50),
+                                backgroundColor: appTheme.backgroundColor,
+                                padding: EdgeInsets.zero,
+                              ),
+                              child: Icon(
+                                InfoProvider.getTrackerIcon(
+                                  provider.mediaListStatus,
+                                ),
+                                color: appTheme.accentColor,
+                                size: 28,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      margin: EdgeInsets.only(top: 45),
+                      padding: EdgeInsets.only(left: 20, right: 20),
+                      alignment: Alignment.center,
+                      // padding: EdgeInsets.only(left: 40, right: 25),
+                      child: Text(
+                        getTitle(provider.data.title),
+                        style: TextStyle(
+                          color: appTheme.textMainColor,
+                          fontFamily: "NunitoSans",
+                          fontSize: 25,
                         ),
-                        AnimatedSwitcher(
-                          duration: Duration(milliseconds: 200),
-                          child: infoPage ? _infoItems(context) : _watchItems(context),
-                        ),
-                      ],
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    AnimatedSwitcher(
+                      duration: Duration(milliseconds: 200),
+                      child: infoPage
+                          ? _infoItems(context)
+                          : _watchItems(context),
                     ),
                   ],
-                )
-              : Center(
-                  child: LexStreamLoading(
-                    color: appTheme.accentColor,
-                  ),
                 ),
+              ],
+            )
+          : Center(child: LexStreamLoading(color: appTheme.accentColor)),
     );
   }
 
@@ -259,38 +274,41 @@ class _InfoMobileState extends State<InfoMobile> {
             },
             inputDecorationTheme: InputDecorationTheme(
               border: OutlineInputBorder(
-                borderSide: BorderSide(
-                  width: 1,
-                  color: appTheme.textMainColor,
-                ),
+                borderSide: BorderSide(width: 1, color: appTheme.textMainColor),
                 borderRadius: BorderRadius.circular(10),
               ),
               contentPadding: EdgeInsets.only(left: 20, right: 20),
               enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide(
-                  width: 1,
-                  color: appTheme.textMainColor,
-                ),
+                borderSide: BorderSide(width: 1, color: appTheme.textMainColor),
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
             label: Text(
               "source",
               style: TextStyle(
-                  color: appTheme.textMainColor, fontSize: 20, fontFamily: "Rubik", overflow: TextOverflow.ellipsis),
+                color: appTheme.textMainColor,
+                fontSize: 20,
+                fontFamily: "Rubik",
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ),
         ),
         _searchStatus(),
         _manualSearch(context),
-        if (provider.foundName != null && provider.epLinks.length > 0) _continueButton(),
+        if (provider.foundName != null && provider.epLinks.length > 0)
+          _continueButton(),
         Container(
           margin: EdgeInsets.only(
-              top: 25,
-              left: 20 + MediaQuery.of(context).padding.left,
-              right: 20 + MediaQuery.of(context).padding.right),
+            top: 25,
+            left: 20 + MediaQuery.of(context).padding.left,
+            right: 20 + MediaQuery.of(context).padding.right,
+          ),
           padding: EdgeInsets.only(top: 15, bottom: 20),
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), color: appTheme.backgroundSubColor),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: appTheme.backgroundSubColor,
+          ),
           child: Column(
             children: [
               Container(
@@ -300,55 +318,67 @@ class _InfoMobileState extends State<InfoMobile> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
-                        padding: EdgeInsets.only(left: 20),
-                        child: Text(
-                          "Episodes",
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: "Rubik",
-                          ),
-                        )),
+                      padding: EdgeInsets.only(left: 20),
+                      child: Text(
+                        "Episodes",
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: "Rubik",
+                        ),
+                      ),
+                    ),
                     if (provider.foundName != null)
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           IconButton(
-                              tooltip: "Batch download",
-                              onPressed: () {
-                                showModalBottomSheet(
-                                    context: context,
-                                    showDragHandle: true,
-                                    isScrollControlled: true,
-                                    backgroundColor: appTheme.modalSheetBackgroundColor,
-                                    builder: (context) {
-                                      return BatchDownloadSheetContent(
-                                        provider: provider,
-                                      );
-                                    });
-                              },
-                              icon: Icon(
-                                Icons.file_download_outlined,
-                              ),
-                              color: appTheme.textMainColor,
-                              iconSize: 28,
-                            ),
+                            tooltip: "Batch download",
+                            onPressed: () {
+                              showModalBottomSheet(
+                                context: context,
+                                showDragHandle: true,
+                                isScrollControlled: true,
+                                backgroundColor:
+                                    appTheme.modalSheetBackgroundColor,
+                                builder: (context) {
+                                  return BatchDownloadSheetContent(
+                                    provider: provider,
+                                  );
+                                },
+                              );
+                            },
+                            icon: Icon(Icons.file_download_outlined),
+                            color: appTheme.textMainColor,
+                            iconSize: 28,
+                          ),
                           InkWell(
-                            onTap: () => provider.preferDubs = !provider.preferDubs,
+                            onTap: () =>
+                                provider.preferDubs = !provider.preferDubs,
                             child: Container(
                               margin: EdgeInsets.all(2),
                               width: 40,
                               height: 25,
                               alignment: Alignment.center,
-                              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                              decoration:
-                                  BoxDecoration(borderRadius: BorderRadius.circular(6), color: appTheme.textMainColor),
-                              child: Text(provider.preferDubs ? "dub" : "sub",
-                                  style: TextStyle(color: appTheme.backgroundColor, fontWeight: FontWeight.bold)),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 5,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(6),
+                                color: appTheme.textMainColor,
+                              ),
+                              child: Text(
+                                provider.preferDubs ? "dub" : "sub",
+                                style: TextStyle(
+                                  color: appTheme.backgroundColor,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
                           ),
-                            
+
                           Padding(
                             padding: const EdgeInsets.only(right: 10),
                             child: IconButton(
@@ -356,12 +386,12 @@ class _InfoMobileState extends State<InfoMobile> {
                                   "switch to ${UserPreferencesModel.getViewModeEnum((provider.viewMode + 1) % provider.viewModeIndexLength).name} view",
                               onPressed: () {
                                 setState(() {
-                                  provider.viewMode = (provider.viewMode + 1) % provider.viewModeIndexLength;
+                                  provider.viewMode =
+                                      (provider.viewMode + 1) %
+                                      provider.viewModeIndexLength;
                                 });
                               },
-                              icon: Icon(
-                                viewModeIcon(),
-                              ),
+                              icon: Icon(viewModeIcon()),
                               color: appTheme.textMainColor,
                               iconSize: 28,
                             ),
@@ -396,24 +426,24 @@ class _InfoMobileState extends State<InfoMobile> {
                       ),
                     )
                   : provider.foundName != null
-                      ? Column(
-                          children: [
-                            _pages(),
-                            AnimatedSwitcher(
-                              duration: Duration(milliseconds: 400),
-                              child: viewModeWidget(),
-                            ),
-                          ],
-                        )
-                      : Container(
-                          width: 350,
-                          height: 100,
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: appTheme.accentColor,
-                            ),
-                          ),
+                  ? Column(
+                      children: [
+                        _pages(),
+                        AnimatedSwitcher(
+                          duration: Duration(milliseconds: 400),
+                          child: viewModeWidget(),
                         ),
+                      ],
+                    )
+                  : Container(
+                      width: 350,
+                      height: 100,
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: appTheme.accentColor,
+                        ),
+                      ),
+                    ),
               // ),
             ],
           ),
@@ -433,7 +463,10 @@ class _InfoMobileState extends State<InfoMobile> {
             showDragHandle: true,
             backgroundColor: appTheme.modalSheetBackgroundColor,
             builder: (context) => ManualSearchSheet(
-              searchString: provider.data.title['english'] ?? provider.data.title['romaji'] ?? '',
+              searchString:
+                  provider.data.title['english'] ??
+                  provider.data.title['romaji'] ??
+                  '',
               source: provider.selectedSource.identifier,
               anilistId: provider.id.toString(),
             ),
@@ -443,8 +476,10 @@ class _InfoMobileState extends State<InfoMobile> {
               provider.epSearcherror = false;
               provider.foundName = null;
             });
-            final links =
-                await SourceManager.instance.getAnimeEpisodes(provider.selectedSource.identifier, result['alias']);
+            final links = await SourceManager.instance.getAnimeEpisodes(
+              provider.selectedSource.identifier,
+              result['alias'],
+            );
             if (mounted)
               setState(() {
                 provider.paginate(links);
@@ -463,7 +498,9 @@ class _InfoMobileState extends State<InfoMobile> {
             decorationThickness: 2,
             fontFamily: "NotoSans",
             fontWeight: FontWeight.bold,
-            shadows: [Shadow(color: appTheme.textMainColor, offset: Offset(0, -2))],
+            shadows: [
+              Shadow(color: appTheme.textMainColor, offset: Offset(0, -2)),
+            ],
           ),
         ),
       ),
@@ -496,7 +533,9 @@ class _InfoMobileState extends State<InfoMobile> {
                     duration: Duration(milliseconds: 200),
                     clipBehavior: Clip.hardEdge,
                     decoration: BoxDecoration(
-                      color: provider.currentPageIndex == index ? appTheme.accentColor : appTheme.backgroundColor,
+                      color: provider.currentPageIndex == index
+                          ? appTheme.accentColor
+                          : appTheme.backgroundColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Material(
@@ -508,15 +547,14 @@ class _InfoMobileState extends State<InfoMobile> {
                           });
                         },
                         child: Container(
-                          padding: EdgeInsets.only(
-                            left: 10,
-                            right: 10,
-                          ),
+                          padding: EdgeInsets.only(left: 10, right: 10),
                           alignment: Alignment.center,
                           child: Text(
                             "${(index * 24) + 1} - ${(index * 24) + 24 > provider.epLinks.length ? provider.epLinks.length : (index * 24) + 24}",
                             style: TextStyle(
-                              color: provider.currentPageIndex == index ? appTheme.onAccent : appTheme.textMainColor,
+                              color: provider.currentPageIndex == index
+                                  ? appTheme.onAccent
+                                  : appTheme.textMainColor,
                               fontFamily: 'NotoSans',
                               fontWeight: FontWeight.bold,
                             ),
@@ -534,49 +572,55 @@ class _InfoMobileState extends State<InfoMobile> {
   Container _continueButton() {
     return Container(
       width: 325,
-      margin: EdgeInsets.only(
-        top: 25,
-        left: 20,
-        right: 20,
-      ),
+      margin: EdgeInsets.only(top: 25, left: 20, right: 20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(25),
         border: Border.all(color: appTheme.accentColor),
         image: DecorationImage(
-          image: provider.data.banner != null ? NetworkImage(provider.data.banner!) : NetworkImage(provider.data.cover),
+          image: provider.data.banner != null
+              ? NetworkImage(provider.data.banner!)
+              : NetworkImage(provider.data.cover),
           fit: BoxFit.cover,
           opacity: 0.46,
         ),
       ),
       child: InkWell(
-        customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+        customBorder: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(25),
+        ),
         focusColor: appTheme.textSubColor,
         onLongPress: () {
           showDialog(
-              context: context,
-              builder: (context) {
-                return AlertDialog(
-                  actions: [
-                    TextButton(onPressed: () => Navigator.of(context).pop(), child: Text("No")),
-                    TextButton(
-                      onPressed: () {
-                        provider.clearLastWatchDuration();
-                        Navigator.pop(context);
-                      },
-                      child: Text("Yes"),
-                      style: TextButton.styleFrom(
-                          backgroundColor: appTheme.accentColor, foregroundColor: appTheme.onAccent),
-                    )
-                  ],
-                  content: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Text(
-                      "Clear watch progress for this episode?",
-                      style: TextStyle(fontSize: 15),
+            context: context,
+            builder: (context) {
+              return AlertDialog(
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: Text("No"),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      provider.clearLastWatchDuration();
+                      Navigator.pop(context);
+                    },
+                    child: Text("Yes"),
+                    style: TextButton.styleFrom(
+                      backgroundColor: appTheme.accentColor,
+                      foregroundColor: appTheme.onAccent,
                     ),
                   ),
-                );
-              });
+                ],
+                content: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Text(
+                    "Clear watch progress for this episode?",
+                    style: TextStyle(fontSize: 15),
+                  ),
+                ),
+              );
+            },
+          );
         },
         onTap: () async {
           showModalBottomSheet(
@@ -630,16 +674,24 @@ class _InfoMobileState extends State<InfoMobile> {
                   ),
                 ),
               ),
-              if (provider.lastWatchedDurationMap?[
-                      provider.watched < provider.epLinks.length ? provider.watched + 1 : provider.watched] !=
+              if (provider.lastWatchedDurationMap?[provider.watched <
+                          provider.epLinks.length
+                      ? provider.watched + 1
+                      : provider.watched] !=
                   null)
                 Container(
-                  width: 285 *
+                  width:
+                      285 *
                       (() {
-                        final raw = provider.lastWatchedDurationMap?[
-                                provider.watched < provider.epLinks.length ? provider.watched + 1 : provider.watched] ??
+                        final raw =
+                            provider.lastWatchedDurationMap?[provider.watched <
+                                    provider.epLinks.length
+                                ? provider.watched + 1
+                                : provider.watched] ??
                             0;
-                        final val = (raw is num) ? raw.toDouble() : double.tryParse(raw.toString()) ?? 0.0;
+                        final val = (raw is num)
+                            ? raw.toDouble()
+                            : double.tryParse(raw.toString()) ?? 0.0;
                         if (val.isNaN || val.isInfinite) return 0.0;
                         return (val / 100).clamp(0.0, 1.0);
                       })(),
@@ -648,7 +700,7 @@ class _InfoMobileState extends State<InfoMobile> {
                     borderRadius: BorderRadius.circular(100),
                     color: appTheme.textMainColor,
                   ),
-                )
+                ),
             ],
           ),
         ),
@@ -657,7 +709,8 @@ class _InfoMobileState extends State<InfoMobile> {
   }
 
   Container _searchStatus() {
-    String text = "searching: ${provider.data.title['english'] ?? provider.data.title['romaji'] ?? ''}";
+    String text =
+        "searching: ${provider.data.title['english'] ?? provider.data.title['romaji'] ?? ''}";
     if (provider.foundName != null) {
       text = "found: ${provider.foundName}";
     } else if (provider.epSearcherror) {
@@ -683,7 +736,8 @@ class _InfoMobileState extends State<InfoMobile> {
   GridView _episodeTiles() {
     return GridView.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 5 : 10,
+        crossAxisCount:
+            MediaQuery.of(context).orientation == Orientation.portrait ? 5 : 10,
       ),
       shrinkWrap: true,
       itemCount: provider.visibleEpList[provider.currentPageIndex].length,
@@ -692,87 +746,109 @@ class _InfoMobileState extends State<InfoMobile> {
       itemBuilder: (context, index) => GestureDetector(
         onLongPress: () {
           showModalBottomSheet(
-              showDragHandle: true,
-              context: context,
-              builder: (ctx) => Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.only(left: 20, right: 20, bottom: MediaQuery.paddingOf(ctx).bottom),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 16,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 8.0),
-                          child: Text(
-                            "Select Action",
-                            style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: List.generate(
-                            ServerSheetType.values.length,
-                            (ind) => Expanded(
-                              child: Container(
-                                padding: EdgeInsets.symmetric(horizontal: 5),
-                                child: ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                      backgroundColor: appTheme.accentColor,
-                                      foregroundColor: appTheme.backgroundColor,
-                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
-                                  onPressed: () async {
-                                    Navigator.of(ctx).pop();
-                                    if (!provider.selectedSource.supportDownloads &&
-                                        ServerSheetType.values[ind] == ServerSheetType.download) {
-                                      floatingSnackBar("This source doesn't support downloading yet!");
-                                      return;
-                                    }
-                                    showModalBottomSheet(
-                                      showDragHandle: true,
-                                      isScrollControlled: true,
-                                      context: context,
-                                      backgroundColor: appTheme.modalSheetBackgroundColor,
-                                      builder: (BuildContext context) {
-                                        return ServerSelectionBottomSheet(
-                                          provider: provider,
-                                          episodeIndex: provider.visibleEpList[provider.currentPageIndex][index]
-                                              ['realIndex'],
-                                          type: ServerSheetType.values[ind],
-                                        );
-                                      },
-                                    );
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(vertical: 16),
-                                    child: Text(
-                                      ServerSheetType.values[ind].name,
-                                      style: TextStyle(fontFamily: "Poppins", fontSize: 18),
-                                    ),
-                                  ),
+            showDragHandle: true,
+            context: context,
+            builder: (ctx) => Container(
+              width: double.infinity,
+              padding: EdgeInsets.only(
+                left: 20,
+                right: 20,
+                bottom: MediaQuery.paddingOf(ctx).bottom,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 16,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: Text(
+                      "Select Action",
+                      style: TextStyle(
+                        fontSize: 23,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: List.generate(
+                      ServerSheetType.values.length,
+                      (ind) => Expanded(
+                        child: Container(
+                          padding: EdgeInsets.symmetric(horizontal: 5),
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: appTheme.accentColor,
+                              foregroundColor: appTheme.backgroundColor,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            onPressed: () async {
+                              Navigator.of(ctx).pop();
+                              if (!provider.selectedSource.supportDownloads &&
+                                  ServerSheetType.values[ind] ==
+                                      ServerSheetType.download) {
+                                floatingSnackBar(
+                                  "This source doesn't support downloading yet!",
+                                );
+                                return;
+                              }
+                              showModalBottomSheet(
+                                showDragHandle: true,
+                                isScrollControlled: true,
+                                context: context,
+                                backgroundColor:
+                                    appTheme.modalSheetBackgroundColor,
+                                builder: (BuildContext context) {
+                                  return ServerSelectionBottomSheet(
+                                    provider: provider,
+                                    episodeIndex:
+                                        provider.visibleEpList[provider
+                                            .currentPageIndex][index]['realIndex'],
+                                    type: ServerSheetType.values[ind],
+                                  );
+                                },
+                              );
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              child: Text(
+                                ServerSheetType.values[ind].name,
+                                style: TextStyle(
+                                  fontFamily: "Poppins",
+                                  fontSize: 18,
                                 ),
                               ),
                             ),
                           ),
                         ),
-                        SizedBox.shrink()
-                      ],
+                      ),
                     ),
-                  ));
+                  ),
+                  SizedBox.shrink(),
+                ],
+              ),
+            ),
+          );
         },
         onTap: () {
           showModalBottomSheet(
-              showDragHandle: true,
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: appTheme.modalSheetBackgroundColor,
-              builder: (context) {
-                return ServerSelectionBottomSheet(
-                  provider: provider,
-                  episodeIndex: provider.visibleEpList[provider.currentPageIndex][index]['realIndex'],
-                  type: ServerSheetType.watch,
-                );
-              }).then((val) {
+            showDragHandle: true,
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: appTheme.modalSheetBackgroundColor,
+            builder: (context) {
+              return ServerSelectionBottomSheet(
+                provider: provider,
+                episodeIndex:
+                    provider.visibleEpList[provider
+                        .currentPageIndex][index]['realIndex'],
+                type: ServerSheetType.watch,
+              );
+            },
+          ).then((val) {
             if (val == true) {
               provider.refreshListStatus("CURRENT", provider.watched);
             }
@@ -799,8 +875,12 @@ class _InfoMobileState extends State<InfoMobile> {
   GridView _episodesGrid() {
     return GridView.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 2 : 5,
-        childAspectRatio: MediaQuery.of(context).orientation == Orientation.portrait ? 1 / 1.3 : 1 / 1.4,
+        crossAxisCount:
+            MediaQuery.of(context).orientation == Orientation.portrait ? 2 : 5,
+        childAspectRatio:
+            MediaQuery.of(context).orientation == Orientation.portrait
+            ? 1 / 1.3
+            : 1 / 1.4,
         mainAxisSpacing: 15,
         crossAxisSpacing: 15,
       ),
@@ -819,17 +899,20 @@ class _InfoMobileState extends State<InfoMobile> {
           child: InkWell(
             onTap: () {
               showModalBottomSheet(
-                  showDragHandle: true,
-                  context: context,
-                  isScrollControlled: true,
-                  backgroundColor: appTheme.modalSheetBackgroundColor,
-                  builder: (context) {
-                    return ServerSelectionBottomSheet(
-                      provider: provider,
-                      episodeIndex: provider.visibleEpList[provider.currentPageIndex][index]['realIndex'],
-                      type: ServerSheetType.watch,
-                    );
-                  }).then((val) {
+                showDragHandle: true,
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: appTheme.modalSheetBackgroundColor,
+                builder: (context) {
+                  return ServerSelectionBottomSheet(
+                    provider: provider,
+                    episodeIndex:
+                        provider.visibleEpList[provider
+                            .currentPageIndex][index]['realIndex'],
+                    type: ServerSheetType.watch,
+                  );
+                },
+              ).then((val) {
                 if (val == true) {
                   provider.refreshListStatus("CURRENT", provider.watched);
                 }
@@ -843,7 +926,11 @@ class _InfoMobileState extends State<InfoMobile> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Opacity(
-                  opacity: provider.visibleEpList[provider.currentPageIndex][index]['realIndex'] + 1 > provider.watched
+                  opacity:
+                      provider.visibleEpList[provider
+                                  .currentPageIndex][index]['realIndex'] +
+                              1 >
+                          provider.watched
                       ? 1.0
                       : 0.5,
                   child: Container(
@@ -852,10 +939,9 @@ class _InfoMobileState extends State<InfoMobile> {
                     margin: EdgeInsets.only(bottom: 15),
                     decoration: BoxDecoration(
                       image: DecorationImage(
-                          image: NetworkImage(
-                            provider.data.cover,
-                          ),
-                          fit: BoxFit.cover),
+                        image: NetworkImage(provider.data.cover),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
@@ -864,20 +950,27 @@ class _InfoMobileState extends State<InfoMobile> {
                         if (provider.selectedSource.supportDownloads)
                           Container(
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.only(topLeft: Radius.circular(15)),
-                                color: appTheme.accentColor.withValues(alpha: 0.8)),
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(15),
+                              ),
+                              color: appTheme.accentColor.withValues(
+                                alpha: 0.8,
+                              ),
+                            ),
                             child: IconButton(
                               onPressed: () async {
                                 showModalBottomSheet(
                                   showDragHandle: true,
                                   isScrollControlled: true,
                                   context: context,
-                                  backgroundColor: appTheme.modalSheetBackgroundColor,
+                                  backgroundColor:
+                                      appTheme.modalSheetBackgroundColor,
                                   builder: (BuildContext context) {
                                     return ServerSelectionBottomSheet(
                                       provider: provider,
-                                      episodeIndex: provider.visibleEpList[provider.currentPageIndex][index]
-                                          ['realIndex'],
+                                      episodeIndex:
+                                          provider.visibleEpList[provider
+                                              .currentPageIndex][index]['realIndex'],
                                       type: ServerSheetType.download,
                                     );
                                   },
@@ -899,14 +992,17 @@ class _InfoMobileState extends State<InfoMobile> {
                     "Episode ${provider.visibleEpList[provider.currentPageIndex][index]['realIndex'] + 1}",
                     style: TextStyle(
                       color:
-                          provider.visibleEpList[provider.currentPageIndex][index]['realIndex'] + 1 > provider.watched
-                              ? appTheme.textMainColor
-                              : appTheme.textSubColor,
+                          provider.visibleEpList[provider
+                                      .currentPageIndex][index]['realIndex'] +
+                                  1 >
+                              provider.watched
+                          ? appTheme.textMainColor
+                          : appTheme.textSubColor,
                       fontFamily: 'Poppins',
                       fontSize: 17,
                     ),
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -919,10 +1015,12 @@ class _InfoMobileState extends State<InfoMobile> {
   GridView _episodes() {
     return GridView.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: MediaQuery.orientationOf(context) == Orientation.portrait ? 1 : 2,
-          childAspectRatio: 3.2,
-          mainAxisSpacing: 0,
-          mainAxisExtent: 110),
+        crossAxisCount:
+            MediaQuery.orientationOf(context) == Orientation.portrait ? 1 : 2,
+        childAspectRatio: 3.2,
+        mainAxisSpacing: 0,
+        mainAxisExtent: 110,
+      ),
       padding: EdgeInsets.only(top: 0, bottom: 15),
       itemCount: provider.visibleEpList[provider.currentPageIndex].length,
       shrinkWrap: true,
@@ -936,7 +1034,12 @@ class _InfoMobileState extends State<InfoMobile> {
               margin: EdgeInsets.only(top: 10, left: 10, right: 10),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(15),
-                color: (provider.visibleEpList[provider.currentPageIndex][index]['epLink'].isFiller ?? false)
+                color:
+                    (provider
+                            .visibleEpList[provider
+                                .currentPageIndex][index]['epLink']
+                            .isFiller ??
+                        false)
                     ? appTheme.accentColor.withAlpha(40)
                     : appTheme.backgroundColor,
               ),
@@ -946,37 +1049,49 @@ class _InfoMobileState extends State<InfoMobile> {
                 child: InkWell(
                   onTap: () {
                     showModalBottomSheet(
-                        showDragHandle: true,
-                        isScrollControlled: true,
-                        context: context,
-                        backgroundColor: appTheme.modalSheetBackgroundColor,
-                        builder: (context) {
-                          return ServerSelectionBottomSheet(
-                            provider: provider,
-                            episodeIndex: provider.visibleEpList[provider.currentPageIndex][index]['realIndex'],
-                            type: ServerSheetType.watch,
-                          );
-                        });
+                      showDragHandle: true,
+                      isScrollControlled: true,
+                      context: context,
+                      backgroundColor: appTheme.modalSheetBackgroundColor,
+                      builder: (context) {
+                        return ServerSelectionBottomSheet(
+                          provider: provider,
+                          episodeIndex:
+                              provider.visibleEpList[provider
+                                  .currentPageIndex][index]['realIndex'],
+                          type: ServerSheetType.watch,
+                        );
+                      },
+                    );
                   },
                   child: Padding(
                     padding: const EdgeInsets.only(right: 10),
                     child: Stack(
                       children: [
                         Opacity(
-                          opacity: provider.visibleEpList[provider.currentPageIndex][index]['realIndex'] + 1 >
+                          opacity:
+                              provider.visibleEpList[provider
+                                          .currentPageIndex][index]['realIndex'] +
+                                      1 >
                                   provider.watched
                               ? 1.0
                               : 0.5,
                           child: ShaderMask(
                             blendMode: BlendMode.dstIn,
                             shaderCallback: (bounds) => LinearGradient(
-                              colors: [appTheme.backgroundColor, Colors.transparent],
+                              colors: [
+                                appTheme.backgroundColor,
+                                Colors.transparent,
+                              ],
                               stops: [0.6, 0.99],
                               begin: Alignment.centerLeft,
                               end: Alignment.centerRight,
                             ).createShader(bounds),
                             child: Image.network(
-                              provider.visibleEpList[provider.currentPageIndex][index]['epLink'].thumbnail ??
+                              provider
+                                      .visibleEpList[provider
+                                          .currentPageIndex][index]['epLink']
+                                      .thumbnail ??
                                   provider.data.cover,
                               fit: BoxFit.cover,
                               width: 165,
@@ -996,9 +1111,7 @@ class _InfoMobileState extends State<InfoMobile> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(
-                              width: 140,
-                            ),
+                            Container(width: 140),
                             Column(
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1006,7 +1119,10 @@ class _InfoMobileState extends State<InfoMobile> {
                                 Text(
                                   "Episode ${provider.visibleEpList[provider.currentPageIndex][index]['realIndex'] + 1}",
                                   style: TextStyle(
-                                    color: provider.visibleEpList[provider.currentPageIndex][index]['realIndex'] + 1 >
+                                    color:
+                                        provider.visibleEpList[provider
+                                                    .currentPageIndex][index]['realIndex'] +
+                                                1 >
                                             provider.watched
                                         ? appTheme.textMainColor
                                         : appTheme.textSubColor,
@@ -1016,11 +1132,17 @@ class _InfoMobileState extends State<InfoMobile> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
-                                if (provider.visibleEpList[provider.currentPageIndex][index]['epLink'].isFiller ??
+                                if (provider
+                                        .visibleEpList[provider
+                                            .currentPageIndex][index]['epLink']
+                                        .isFiller ??
                                     false)
                                   Text(
                                     "filler",
-                                    style: TextStyle(fontFamily: "Rubik", color: appTheme.textSubColor),
+                                    style: TextStyle(
+                                      fontFamily: "Rubik",
+                                      color: appTheme.textSubColor,
+                                    ),
                                   ),
                               ],
                             ),
@@ -1031,13 +1153,15 @@ class _InfoMobileState extends State<InfoMobile> {
                                     showModalBottomSheet(
                                       showDragHandle: true,
                                       context: context,
-                                      backgroundColor: appTheme.modalSheetBackgroundColor,
+                                      backgroundColor:
+                                          appTheme.modalSheetBackgroundColor,
                                       isScrollControlled: true,
                                       builder: (BuildContext context) {
                                         return ServerSelectionBottomSheet(
                                           provider: provider,
-                                          episodeIndex: provider.visibleEpList[provider.currentPageIndex][index]
-                                              ['realIndex'],
+                                          episodeIndex:
+                                              provider.visibleEpList[provider
+                                                  .currentPageIndex][index]['realIndex'],
                                           type: ServerSheetType.download,
                                         );
                                       },
@@ -1050,7 +1174,7 @@ class _InfoMobileState extends State<InfoMobile> {
                                 ),
                               )
                             else
-                              Container()
+                              Container(),
                           ],
                         ),
                       ],
@@ -1059,7 +1183,9 @@ class _InfoMobileState extends State<InfoMobile> {
                 ),
               ),
             ),
-            if (provider.watched > provider.visibleEpList[provider.currentPageIndex][index]['realIndex'])
+            if (provider.watched >
+                provider.visibleEpList[provider
+                    .currentPageIndex][index]['realIndex'])
               Align(
                 alignment: Alignment.topRight,
                 child: Padding(
@@ -1091,7 +1217,12 @@ class _InfoMobileState extends State<InfoMobile> {
                 ),
                 _buildInfoItems(
                   _infoLeft('Status'),
-                  _infoRight('${provider.data.status ?? '??'}'.toLowerCase().replaceAll("_", ' ')),
+                  _infoRight(
+                    '${provider.data.status ?? '??'}'.toLowerCase().replaceAll(
+                      "_",
+                      ' ',
+                    ),
+                  ),
                 ),
                 _buildInfoItems(
                   _infoLeft('Rating'),
@@ -1105,10 +1236,17 @@ class _InfoMobileState extends State<InfoMobile> {
                   _infoLeft('Duration'),
                   _infoRight('${provider.data.duration}'),
                 ),
-                _buildInfoItems(_infoLeft("Start Date"), _infoRight("${provider.data.aired['start']}")),
+                _buildInfoItems(
+                  _infoLeft("Start Date"),
+                  _infoRight("${provider.data.aired['start']}"),
+                ),
                 _buildInfoItems(
                   _infoLeft('Studios'),
-                  _infoRight(provider.data.studios.isEmpty ? '??' : provider.data.studios[0] ?? '??'),
+                  _infoRight(
+                    provider.data.studios.isEmpty
+                        ? '??'
+                        : provider.data.studios[0] ?? '??',
+                  ),
                 ),
               ],
             ),
@@ -1129,8 +1267,10 @@ class _InfoMobileState extends State<InfoMobile> {
                         alignment: Alignment.center,
                         margin: EdgeInsets.all(5),
                         padding: EdgeInsets.only(left: 15, right: 15),
-                        decoration:
-                            BoxDecoration(color: appTheme.backgroundSubColor, borderRadius: BorderRadius.circular(20)),
+                        decoration: BoxDecoration(
+                          color: appTheme.backgroundSubColor,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
                         child: Text(
                           provider.data.genres[index],
                           style: TextStyle(
@@ -1162,8 +1302,10 @@ class _InfoMobileState extends State<InfoMobile> {
                           alignment: Alignment.center,
                           margin: EdgeInsets.all(5),
                           padding: EdgeInsets.only(left: 15, right: 15),
-                          decoration:
-                              BoxDecoration(color: appTheme.backgroundSubColor, borderRadius: BorderRadius.circular(5)),
+                          decoration: BoxDecoration(
+                            color: appTheme.backgroundSubColor,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
                           child: Text(
                             provider.data.tags![index],
                             style: TextStyle(
@@ -1258,7 +1400,11 @@ class _InfoMobileState extends State<InfoMobile> {
     );
   }
 
-  SizedBox _buildRecAndRel(List<DatabaseRelatedRecommendation> data, bool recommended, BuildContext context) {
+  SizedBox _buildRecAndRel(
+    List<DatabaseRelatedRecommendation> data,
+    bool recommended,
+    BuildContext context,
+  ) {
     if (data.isEmpty)
       return SizedBox(
         height: 240,
@@ -1290,22 +1436,24 @@ class _InfoMobileState extends State<InfoMobile> {
               //since the animeCard has inbuilt navigation
               if (!recommended)
                 Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => Info(
-                      id: item.id,
-                    ),
-                  ),
+                  MaterialPageRoute(builder: (context) => Info(id: item.id)),
                 );
             },
             child: Container(
-                width: 130,
-                child: recommended
-                    ? Cards.animeCard(item.id, getTitle(item.title), item.cover, rating: item.rating)
-                    : Cards.characterCard(
-                        getTitle(item.title),
-                        recommended ? item.type : item.relationType!,
-                        item.cover,
-                      )),
+              width: 130,
+              child: recommended
+                  ? Cards.animeCard(
+                      item.id,
+                      getTitle(item.title),
+                      item.cover,
+                      rating: item.rating,
+                    )
+                  : Cards.characterCard(
+                      getTitle(item.title),
+                      recommended ? item.type : item.relationType!,
+                      item.cover,
+                    ),
+            ),
           );
         },
       ),
@@ -1334,10 +1482,11 @@ class _InfoMobileState extends State<InfoMobile> {
       child: Text(
         text,
         style: TextStyle(
-            color: const Color.fromARGB(255, 141, 141, 141),
-            fontSize: 17,
-            fontFamily: "NatoSans",
-            fontWeight: FontWeight.bold),
+          color: const Color.fromARGB(255, 141, 141, 141),
+          fontSize: 17,
+          fontFamily: "NatoSans",
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -1363,7 +1512,9 @@ class _InfoMobileState extends State<InfoMobile> {
       children: [
         GestureDetector(
           onLongPress: () {
-            final img = provider.data.banner != null ? provider.data.banner! : provider.data.cover;
+            final img = provider.data.banner != null
+                ? provider.data.banner!
+                : provider.data.cover;
             showModalBottomSheet(
               context: context,
               showDragHandle: true,
@@ -1376,12 +1527,13 @@ class _InfoMobileState extends State<InfoMobile> {
                       children: [
                         Text(
                           "${provider.data.title['english'] ?? provider.data.title['romaji']} - Banner",
-                          style: TextStyle(fontFamily: "Rubik", fontWeight: FontWeight.bold, fontSize: 20),
+                          style: TextStyle(
+                            fontFamily: "Rubik",
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                          ),
                         ),
-                        Image.network(
-                          img,
-                          height: 250,
-                        ),
+                        Image.network(img, height: 250),
                         Container(
                           margin: EdgeInsets.only(top: 20, bottom: 10),
                           alignment: Alignment.center,
@@ -1390,10 +1542,15 @@ class _InfoMobileState extends State<InfoMobile> {
                             onPressed: () async {
                               try {
                                 await DownloadManager().addDownloadTask(
-                                    img,
-                                    (provider.data.title['english'] ?? provider.data.title['romaji'] ?? "anime") +
-                                        "_Banner");
-                                floatingSnackBar("Succesfully saved to your downloads folder!");
+                                  img,
+                                  (provider.data.title['english'] ??
+                                          provider.data.title['romaji'] ??
+                                          "anime") +
+                                      "_Banner",
+                                );
+                                floatingSnackBar(
+                                  "Succesfully saved to your downloads folder!",
+                                );
                                 Navigator.of(context).pop();
                               } catch (err) {
                                 floatingSnackBar("Couldnt save the image!");
@@ -1410,10 +1567,11 @@ class _InfoMobileState extends State<InfoMobile> {
                             child: Text(
                               "save",
                               style: TextStyle(
-                                  color: appTheme.onAccent,
-                                  fontFamily: "Poppins",
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 20),
+                                color: appTheme.onAccent,
+                                fontFamily: "Poppins",
+                                fontWeight: FontWeight.bold,
+                                fontSize: 20,
+                              ),
                             ),
                           ),
                         ),
@@ -1426,16 +1584,19 @@ class _InfoMobileState extends State<InfoMobile> {
           },
           child: ShaderMask(
             shaderCallback: (bounds) => LinearGradient(
-                colors: [Colors.transparent, appTheme.backgroundColor],
-                begin: Alignment.bottomCenter,
-                end: Alignment.topCenter,
-                stops: [0.09, 0.23]).createShader(bounds),
+              colors: [Colors.transparent, appTheme.backgroundColor],
+              begin: Alignment.bottomCenter,
+              end: Alignment.topCenter,
+              stops: [0.09, 0.23],
+            ).createShader(bounds),
             blendMode: BlendMode.dstIn,
             child: Container(
               height: 270,
               width: double.infinity,
               child: Image.network(
-                provider.data.banner != null ? provider.data.banner! : provider.data.cover,
+                provider.data.banner != null
+                    ? provider.data.banner!
+                    : provider.data.cover,
                 fit: BoxFit.cover,
                 opacity: AlwaysStoppedAnimation(0.6),
                 frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
@@ -1455,14 +1616,15 @@ class _InfoMobileState extends State<InfoMobile> {
           alignment: Alignment.center,
           margin: EdgeInsets.only(top: 100),
           child: ClipRRect(
-              borderRadius: BorderRadius.circular(15),
-              child: CachedNetworkImage(
-                imageUrl: provider.data.cover,
-                height: 220,
-                fadeInDuration: Duration(milliseconds: 200),
-                fadeInCurve: Curves.easeIn,
-                // fit: BoxFit.cover,
-              )),
+            borderRadius: BorderRadius.circular(15),
+            child: CachedNetworkImage(
+              imageUrl: provider.data.cover,
+              height: 220,
+              fadeInDuration: Duration(milliseconds: 200),
+              fadeInCurve: Curves.easeIn,
+              // fit: BoxFit.cover,
+            ),
+          ),
         ),
         Container(
           margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
@@ -1474,27 +1636,29 @@ class _InfoMobileState extends State<InfoMobile> {
                   Navigator.of(context).pop();
                 },
                 iconSize: 27,
-                icon: Icon(
-                  Icons.arrow_back_rounded,
-                  color: Colors.white,
+                icon: Icon(Icons.arrow_back_rounded, color: Colors.white),
+                style: IconButton.styleFrom(
+                  backgroundColor: Color.fromARGB(69, 0, 0, 0),
                 ),
-                style: IconButton.styleFrom(backgroundColor: Color.fromARGB(69, 0, 0, 0)),
               ),
               IconButton(
                 onPressed: () {
                   showModalBottomSheet(
-                      context: context,
-                      useSafeArea: true,
-                      builder: (context) {
-                        return Commentsection(mediaId: provider.id, userId: storedUserData?.id);
-                      });
+                    context: context,
+                    useSafeArea: true,
+                    builder: (context) {
+                      return Commentsection(
+                        mediaId: provider.id,
+                        userId: storedUserData?.id,
+                      );
+                    },
+                  );
                 },
                 iconSize: 27,
-                icon: Icon(
-                  Icons.comment_rounded,
-                  color: Colors.white,
+                icon: Icon(Icons.comment_rounded, color: Colors.white),
+                style: IconButton.styleFrom(
+                  backgroundColor: Color.fromARGB(69, 0, 0, 0),
                 ),
-                style: IconButton.styleFrom(backgroundColor: Color.fromARGB(69, 0, 0, 0)),
               ),
             ],
           ),

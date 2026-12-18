@@ -32,40 +32,46 @@ class SettingItem {
 class _SettingsPageState extends State<SettingsPage> {
   final List<SettingItem> settingItems = [
     SettingItem(
-        icon: Icons.account_circle,
-        label: "Account",
-        description: "Personal stuff",
-        navigateTo: AccountSetting()),
+      icon: Icons.account_circle,
+      label: "Account",
+      description: "Personal stuff",
+      navigateTo: AccountSetting(),
+    ),
     SettingItem(
-        icon: Icons.brush_rounded,
-        label: "UI",
-        description: "Colors n Visuals",
-        navigateTo: ThemeSetting()),
+      icon: Icons.brush_rounded,
+      label: "UI",
+      description: "Colors n Visuals",
+      navigateTo: ThemeSetting(),
+    ),
     SettingItem(
-        icon: Icons.play_circle_fill_rounded,
-        label: "Player",
-        description: "Tailor your playback",
-        navigateTo: PlayerSetting()),
+      icon: Icons.play_circle_fill_rounded,
+      label: "Player",
+      description: "Tailor your playback",
+      navigateTo: PlayerSetting(),
+    ),
     SettingItem(
-        label: "Downloader",
-        description: "Configure your downloads",
-        icon: Icons.download_rounded,
-        navigateTo: DownloaderSettings()),
+      label: "Downloader",
+      description: "Configure your downloads",
+      icon: Icons.download_rounded,
+      navigateTo: DownloaderSettings(),
+    ),
     SettingItem(
-        icon: Icons.tune_rounded,
-        label: "General",
-        description: "Basic tweaks",
-        navigateTo: GeneralSetting()),
+      icon: Icons.tune_rounded,
+      label: "General",
+      description: "Basic tweaks",
+      navigateTo: GeneralSetting(),
+    ),
     // SettingItem(
     //     icon: Icons.storage_rounded,
     //     label: "Cache Manager",
     //     description: "Network & API cache",
     //     navigateTo: CacheSetting()),
     SettingItem(
-        icon: Icons.info_outline_rounded,
-        label: "App Info",
-        description: "The App stuff",
-        navigateTo: AppInfoSetting()),
+      icon: Icons.info_outline_rounded,
+      label: "App Info",
+      description: "The App stuff",
+      navigateTo: AppInfoSetting(),
+    ),
   ];
 
   @override
@@ -84,9 +90,10 @@ class _SettingsPageState extends State<SettingsPage> {
                 child: Text(
                   "Settings",
                   style: TextStyle(
-                      fontFamily: "Rubik",
-                      fontSize: 40,
-                      color: appTheme.textMainColor),
+                    fontFamily: "Rubik",
+                    fontSize: 40,
+                    color: appTheme.textMainColor,
+                  ),
                 ),
               ),
               ListView.builder(
@@ -94,13 +101,18 @@ class _SettingsPageState extends State<SettingsPage> {
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) => Container(
-                  padding:
-                      EdgeInsets.only(left: 15, right: 15, top: 5, bottom: 5),
+                  padding: EdgeInsets.only(
+                    left: 15,
+                    right: 15,
+                    top: 5,
+                    bottom: 5,
+                  ),
                   child: Container(
                     // margin: EdgeInsets.only(left: 15, right: 15, top: 5, bottom: 5),
                     decoration: BoxDecoration(
-                        color: appTheme.backgroundSubColor,
-                        borderRadius: BorderRadius.circular(20)),
+                      color: appTheme.backgroundSubColor,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
                     clipBehavior: Clip.hardEdge,
                     child: Material(
                       color: Colors.transparent,
@@ -108,34 +120,42 @@ class _SettingsPageState extends State<SettingsPage> {
                         onTap: () {
                           Navigator.of(context)
                               .push(
-                            PageRouteBuilder(
-                              pageBuilder: (context, anim, anim2) {
-                                return settingItems[index].navigateTo;
-                              },
-                              transitionDuration: Duration(milliseconds: 100),
-                              reverseTransitionDuration:
-                                  Duration(milliseconds: 100),
-                              transitionsBuilder: (context, animation,
-                                  secondaryAnimation, child) {
-                                // final tween = Tween(begin: Offset(1.0, 0.0), end: Offset.zero);
-                                // final curvedAnimation = CurvedAnimation(
-                                //   parent: animation,
-                                //   curve: Curves.ease,
-                                // );
-                                return FadeTransition(
-                                  opacity: animation,
-                                  child: child,
-                                );
-                                // return SlideTransition(
-                                //   position: tween.animate(curvedAnimation),
-                                //   child: child,
-                                // );
-                              },
-                            ),
-                          )
+                                PageRouteBuilder(
+                                  pageBuilder: (context, anim, anim2) {
+                                    return settingItems[index].navigateTo;
+                                  },
+                                  transitionDuration: Duration(
+                                    milliseconds: 100,
+                                  ),
+                                  reverseTransitionDuration: Duration(
+                                    milliseconds: 100,
+                                  ),
+                                  transitionsBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                        child,
+                                      ) {
+                                        // final tween = Tween(begin: Offset(1.0, 0.0), end: Offset.zero);
+                                        // final curvedAnimation = CurvedAnimation(
+                                        //   parent: animation,
+                                        //   curve: Curves.ease,
+                                        // );
+                                        return FadeTransition(
+                                          opacity: animation,
+                                          child: child,
+                                        );
+                                        // return SlideTransition(
+                                        //   position: tween.animate(curvedAnimation),
+                                        //   child: child,
+                                        // );
+                                      },
+                                ),
+                              )
                               .then((val) {
-                            if (mounted) setState(() {});
-                          });
+                                if (mounted) setState(() {});
+                              });
                         },
                         focusColor: appTheme.textSubColor,
                         child: Padding(
@@ -160,10 +180,11 @@ class _SettingsPageState extends State<SettingsPage> {
                                         Text(
                                           settingItems[index].label,
                                           style: TextStyle(
-                                              fontFamily: "NotoSans",
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 20,
-                                              color: appTheme.textMainColor),
+                                            fontFamily: "NotoSans",
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 20,
+                                            color: appTheme.textMainColor,
+                                          ),
                                         ),
                                         Text(
                                           settingItems[index].description,
@@ -181,7 +202,7 @@ class _SettingsPageState extends State<SettingsPage> {
                                 Icons.keyboard_arrow_right_rounded,
                                 color: appTheme.textMainColor,
                                 size: 30,
-                              )
+                              ),
                             ],
                           ),
                         ),
@@ -189,7 +210,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                   ),
                 ),
-              )
+              ),
             ],
           ),
         ),

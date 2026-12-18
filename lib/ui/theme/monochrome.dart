@@ -10,26 +10,26 @@ class Monochrome implements ThemeItem {
 
   @override
   LexStreamTheme get lightVariant => LexStreamTheme(
-        accentColor: Colors.black,
-        backgroundColor: Colors.white,
-        backgroundSubColor: const Color.fromARGB(255, 172, 172, 172),
-        textMainColor: Colors.black,
-        textSubColor: Colors.black,
-        modalSheetBackgroundColor: Colors.white,
-        onAccent: Colors.white,
-      );
+    accentColor: Colors.black,
+    backgroundColor: Colors.white,
+    backgroundSubColor: const Color.fromARGB(255, 172, 172, 172),
+    textMainColor: Colors.black,
+    textSubColor: Colors.black,
+    modalSheetBackgroundColor: Colors.white,
+    onAccent: Colors.white,
+  );
 
   @override
   String get name => "Monochrome";
 
   @override
   LexStreamTheme get theme => LexStreamTheme(
-        accentColor: Colors.white,
-        backgroundColor: Colors.black,
-        backgroundSubColor: Color.fromARGB(255, 36, 36, 36),
-        textMainColor: Colors.white,
-        textSubColor: Color.fromARGB(255, 180, 180, 180),
-        modalSheetBackgroundColor: Color(0xff121212),
-        onAccent: Colors.black,
-      );
+    accentColor: Colors.white,
+    backgroundColor: Colors.black,
+    backgroundSubColor: Color.fromARGB(255, 36, 36, 36),
+    textMainColor: Colors.white,
+    textSubColor: Color.fromARGB(255, 180, 180, 180),
+    modalSheetBackgroundColor: Color(0xff121212),
+    onAccent: Colors.black,
+  );
 }

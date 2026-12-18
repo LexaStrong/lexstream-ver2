@@ -119,7 +119,9 @@ class _CacheSettingState extends State<CacheSetting> {
                   margin: const EdgeInsets.symmetric(vertical: 5),
                   clipBehavior: Clip.hardEdge,
                   decoration: BoxDecoration(
-                    color: isSelected ? appTheme.accentColor : appTheme.backgroundSubColor,
+                    color: isSelected
+                        ? appTheme.accentColor
+                        : appTheme.backgroundSubColor,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Material(
@@ -135,11 +137,16 @@ class _CacheSettingState extends State<CacheSetting> {
                         Navigator.pop(context);
                       },
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 15,
+                        ),
                         child: Text(
                           _formatBytes(optionSize),
                           style: textStyle().copyWith(
-                            color: isSelected ? appTheme.onAccent : appTheme.textMainColor,
+                            color: isSelected
+                                ? appTheme.onAccent
+                                : appTheme.textMainColor,
                           ),
                         ),
                       ),
@@ -235,9 +242,7 @@ class _CacheSettingState extends State<CacheSetting> {
                 ),
               ),
             )
-          : const Center(
-              child: CircularProgressIndicator(),
-            ),
+          : const Center(child: CircularProgressIndicator()),
     );
   }
 }

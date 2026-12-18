@@ -17,7 +17,12 @@ class ClickableItem extends StatelessWidget {
     this.description,
     this.suffixIcon,
     this.borderRadius,
-    this.contentPadding = const EdgeInsets.only(left: 20, right: 20, top: 10, bottom: 10),
+    this.contentPadding = const EdgeInsets.only(
+      left: 20,
+      right: 20,
+      top: 10,
+      bottom: 10,
+    ),
   });
 
   @override
@@ -35,14 +40,14 @@ class ClickableItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    label,
-                    style: textStyle(),
-                  ),
+                  Text(label, style: textStyle()),
                   if (description != null)
                     Text(
                       description!,
-                      style: textStyle().copyWith(color: appTheme.textSubColor, fontSize: 12),
+                      style: textStyle().copyWith(
+                        color: appTheme.textSubColor,
+                        fontSize: 12,
+                      ),
                     ),
                 ],
               ),

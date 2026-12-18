@@ -6,7 +6,11 @@ import 'package:lexstream/core/stubs/window_manager_export.dart';
 class PipUi extends StatelessWidget {
   final PlayerProvider playerProvider;
   final PlayerDataProvider dataProvider;
-  const PipUi({super.key, required this.playerProvider, required this.dataProvider});
+  const PipUi({
+    super.key,
+    required this.playerProvider,
+    required this.dataProvider,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,23 +29,29 @@ class PipUi extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 IconButton(
-                    tooltip: "Exit PiP Mode",
-                    onPressed: () {
-                      playerProvider.setPip(false);
-                    },
-                    icon: const Icon(Icons.open_in_new_rounded))
+                  tooltip: "Exit PiP Mode",
+                  onPressed: () {
+                    playerProvider.setPip(false);
+                  },
+                  icon: const Icon(Icons.open_in_new_rounded),
+                ),
               ],
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 IconButton(
-                    iconSize: 40,
-                    tooltip: isPlaying ? "Pause" : "Play",
-                    onPressed: () {
-                      isPlaying ? playerProvider.controller.pause() : playerProvider.controller.play();
-                    },
-                    icon: Icon(isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded))
+                  iconSize: 40,
+                  tooltip: isPlaying ? "Pause" : "Play",
+                  onPressed: () {
+                    isPlaying
+                        ? playerProvider.controller.pause()
+                        : playerProvider.controller.play();
+                  },
+                  icon: Icon(
+                    isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                  ),
+                ),
               ],
             ),
           ],

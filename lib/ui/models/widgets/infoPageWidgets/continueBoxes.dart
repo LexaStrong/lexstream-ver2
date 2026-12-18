@@ -14,20 +14,24 @@ int _nextEpisodeIndex(InfoProvider provider) {
 
 class ContinueWatchingSideBox extends StatelessWidget {
   final InfoProvider provider;
-  ContinueWatchingSideBox({
-    super.key,
-    required this.provider,
-  });
+  ContinueWatchingSideBox({super.key, required this.provider});
 
   final ValueNotifier<bool> notif = ValueNotifier<bool>(false);
 
   @override
   Widget build(BuildContext context) {
-  final raw = provider.lastWatchedDurationMap?[
-      provider.watched < provider.epLinks.length ? provider.watched + 1 : provider.watched] ??
-    0;
-  final double value = (raw is num) ? raw.toDouble() : double.tryParse(raw.toString()) ?? 0.0;
-  final int watchedProgress = (value.isNaN || value.isInfinite) ? 0 : value.toInt();
+    final raw =
+        provider.lastWatchedDurationMap?[provider.watched <
+                provider.epLinks.length
+            ? provider.watched + 1
+            : provider.watched] ??
+        0;
+    final double value = (raw is num)
+        ? raw.toDouble()
+        : double.tryParse(raw.toString()) ?? 0.0;
+    final int watchedProgress = (value.isNaN || value.isInfinite)
+        ? 0
+        : value.toInt();
     final size = MediaQuery.sizeOf(context);
     return Container(
       margin: EdgeInsets.only(left: 60, top: 20, bottom: 20),
@@ -114,37 +118,48 @@ class ContinueWatchingSideBox extends StatelessWidget {
                               width: double.infinity,
                               decoration: BoxDecoration(
                                 backgroundBlendMode: BlendMode.colorBurn,
-                                gradient:
-                                    LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [
-                                  Colors.black.withAlpha(150),
-                                  Colors.black.withAlpha(230),
-                                ]),
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    Colors.black.withAlpha(150),
+                                    Colors.black.withAlpha(230),
+                                  ],
+                                ),
                               ),
                               child: Image.network(
                                 provider.data.banner ?? provider.data.cover,
                                 opacity: AlwaysStoppedAnimation(0.5),
                                 fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) => Container(
-                                  color: appTheme.backgroundSubColor.withAlpha(127),
-                                  child: Center(
-                                    child: Icon(
-                                      Icons.image_not_supported_rounded,
-                                      color: appTheme.textMainColor.withAlpha(76),
-                                      size: 40,
-                                    ),
-                                  ),
-                                ),
-                                loadingBuilder: (context, child, loadingProgress) {
-                                  if (loadingProgress == null) return child;
-                                  return Container(
-                                    color: appTheme.backgroundSubColor.withAlpha(127),
-                                    child: Center(
-                                      child: CircularProgressIndicator(
-                                        valueColor: AlwaysStoppedAnimation<Color>(appTheme.accentColor),
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Container(
+                                      color: appTheme.backgroundSubColor
+                                          .withAlpha(127),
+                                      child: Center(
+                                        child: Icon(
+                                          Icons.image_not_supported_rounded,
+                                          color: appTheme.textMainColor
+                                              .withAlpha(76),
+                                          size: 40,
+                                        ),
                                       ),
                                     ),
-                                  );
-                                },
+                                loadingBuilder:
+                                    (context, child, loadingProgress) {
+                                      if (loadingProgress == null) return child;
+                                      return Container(
+                                        color: appTheme.backgroundSubColor
+                                            .withAlpha(127),
+                                        child: Center(
+                                          child: CircularProgressIndicator(
+                                            valueColor:
+                                                AlwaysStoppedAnimation<Color>(
+                                                  appTheme.accentColor,
+                                                ),
+                                          ),
+                                        ),
+                                      );
+                                    },
                               ),
                             ),
                           ),
@@ -187,7 +202,10 @@ class ContinueWatchingSideBox extends StatelessWidget {
                             left: 0,
                             right: 0,
                             child: Container(
-                              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 15,
+                              ),
                               decoration: BoxDecoration(
                                 gradient: LinearGradient(
                                   begin: Alignment.topCenter,
@@ -248,7 +266,10 @@ class ContinueWatchingSideBox extends StatelessWidget {
                             ),
                           ),
                           Container(
-                            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 5,
+                            ),
                             decoration: BoxDecoration(
                               color: appTheme.accentColor.withAlpha(51),
                               borderRadius: BorderRadius.circular(12),
@@ -288,26 +309,28 @@ class ContinueWatchingSideBox extends StatelessWidget {
                                 alignment: Alignment.centerLeft,
                                 widthFactor: value.clamp(0.0, 1.0),
                                 child: Container(
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.centerLeft,
-                                    end: Alignment.centerRight,
-                                    colors: [
-                                      appTheme.accentColor,
-                                      appTheme.accentColor.withAlpha(204),
+                                  height: 8,
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.centerLeft,
+                                      end: Alignment.centerRight,
+                                      colors: [
+                                        appTheme.accentColor,
+                                        appTheme.accentColor.withAlpha(204),
+                                      ],
+                                    ),
+                                    borderRadius: BorderRadius.circular(8),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: appTheme.accentColor.withAlpha(
+                                          76,
+                                        ),
+                                        blurRadius: 6,
+                                        offset: Offset(0, 0),
+                                      ),
                                     ],
                                   ),
-                                  borderRadius: BorderRadius.circular(8),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: appTheme.accentColor.withAlpha(76),
-                                      blurRadius: 6,
-                                      offset: Offset(0, 0),
-                                    ),
-                                  ],
                                 ),
-                              ),
                               ),
                             ],
                           );
@@ -328,18 +351,22 @@ class ContinueWatchingSideBox extends StatelessWidget {
 
 class ContinueWatchingBodyBox extends StatelessWidget {
   final InfoProvider provider;
-  const ContinueWatchingBodyBox({
-    super.key,
-    required this.provider,
-  });
+  const ContinueWatchingBodyBox({super.key, required this.provider});
 
   @override
   Widget build(BuildContext context) {
-  final raw = provider.lastWatchedDurationMap?[
-      provider.watched < provider.epLinks.length ? provider.watched + 1 : provider.watched] ??
-    0;
-  final double value = (raw is num) ? raw.toDouble() : double.tryParse(raw.toString()) ?? 0.0;
-  final watchedProgress = (value.isNaN || value.isInfinite) ? 0 : value.toInt();
+    final raw =
+        provider.lastWatchedDurationMap?[provider.watched <
+                provider.epLinks.length
+            ? provider.watched + 1
+            : provider.watched] ??
+        0;
+    final double value = (raw is num)
+        ? raw.toDouble()
+        : double.tryParse(raw.toString()) ?? 0.0;
+    final watchedProgress = (value.isNaN || value.isInfinite)
+        ? 0
+        : value.toInt();
     final size = MediaQuery.sizeOf(context);
 
     return Container(
@@ -351,7 +378,9 @@ class ContinueWatchingBodyBox extends StatelessWidget {
           builder: (context) {
             return Dialog(
               backgroundColor: appTheme.backgroundColor,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Container(
                 padding: EdgeInsets.all(20),
                 width: size.width / 3,
@@ -439,7 +468,10 @@ class ContinueWatchingBodyBox extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     TweenAnimationBuilder<double>(
-                      tween: Tween<double>(begin: 0, end: watchedProgress.toDouble() / 100),
+                      tween: Tween<double>(
+                        begin: 0,
+                        end: watchedProgress.toDouble() / 100,
+                      ),
                       duration: Duration(milliseconds: 800),
                       curve: Curves.easeOutCubic,
                       builder: (context, value, _) {
@@ -449,19 +481,25 @@ class ContinueWatchingBodyBox extends StatelessWidget {
                             Padding(
                               padding: EdgeInsets.only(bottom: 8),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     "Your progress",
                                     style: TextStyle(
-                                      color: appTheme.textMainColor.withAlpha(204),
+                                      color: appTheme.textMainColor.withAlpha(
+                                        204,
+                                      ),
                                       fontFamily: "Poppins",
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
                                   Container(
-                                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 4,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: appTheme.accentColor.withAlpha(51),
                                       borderRadius: BorderRadius.circular(12),
@@ -493,26 +531,28 @@ class ContinueWatchingBodyBox extends StatelessWidget {
                                   alignment: Alignment.centerLeft,
                                   widthFactor: value.clamp(0.0, 1.0),
                                   child: Container(
-                                  height: 10,
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.centerLeft,
-                                      end: Alignment.centerRight,
-                                      colors: [
-                                        appTheme.accentColor,
-                                        appTheme.accentColor.withAlpha(204),
+                                    height: 10,
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.centerLeft,
+                                        end: Alignment.centerRight,
+                                        colors: [
+                                          appTheme.accentColor,
+                                          appTheme.accentColor.withAlpha(204),
+                                        ],
+                                      ),
+                                      borderRadius: BorderRadius.circular(10),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: appTheme.accentColor.withAlpha(
+                                            76,
+                                          ),
+                                          blurRadius: 8,
+                                          offset: Offset(0, 0),
+                                        ),
                                       ],
                                     ),
-                                    borderRadius: BorderRadius.circular(10),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: appTheme.accentColor.withAlpha(76),
-                                        blurRadius: 8,
-                                        offset: Offset(0, 0),
-                                      ),
-                                    ],
                                   ),
-                                ),
                                 ),
                               ],
                             ),

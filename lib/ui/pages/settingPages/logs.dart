@@ -19,15 +19,12 @@ class _LogScreenState extends State<LogScreen> {
   void initState() {
     super.initState();
     int idx = 0;
-    if(widget.initialTabBarIndex >= 0 && widget.initialTabBarIndex <= 2) idx = widget.initialTabBarIndex;
+    if (widget.initialTabBarIndex >= 0 && widget.initialTabBarIndex <= 2)
+      idx = widget.initialTabBarIndex;
     selectedLogger = {loggers[idx].tag};
   }
 
-  final loggers = [
-    Logs.app,
-    Logs.downloader,
-    Logs.player,
-  ];
+  final loggers = [Logs.app, Logs.downloader, Logs.player];
 
   final loggerMap = {
     "APP": Logs.app,
@@ -42,11 +39,9 @@ class _LogScreenState extends State<LogScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-            onPressed: () => Navigator.pop(context),
-            icon: Icon(
-              Icons.arrow_back,
-              color: appTheme.textMainColor,
-            )),
+          onPressed: () => Navigator.pop(context),
+          icon: Icon(Icons.arrow_back, color: appTheme.textMainColor),
+        ),
         title: Text(
           "Logs",
           style: TextStyle(fontFamily: "Rubik", color: appTheme.textMainColor),
@@ -62,20 +57,22 @@ class _LogScreenState extends State<LogScreen> {
           //   tooltip: "Show logs",
           // ),
           IconButton(
-            icon: Icon(
-              Icons.save,
-              color: appTheme.textMainColor,
-            ),
+            icon: Icon(Icons.save, color: appTheme.textMainColor),
             onPressed: () async {
-             final downloadPath = await DownloaderHelper().getDownloadsPath();
-             final dir = Directory(downloadPath + "/logs/${Logs.app.session}/");
-             await dir.create(recursive: true);
-             for(final l in loggers) {
-              l.log("Saving ${l.tag} log");
-              await File(dir.path + "/${l.tag}.txt").writeAsString(l.logNotifier.value.join("\n"), mode: FileMode.append);
-             }
+              final downloadPath = await DownloaderHelper().getDownloadsPath();
+              final dir = Directory(
+                downloadPath + "/logs/${Logs.app.session}/",
+              );
+              await dir.create(recursive: true);
+              for (final l in loggers) {
+                l.log("Saving ${l.tag} log");
+                await File(dir.path + "/${l.tag}.txt").writeAsString(
+                  l.logNotifier.value.join("\n"),
+                  mode: FileMode.append,
+                );
+              }
 
-             floatingSnackBar("Logs saved to your downloads folder!");
+              floatingSnackBar("Logs saved to your downloads folder!");
             },
             tooltip: "Save logs",
           ),
@@ -88,32 +85,27 @@ class _LogScreenState extends State<LogScreen> {
         child: Column(
           children: [
             SegmentedButton(
-                showSelectedIcon: false,
-                segments: [
-                  for (final l in loggers)
-                    ButtonSegment(
-                      value: l.tag,
-                      label: Text(
-                        "${l.tag}",
-                      ),
-                    ),
-                ],
-                selected: selectedLogger,
-                onSelectionChanged: (e) {
-                  setState(() {
-                    selectedLogger = e;
-                  });
-                }),
+              showSelectedIcon: false,
+              segments: [
+                for (final l in loggers)
+                  ButtonSegment(value: l.tag, label: Text("${l.tag}")),
+              ],
+              selected: selectedLogger,
+              onSelectionChanged: (e) {
+                setState(() {
+                  selectedLogger = e;
+                });
+              },
+            ),
             Expanded(
               // flex: 5,
               child: Container(
                 margin: EdgeInsets.all(10),
                 padding: EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                    border: Border.all(
-                      color: appTheme.textSubColor,
-                    ),
-                    borderRadius: BorderRadius.circular(25)),
+                  border: Border.all(color: appTheme.textSubColor),
+                  borderRadius: BorderRadius.circular(25),
+                ),
                 child: ValueListenableBuilder(
                   valueListenable: loggerMap[selectedLogger.first]!.logNotifier,
                   builder: (context, logs, child) {
@@ -122,7 +114,8 @@ class _LogScreenState extends State<LogScreen> {
                             itemCount: logs.length,
                             itemBuilder: (ctx, index) {
                               return Text(logs[index], style: _logsTextStyle());
-                            })
+                            },
+                          )
                         : Center(
                             child: Text(
                               "No Logs On This Yet!",
@@ -140,9 +133,6 @@ class _LogScreenState extends State<LogScreen> {
   }
 
   TextStyle _logsTextStyle() {
-    return TextStyle(
-      fontFamily: "NunitoSans",
-      fontSize: 14,
-    );
+    return TextStyle(fontFamily: "NunitoSans", fontSize: 14);
   }
 }

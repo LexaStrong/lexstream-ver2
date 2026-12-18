@@ -23,19 +23,19 @@ class SourceManager {
     // "animeonsen",
   ];
 
-  final List<ProviderDetails> inbuiltSources = [
-    "Anikoto",
-    "AnimeOnsen",
-    "AniZone",
-    "Animegg",
-    "ReAnime",
-  ]
-      .map((e) => ProviderDetails(
-          name: e,
-          identifier: e.toLowerCase() + "_inbuilt",
-          version: "0.0.0.0",
-          supportDownloads: !_undownloadableSources.contains(e.toLowerCase())))
-      .toList();
+  final List<ProviderDetails> inbuiltSources =
+      ["Anikoto", "AnimeOnsen", "AniZone", "Animegg", "ReAnime"]
+          .map(
+            (e) => ProviderDetails(
+              name: e,
+              identifier: e.toLowerCase() + "_inbuilt",
+              version: "0.0.0.0",
+              supportDownloads: !_undownloadableSources.contains(
+                e.toLowerCase(),
+              ),
+            ),
+          )
+          .toList();
 
   final List<ProviderDetails> _sources = [];
   final _plugins = <String, Future<ProviderPlugin>>{};
@@ -44,7 +44,9 @@ class SourceManager {
   List<ProviderDetails> get sources => _sources;
 
   void _unload(String identifier) {
-    _plugins.remove(identifier)?.then((plugin) => plugin.dispose(), onError: (Object _) {});
+    _plugins
+        .remove(identifier)
+        ?.then((plugin) => plugin.dispose(), onError: (Object _) {});
   }
 
   Future<void> loadProviders() async {
@@ -58,19 +60,27 @@ class SourceManager {
       ..addAll(providers);
   }
 
-  Future<void> installProvider(String identifier, String source, {ProviderDetails? listing}) async {
+  Future<void> installProvider(
+    String identifier,
+    String source, {
+    ProviderDetails? listing,
+  }) async {
     ProviderManager.validateIdentifier(identifier);
     if (listing != null && listing.identifier != identifier) {
-      throw const FormatException('Provider ID does not match its catalog entry.');
+      throw const FormatException(
+        'Provider ID does not match its catalog entry.',
+      );
     }
     final plugin = await ProviderPlugin.load(source);
-    final details = listing?.copyWith(code: source) ?? ProviderDetails(
-      name: plugin.providerName,
-      identifier: identifier,
-      version: 'local',
-      code: source,
-      supportDownloads: true,
-    );
+    final details =
+        listing?.copyWith(code: source) ??
+        ProviderDetails(
+          name: plugin.providerName,
+          identifier: identifier,
+          version: 'local',
+          code: source,
+          supportDownloads: true,
+        );
     try {
       await _manager.saveProvider(details);
     } catch (_) {
@@ -89,34 +99,64 @@ class SourceManager {
     _sources.removeWhere((item) => item.identifier == provider.identifier);
   }
 
-  Future<List<Map<String, String?>>> searchInSource(String source, String query) async {
+  Future<List<Map<String, String?>>> searchInSource(
+    String source,
+    String query,
+  ) async {
     if (query.isEmpty) throw new Exception("ERR_EMPTY_QUERY");
     final searchResults = await (await _getProvider(source)).search(query);
     return searchResults;
   }
 
-  Future<List<EpisodeDetails>> getAnimeEpisodes(String source, String link, {bool dub = false}) async {
-    final info = await (await _getProvider(source)).getAnimeEpisodeLink(link, dub: dub);
+  Future<List<EpisodeDetails>> getAnimeEpisodes(
+    String source,
+    String link, {
+    bool dub = false,
+  }) async {
+    final info = await (await _getProvider(source))
+        .getAnimeEpisodeLink(link, dub: dub);
 
     /// should be list of map corresponding to values of [EpisodeList]
     return info.map((e) => EpisodeDetails.fromMap(e)).toList();
   }
 
-  Future<void> getDownloadSources(String source, String episodeUrl, Function(List<VideoStream>, bool) updateFunction,
-      {bool dub = false, String? metadata}) async {
-    await (await _getProvider(source)).getDownloadSources(episodeUrl, updateFunction, dub: dub, metadata: metadata);
+  Future<void> getDownloadSources(
+    String source,
+    String episodeUrl,
+    Function(List<VideoStream>, bool) updateFunction, {
+    bool dub = false,
+    String? metadata,
+  }) async {
+    await (await _getProvider(source)).getDownloadSources(
+      episodeUrl,
+      updateFunction,
+      dub: dub,
+      metadata: metadata,
+    );
   }
 
-  Future<void> getStreams(String source, String episodeId, void Function(List<VideoStream>, bool) updateFunction,
-      {bool dub = false, String? metadata}) async {
-    await (await _getProvider(source)).getStreams(episodeId, updateFunction, dub: dub, metadata: metadata);
+  Future<void> getStreams(
+    String source,
+    String episodeId,
+    void Function(List<VideoStream>, bool) updateFunction, {
+    bool dub = false,
+    String? metadata,
+  }) async {
+    await (await _getProvider(source))
+        .getStreams(episodeId, updateFunction, dub: dub, metadata: metadata);
   }
 
   Future<AnimeProvider> _getProvider(String identifier) async {
     if (identifier.endsWith('_inbuilt')) return getClass(identifier);
-    final source = _sources.where((item) => item.identifier == identifier).firstOrNull?.code;
+    final source = _sources
+        .where((item) => item.identifier == identifier)
+        .firstOrNull
+        ?.code;
     if (source == null) return getClass(identifier);
-    final pending = _plugins.putIfAbsent(identifier, () => ProviderPlugin.load(source));
+    final pending = _plugins.putIfAbsent(
+      identifier,
+      () => ProviderPlugin.load(source),
+    );
     try {
       return await pending;
     } catch (_) {
@@ -136,7 +176,11 @@ final Map<String, AnimeProvider> sources = {
 };
 
 AnimeProvider getClass(String source) {
-  final match = sources[source.replaceAll("_inbuilt", "")]; // for ignoring _inbuilt suffix
+  final match =
+      sources[source.replaceAll(
+        "_inbuilt",
+        "",
+      )]; // for ignoring _inbuilt suffix
   if (match == null) {
     throw Exception("Invalid Source!");
   }
@@ -152,9 +196,12 @@ List<DropdownMenuEntry> getSourceDropdownList() {
     widget.add(
       DropdownMenuEntry(
         value: source,
-        label: "${source.name}${source.version == "0.0.0.0" ? "" : " [Plugin]"}",
+        label:
+            "${source.name}${source.version == "0.0.0.0" ? "" : " [Plugin]"}",
         trailingIcon:
-            source.identifier == currentUserSettings?.preferredProvider ? Icon(Icons.star_border_rounded) : null,
+            source.identifier == currentUserSettings?.preferredProvider
+            ? Icon(Icons.star_border_rounded)
+            : null,
         style: ButtonStyle(
           foregroundColor: WidgetStatePropertyAll(appTheme.textMainColor),
           textStyle: WidgetStatePropertyAll(

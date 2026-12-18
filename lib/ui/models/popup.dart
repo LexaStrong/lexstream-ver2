@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:flutter/material.dart';
@@ -25,11 +24,12 @@ void showPopup({
     return;
   } else {
     showModalBottomSheet(
-        context: context,
-        showDragHandle: showSheetHandle,
-        backgroundColor: backgroundColor ?? appTheme.modalSheetBackgroundColor,
-        useRootNavigator: false,
-        isScrollControlled: isScrollControlledSheet,
-        builder: builder);
+      context: context,
+      showDragHandle: showSheetHandle,
+      backgroundColor: backgroundColor ?? appTheme.modalSheetBackgroundColor,
+      useRootNavigator: false,
+      isScrollControlled: isScrollControlledSheet,
+      builder: builder,
+    );
   }
 }

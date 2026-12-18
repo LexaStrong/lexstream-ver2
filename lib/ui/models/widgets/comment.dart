@@ -8,8 +8,13 @@ class CommentItem extends StatefulWidget {
   final bool replyMode;
 
   final Function showLoginDialog;
-  const CommentItem(
-      {super.key, required this.comment, required this.client, required this.showLoginDialog, this.replyMode = false});
+  const CommentItem({
+    super.key,
+    required this.comment,
+    required this.client,
+    required this.showLoginDialog,
+    this.replyMode = false,
+  });
 
   @override
   State<CommentItem> createState() => _CommentItemState();
@@ -25,12 +30,18 @@ class _CommentItemState extends State<CommentItem> {
 
   String _getFriendlyTimeDifference() {
     final diff = DateTime.now().difference(widget.comment.updatedAt);
-    if (diff.inDays > 365) return "${diff.inDays ~/ 365} year${diff.inDays ~/ 365 > 1 ? "s" : ''} ago";
-    if (diff.inDays > 30) return "${diff.inDays ~/ 30} month${diff.inDays ~/ 30 > 1 ? "s" : ''} ago";
-    if (diff.inDays > 7) return "${diff.inDays ~/ 7} week${diff.inDays ~/ 7 > 1 ? "s" : ''} ago";
-    if (diff.inDays > 0) return "${diff.inDays} day${diff.inDays > 1 ? "s" : ''} ago";
-    if (diff.inHours > 0) return "${diff.inHours} hour${diff.inHours > 1 ? "s" : ''} ago";
-    if (diff.inMinutes > 0) return "${diff.inMinutes} minute${diff.inMinutes > 1 ? "s" : ''} ago";
+    if (diff.inDays > 365)
+      return "${diff.inDays ~/ 365} year${diff.inDays ~/ 365 > 1 ? "s" : ''} ago";
+    if (diff.inDays > 30)
+      return "${diff.inDays ~/ 30} month${diff.inDays ~/ 30 > 1 ? "s" : ''} ago";
+    if (diff.inDays > 7)
+      return "${diff.inDays ~/ 7} week${diff.inDays ~/ 7 > 1 ? "s" : ''} ago";
+    if (diff.inDays > 0)
+      return "${diff.inDays} day${diff.inDays > 1 ? "s" : ''} ago";
+    if (diff.inHours > 0)
+      return "${diff.inHours} hour${diff.inHours > 1 ? "s" : ''} ago";
+    if (diff.inMinutes > 0)
+      return "${diff.inMinutes} minute${diff.inMinutes > 1 ? "s" : ''} ago";
     return "just now";
   }
 
@@ -48,7 +59,9 @@ class _CommentItemState extends State<CommentItem> {
           Row(
             children: [
               CircleAvatar(
-                foregroundImage: widget.comment.avatarUrl != null ? NetworkImage(widget.comment.avatarUrl!) : null,
+                foregroundImage: widget.comment.avatarUrl != null
+                    ? NetworkImage(widget.comment.avatarUrl!)
+                    : null,
                 backgroundColor: appTheme.backgroundSubColor.withAlpha(80),
               ),
               Padding(
@@ -58,11 +71,17 @@ class _CommentItemState extends State<CommentItem> {
                   children: [
                     Text(
                       widget.comment.username,
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     Text(
                       _getFriendlyTimeDifference(),
-                      style: TextStyle(fontSize: 12, color: appTheme.textSubColor),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: appTheme.textSubColor,
+                      ),
                     ),
                   ],
                 ),
@@ -107,49 +126,60 @@ class _CommentItemState extends State<CommentItem> {
                   child: Text("${score}"),
                 ),
                 _buildVoteButton(
-                    icon: Icons.keyboard_arrow_down_rounded,
-                    active: voteState == -1,
-                    onPressed: () {
-                      final prevState = voteState;
-                      final prevScore = score;
+                  icon: Icons.keyboard_arrow_down_rounded,
+                  active: voteState == -1,
+                  onPressed: () {
+                    final prevState = voteState;
+                    final prevScore = score;
 
+                    setState(() {
+                      voteState = voteState == -1 ? 0 : -1;
+                      score += (voteState - prevState);
+                    });
+
+                    widget.comment.downVote(widget.client).catchError((err) {
+                      // do nothing for now atleast
+                      print(err);
                       setState(() {
-                        voteState = voteState == -1 ? 0 : -1;
-                        score += (voteState - prevState);
+                        voteState = prevState;
+                        score = prevScore;
                       });
-
-                      widget.comment.downVote(widget.client).catchError((err) {
-                        // do nothing for now atleast
-                        print(err);
-                        setState(() {
-                          voteState = prevState;
-                          score = prevScore;
-                        });
-                      });
-                    }),
+                    });
+                  },
+                ),
                 if (!widget.replyMode) ...[
                   Spacer(),
                   Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                      decoration:
-                          BoxDecoration(color: appTheme.backgroundColor, borderRadius: BorderRadius.circular(12)),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text("${widget.comment.replies.length} "),
-                          Icon(Icons.reply_rounded),
-                        ],
-                      )),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: appTheme.backgroundColor,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text("${widget.comment.replies.length} "),
+                        Icon(Icons.reply_rounded),
+                      ],
+                    ),
+                  ),
                 ],
               ],
             ),
-          )
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildVoteButton({required IconData icon, required bool active, required VoidCallback onPressed}) {
+  Widget _buildVoteButton({
+    required IconData icon,
+    required bool active,
+    required VoidCallback onPressed,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6),
       child: InkWell(

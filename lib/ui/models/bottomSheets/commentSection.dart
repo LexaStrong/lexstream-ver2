@@ -79,7 +79,9 @@ class _CommentsectionState extends State<Commentsection> {
 
     try {
       final res = await commentum.listComments(
-          mediaId: widget.mediaId.toString(), cursor: cursor ?? paginatedComments.lastOrNull?.nextCursor);
+        mediaId: widget.mediaId.toString(),
+        cursor: cursor ?? paginatedComments.lastOrNull?.nextCursor,
+      );
 
       // if (_nextPageCursor == null) reachedEnd = true;
       paginatedComments.add(res);
@@ -140,7 +142,10 @@ class _CommentsectionState extends State<Commentsection> {
                         ),
                         Text(
                           "${replyMode ? comments[activeCommentIndex!].replies.length : totalComments ?? comments.length} items",
-                          style: TextStyle(color: appTheme.textSubColor, fontFamily: "Rubik"),
+                          style: TextStyle(
+                            color: appTheme.textSubColor,
+                            fontFamily: "Rubik",
+                          ),
                         ),
                       ],
                     ),
@@ -157,42 +162,46 @@ class _CommentsectionState extends State<Commentsection> {
                 ],
               ),
               Expanded(
-                  child: showLogin
-                      ? _loginDialog()
-                      : loading
-                          ? Center(
-                              child: LexStreamLoading(
-                              color: appTheme.textMainColor,
-                            ))
-                          : replyMode
-                              ? ListView.builder(
-                                  itemCount: comments[activeCommentIndex!].replies.length,
-                                  itemBuilder: (context, index) {
-                                    return CommentItem(
-                                      comment: comments[activeCommentIndex!].replies[index],
-                                      client: commentum,
-                                      replyMode: true,
-                                      showLoginDialog: showLoginDialog,
-                                    );
-                                  })
-                              : ListView.builder(
-                                  itemCount: comments.length,
-                                  itemBuilder: (context, index) {
-                                    return GestureDetector(
-                                        behavior: HitTestBehavior.translucent,
-                                        onTap: () {
-                                          // if (kDebugMode)
-                                          setState(() {
-                                            activeCommentIndex = index;
-                                            replyMode = true;
-                                          });
-                                        },
-                                        child: CommentItem(
-                                          comment: comments[index],
-                                          client: commentum,
-                                          showLoginDialog: showLoginDialog,
-                                        ));
-                                  })),
+                child: showLogin
+                    ? _loginDialog()
+                    : loading
+                    ? Center(
+                        child: LexStreamLoading(color: appTheme.textMainColor),
+                      )
+                    : replyMode
+                    ? ListView.builder(
+                        itemCount: comments[activeCommentIndex!].replies.length,
+                        itemBuilder: (context, index) {
+                          return CommentItem(
+                            comment:
+                                comments[activeCommentIndex!].replies[index],
+                            client: commentum,
+                            replyMode: true,
+                            showLoginDialog: showLoginDialog,
+                          );
+                        },
+                      )
+                    : ListView.builder(
+                        itemCount: comments.length,
+                        itemBuilder: (context, index) {
+                          return GestureDetector(
+                            behavior: HitTestBehavior.translucent,
+                            onTap: () {
+                              // if (kDebugMode)
+                              setState(() {
+                                activeCommentIndex = index;
+                                replyMode = true;
+                              });
+                            },
+                            child: CommentItem(
+                              comment: comments[index],
+                              client: commentum,
+                              showLoginDialog: showLoginDialog,
+                            ),
+                          );
+                        },
+                      ),
+              ),
               if (!showLogin)
                 Row(
                   children: [
@@ -212,21 +221,34 @@ class _CommentsectionState extends State<Commentsection> {
                             hintText: replyMode
                                 ? "reply to @${comments[activeCommentIndex!].username}"
                                 : "comment as ${storedUserData!.name}",
-                            hintStyle: TextStyle(fontSize: 14, fontFamily: "NotoSans", color: appTheme.textSubColor),
+                            hintStyle: TextStyle(
+                              fontSize: 14,
+                              fontFamily: "NotoSans",
+                              color: appTheme.textSubColor,
+                            ),
                             focusColor: appTheme.accentColor,
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(color: appTheme.textMainColor),
+                              borderSide: BorderSide(
+                                color: appTheme.textMainColor,
+                              ),
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(color: appTheme.textMainColor),
+                              borderSide: BorderSide(
+                                color: appTheme.textMainColor,
+                              ),
                             ),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(color: appTheme.textMainColor),
+                              borderSide: BorderSide(
+                                color: appTheme.textMainColor,
+                              ),
                             ),
-                            contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 0,
+                            ),
                           ),
                         ),
                       ),
@@ -254,9 +276,14 @@ class _CommentsectionState extends State<Commentsection> {
                                   try {
                                     if (replyMode) {
                                       final cmt = await commentum.createReply(
-                                          parentId: comments[activeCommentIndex!].id, content: content);
+                                        parentId:
+                                            comments[activeCommentIndex!].id,
+                                        content: content,
+                                      );
                                       // print("cmt: $cmt");
-                                      comments[activeCommentIndex!].replies.add(cmt);
+                                      comments[activeCommentIndex!].replies.add(
+                                        cmt,
+                                      );
                                     } else {
                                       final cmt = await commentum.createComment(
                                         mediaId: widget.mediaId.toString(),
@@ -275,15 +302,17 @@ class _CommentsectionState extends State<Commentsection> {
                                 },
                           icon: Icon(Icons.send_rounded),
                           style: IconButton.styleFrom(
-                              backgroundColor: appTheme.textMainColor,
-                              foregroundColor: appTheme.backgroundColor,
-                              disabledForegroundColor: appTheme.backgroundColor,
-                              disabledBackgroundColor: appTheme.textMainColor.withAlpha(80)),
+                            backgroundColor: appTheme.textMainColor,
+                            foregroundColor: appTheme.backgroundColor,
+                            disabledForegroundColor: appTheme.backgroundColor,
+                            disabledBackgroundColor: appTheme.textMainColor
+                                .withAlpha(80),
+                          ),
                         );
                       },
                     ),
                   ],
-                )
+                ),
             ],
           ),
         ),
@@ -307,9 +336,7 @@ class _CommentsectionState extends State<Commentsection> {
               : Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Align(
-                      alignment: Alignment.topLeft,
-                    ),
+                    Align(alignment: Alignment.topLeft),
                     Text(
                       "Login to Commentum",
                       style: TextStyle(fontSize: 18, fontFamily: "Poppins"),
@@ -318,12 +345,13 @@ class _CommentsectionState extends State<Commentsection> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         TextButton(
-                            onPressed: () {
-                              setState(() {
-                                showLogin = false;
-                              });
-                            },
-                            child: Text("nah")),
+                          onPressed: () {
+                            setState(() {
+                              showLogin = false;
+                            });
+                          },
+                          child: Text("nah"),
+                        ),
                         ElevatedButton(
                           onPressed: () async {
                             setState(() {
@@ -332,12 +360,20 @@ class _CommentsectionState extends State<Commentsection> {
 
                             if (!(await AnilistLogin().isLoggedIn())) {
                               Navigator.pop(context);
-                              Navigator.of(context).push(MaterialPageRoute(builder: (ctx) => AccountSetting()));
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (ctx) => AccountSetting(),
+                                ),
+                              );
                               floatingSnackBar("Login with anilist first!");
                             }
                             await commentum
-                                .login(CommentumProvider.anilist,
-                                    (await FlutterSecureStorage().read(key: SecureStorageKey.anilistToken.value))!)
+                                .login(
+                                  CommentumProvider.anilist,
+                                  (await FlutterSecureStorage().read(
+                                    key: SecureStorageKey.anilistToken.value,
+                                  ))!,
+                                )
                                 .onError((er, st) {});
 
                             setState(() {
@@ -360,13 +396,15 @@ class _CommentsectionState extends State<Commentsection> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             CircleAvatar(
-              foregroundImage: CachedNetworkImageProvider(storedUserData!.avatar!),
+              foregroundImage: CachedNetworkImageProvider(
+                storedUserData!.avatar!,
+              ),
               radius: 15,
             ),
             Text(
               " @${storedUserData!.name}",
               style: TextStyle(fontWeight: FontWeight.bold),
-            )
+            ),
           ],
         ),
       ],

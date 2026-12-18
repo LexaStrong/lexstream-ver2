@@ -35,7 +35,11 @@ class CustomSliderState extends State<CustomSlider> {
     if (widget.customValueIndicatorSize != null) {
       valueIndicator = widget.customValueIndicatorSize!;
     } else {
-      valueIndicator = RoundedSliderValueIndicator(width: 35, height: 30, radius: 10);
+      valueIndicator = RoundedSliderValueIndicator(
+        width: 35,
+        height: 30,
+        radius: 10,
+      );
     }
   }
 
@@ -61,7 +65,11 @@ class CustomSliderState extends State<CustomSlider> {
         trackHeight: 13,
         thumbShape: RoundedRectangularThumbShape(width: 10, radius: 4),
         overlayColor: Colors.white,
-        overlayShape: RoundedRectangularThumbShape(width: 12, radius: 5, height: 30),
+        overlayShape: RoundedRectangularThumbShape(
+          width: 12,
+          radius: 5,
+          height: 30,
+        ),
         activeTickMarkColor: appTheme.backgroundColor,
       ),
       child: Slider(
@@ -83,7 +91,11 @@ class RoundedRectangularThumbShape extends SliderComponentShape {
   final double radius;
   final double height;
 
-  RoundedRectangularThumbShape({required this.width, this.radius = 4, this.height = 25});
+  RoundedRectangularThumbShape({
+    required this.width,
+    this.radius = 4,
+    this.height = 25,
+  });
 
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) {
@@ -111,13 +123,18 @@ class RoundedRectangularThumbShape extends SliderComponentShape {
       Paint()..color = appTheme.backgroundSubColor,
     );
 
-    final strokeRect = Rect.fromCenter(center: center, width: width, height: height);
+    final strokeRect = Rect.fromCenter(
+      center: center,
+      width: width,
+      height: height,
+    );
     context.canvas.drawRRect(
-        RRect.fromRectAndRadius(strokeRect, Radius.circular(radius)),
-        Paint()
-          ..color = sliderTheme.thumbColor ?? appTheme.textMainColor
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3);
+      RRect.fromRectAndRadius(strokeRect, Radius.circular(radius)),
+      Paint()
+        ..color = sliderTheme.thumbColor ?? appTheme.textMainColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3,
+    );
   }
 }
 
@@ -126,13 +143,16 @@ class MarginedTrack extends SliderTrackShape {
   const MarginedTrack();
 
   @override
-  Rect getPreferredRect(
-      {required RenderBox parentBox,
-      Offset offset = Offset.zero,
-      required SliderThemeData sliderTheme,
-      bool isEnabled = true,
-      bool isDiscrete = true}) {
-    final double overlayWidth = sliderTheme.overlayShape!.getPreferredSize(isEnabled, isDiscrete).width;
+  Rect getPreferredRect({
+    required RenderBox parentBox,
+    Offset offset = Offset.zero,
+    required SliderThemeData sliderTheme,
+    bool isEnabled = true,
+    bool isDiscrete = true,
+  }) {
+    final double overlayWidth = sliderTheme.overlayShape!
+        .getPreferredSize(isEnabled, isDiscrete)
+        .width;
     final double trackHeight = sliderTheme.trackHeight ?? 20;
     assert(overlayWidth >= 0);
     assert(trackHeight >= 0);
@@ -140,28 +160,38 @@ class MarginedTrack extends SliderTrackShape {
     assert(parentBox.size.height >= trackHeight);
 
     final double trackLeft = offset.dx + overlayWidth / 2;
-    final double trackTop = offset.dy + (parentBox.size.height - trackHeight) / 2;
+    final double trackTop =
+        offset.dy + (parentBox.size.height - trackHeight) / 2;
     final double trackWidth = parentBox.size.width - overlayWidth;
     return Rect.fromLTWH(trackLeft, trackTop, trackWidth, trackHeight);
   }
 
   @override
-  void paint(PaintingContext context, Offset offset,
-      {required RenderBox parentBox,
-      required SliderThemeData sliderTheme,
-      required Animation<double> enableAnimation,
-      required Offset thumbCenter,
-      Offset? secondaryOffset,
-      bool isEnabled = true,
-      bool isDiscrete = true,
-      required TextDirection textDirection}) {
-    final ColorTween activeTrackColorTween =
-        ColorTween(begin: sliderTheme.disabledActiveTrackColor, end: sliderTheme.activeTrackColor);
-    final ColorTween inactiveTrackColorTween =
-        ColorTween(begin: sliderTheme.disabledInactiveTrackColor, end: sliderTheme.inactiveTrackColor);
+  void paint(
+    PaintingContext context,
+    Offset offset, {
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required Animation<double> enableAnimation,
+    required Offset thumbCenter,
+    Offset? secondaryOffset,
+    bool isEnabled = true,
+    bool isDiscrete = true,
+    required TextDirection textDirection,
+  }) {
+    final ColorTween activeTrackColorTween = ColorTween(
+      begin: sliderTheme.disabledActiveTrackColor,
+      end: sliderTheme.activeTrackColor,
+    );
+    final ColorTween inactiveTrackColorTween = ColorTween(
+      begin: sliderTheme.disabledInactiveTrackColor,
+      end: sliderTheme.inactiveTrackColor,
+    );
 
-    final Paint activePaint = Paint()..color = activeTrackColorTween.evaluate(enableAnimation)!;
-    final Paint inactivePaint = Paint()..color = inactiveTrackColorTween.evaluate(enableAnimation)!;
+    final Paint activePaint = Paint()
+      ..color = activeTrackColorTween.evaluate(enableAnimation)!;
+    final Paint inactivePaint = Paint()
+      ..color = inactiveTrackColorTween.evaluate(enableAnimation)!;
 
     Paint leftTrackPaint;
     Paint rightTrackPaint;
@@ -185,11 +215,27 @@ class MarginedTrack extends SliderTrackShape {
       isDiscrete: isDiscrete,
     );
 
-    final Rect leftTrackSegment = Rect.fromLTRB(trackRect.left, trackRect.top, thumbCenter.dx - 12, trackRect.bottom);
-    final Rect rightTrackSegment = Rect.fromLTRB(thumbCenter.dx + 12, trackRect.top, trackRect.right, trackRect.bottom);
+    final Rect leftTrackSegment = Rect.fromLTRB(
+      trackRect.left,
+      trackRect.top,
+      thumbCenter.dx - 12,
+      trackRect.bottom,
+    );
+    final Rect rightTrackSegment = Rect.fromLTRB(
+      thumbCenter.dx + 12,
+      trackRect.top,
+      trackRect.right,
+      trackRect.bottom,
+    );
 
-    context.canvas.drawRRect(RRect.fromRectAndRadius(leftTrackSegment, Radius.circular(5)), leftTrackPaint);
-    context.canvas.drawRRect(RRect.fromRectAndRadius(rightTrackSegment, Radius.circular(5)), rightTrackPaint);
+    context.canvas.drawRRect(
+      RRect.fromRectAndRadius(leftTrackSegment, Radius.circular(5)),
+      leftTrackPaint,
+    );
+    context.canvas.drawRRect(
+      RRect.fromRectAndRadius(rightTrackSegment, Radius.circular(5)),
+      rightTrackPaint,
+    );
   }
 }
 
@@ -199,7 +245,12 @@ class RoundedSliderValueIndicator extends SliderComponentShape {
   final double radius;
   final bool onBottom;
 
-  RoundedSliderValueIndicator({required this.width, required this.height, this.radius = 5, this.onBottom = false});
+  RoundedSliderValueIndicator({
+    required this.width,
+    required this.height,
+    this.radius = 5,
+    this.onBottom = false,
+  });
 
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) {
@@ -222,16 +273,31 @@ class RoundedSliderValueIndicator extends SliderComponentShape {
     required Size sizeWithOverflow,
   }) {
     final verticalValue = onBottom ? 35 : -35;
-    final centerWithVerticalOffset = Offset(center.dx, center.dy + verticalValue);
+    final centerWithVerticalOffset = Offset(
+      center.dx,
+      center.dy + verticalValue,
+    );
 
-    final rect = Rect.fromCenter(center: centerWithVerticalOffset, height: height, width: width);
+    final rect = Rect.fromCenter(
+      center: centerWithVerticalOffset,
+      height: height,
+      width: width,
+    );
 
     final TextPainter tp = labelPainter;
 
     tp.layout();
 
-    context.canvas
-        .drawRRect(RRect.fromRectAndRadius(rect, Radius.circular(radius)), Paint()..color = appTheme.accentColor);
-    tp.paint(context.canvas, Offset(center.dx - (tp.width / 2), centerWithVerticalOffset.dy - (tp.height / 2)));
+    context.canvas.drawRRect(
+      RRect.fromRectAndRadius(rect, Radius.circular(radius)),
+      Paint()..color = appTheme.accentColor,
+    );
+    tp.paint(
+      context.canvas,
+      Offset(
+        center.dx - (tp.width / 2),
+        centerWithVerticalOffset.dy - (tp.height / 2),
+      ),
+    );
   }
 }

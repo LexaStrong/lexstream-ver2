@@ -1,6 +1,6 @@
 import 'package:lexstream/core/commons/platform_info.dart';
+
 import 'dart:async';
-import 'dart:io';
 
 import 'package:lexstream/core/anime/providers/models.dart';
 import 'package:lexstream/core/app/logging.dart';
@@ -58,7 +58,10 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
     super.didChangeAppLifecycleState(state);
 
     // only android and ios has the 'paused' state
-    if (state == (PlatformInfo.isWindows ? AppLifecycleState.inactive : AppLifecycleState.hidden) &&
+    if (state ==
+            (PlatformInfo.isWindows
+                ? AppLifecycleState.inactive
+                : AppLifecycleState.hidden) &&
         (currentUserSettings?.enablePipOnMinimize ?? false)) {
       // context.read<PlayerProvider>().setPip(true);
     }
@@ -72,7 +75,7 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final route = ModalRoute.of(context);
-    if(route != null) LexStream.routeObserver.subscribe(this, route);
+    if (route != null) LexStream.routeObserver.subscribe(this, route);
   }
 
   @override
@@ -83,7 +86,10 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
 
   void setWatchMode() {
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-    SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
   }
 
   void _initialize() async {
@@ -92,7 +98,9 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
 
     final dataProvider = context.read<PlayerDataProvider>();
 
-    Logs.player.log('[Startup] Initializing ${controller.runtimeType} for ${dataProvider.state.currentStream.server}');
+    Logs.player.log(
+      '[Startup] Initializing ${controller.runtimeType} for ${dataProvider.state.currentStream.server}',
+    );
 
     dataProvider.initSubsettings();
 
@@ -104,7 +112,9 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
     );
 
     if (!mounted) return;
-    context.read<PlayerProvider>().toggleSubs(action: dataProvider.state.currentStream.subtitle != null);
+    context.read<PlayerProvider>().toggleSubs(
+      action: dataProvider.state.currentStream.subtitle != null,
+    );
 
     // Placed here for safety. placing it above might cause issues with custom controls functions
     setState(() {
@@ -161,12 +171,18 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
     // Only update timestamps and slider if controls are visible!
     // When controls are hidden, nothing displays these values, saving CPU & GPU rebuilds.
     if (playerProvider.state.controlsVisible) {
-      dataProvider.updateProgress(positionInSeconds: currentPositionInSeconds, durationInSeconds: durationInSeconds);
+      dataProvider.updateProgress(
+        positionInSeconds: currentPositionInSeconds,
+        durationInSeconds: durationInSeconds,
+      );
     }
 
     if (!widget.localSource) {
-      final currentByTotal = (controller.position ?? 0) / (controller.duration ?? 0);
-      if (currentByTotal * 100 >= 75 && !dataProvider.state.preloadStarted && (controller.isPlaying ?? false)) {
+      final currentByTotal =
+          (controller.position ?? 0) / (controller.duration ?? 0);
+      if (currentByTotal * 100 >= 75 &&
+          !dataProvider.state.preloadStarted &&
+          (controller.isPlaying ?? false)) {
         dataProvider.preloadNextEpisode();
         updateWatching(
           dataProvider.showId,
@@ -177,12 +193,14 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
       }
     }
 
-    final finalEpReached = dataProvider.state.currentEpIndex + 1 == dataProvider.epLinks.length;
+    final finalEpReached =
+        dataProvider.state.currentEpIndex + 1 == dataProvider.epLinks.length;
 
     //play the loaded episode if equal to duration
     if (!finalEpReached &&
         (controller.duration ?? 0) > 0 &&
-        (controller.position ?? 0) / 1000 == (controller.duration ?? 0) / 1000) {
+        (controller.position ?? 0) / 1000 ==
+            (controller.duration ?? 0) / 1000) {
       if (controller.isPlaying ?? false) {
         controller.pause();
       }
@@ -206,7 +224,9 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
           "Auto skipping OP from ${dataProvider.state.opSkip!.start}s to ${dataProvider.state.opSkip!.end}s",
         );
         playerProvider
-            .fastForward(dataProvider.state.opSkip!.end - currentPositionInSeconds + 1)
+            .fastForward(
+              dataProvider.state.opSkip!.end - currentPositionInSeconds + 1,
+            )
             .then((_) => _isSkippingOpOrEd = false);
       } else if (isAtEd) {
         _isSkippingOpOrEd = true;
@@ -214,7 +234,9 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
           "Auto skipping ED from ${dataProvider.state.edSkip!.start}s to ${dataProvider.state.edSkip!.end}s",
         );
         playerProvider
-            .fastForward(dataProvider.state.edSkip!.end - currentPositionInSeconds)
+            .fastForward(
+              dataProvider.state.edSkip!.end - currentPositionInSeconds,
+            )
             .then((_) => _isSkippingOpOrEd = false);
       }
     }
@@ -225,7 +247,11 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
 
   bool get isDesktop => PlatformInfo.isWindows || PlatformInfo.isLinux;
 
-  void hideControlsOnTimeout(PlayerDataProvider dp, PlayerProvider pp, {int timeoutSeconds = 5}) {
+  void hideControlsOnTimeout(
+    PlayerDataProvider dp,
+    PlayerProvider pp, {
+    int timeoutSeconds = 5,
+  }) {
     if (_controlsTimer == null && (controller.isPlaying ?? false)) {
       _controlsTimer = Timer(Duration(seconds: timeoutSeconds), () {
         if (controller.isPlaying ?? false) {
@@ -253,12 +279,18 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
 
   void _showFastForwardAnim(bool isForward) {
     final prev = _skipAnim.value;
-    final count = (prev.visible && prev.forward == isForward) ? prev.count + 1 : 1;
+    final count = (prev.visible && prev.forward == isForward)
+        ? prev.count + 1
+        : 1;
     _skipAnim.value = (forward: isForward, count: count, visible: true);
     _animTimer?.cancel();
     _animTimer = Timer(const Duration(milliseconds: 500), () {
       final v = _skipAnim.value;
-      _skipAnim.value = (forward: v.forward, count: v.count, visible: false); // keep text while fading out
+      _skipAnim.value = (
+        forward: v.forward,
+        count: v.count,
+        visible: false,
+      ); // keep text while fading out
     });
   }
 
@@ -269,7 +301,10 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
     if (playerProvider.state.controlsVisible) {
       final currentPositionInSeconds = (controller.position ?? 0) ~/ 1000;
       final durationInSeconds = (controller.duration ?? 0) ~/ 1000;
-      dataProvider.updateProgress(positionInSeconds: currentPositionInSeconds, durationInSeconds: durationInSeconds);
+      dataProvider.updateProgress(
+        positionInSeconds: currentPositionInSeconds,
+        durationInSeconds: durationInSeconds,
+      );
     } else {
       _controlsTimer?.cancel();
       _controlsTimer = null;
@@ -291,25 +326,47 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
   Timer? _indicatorTimer;
 
   void _showIndicator({double? volume, double? brightness}) {
-    _volBright.value = volume != null ? (isVol: true, val: volume) : (isVol: false, val: brightness!);
+    _volBright.value = volume != null
+        ? (isVol: true, val: volume)
+        : (isVol: false, val: brightness!);
     _indicatorTimer?.cancel();
-    _indicatorTimer = Timer(const Duration(seconds: 2), () => _volBright.value = null);
+    _indicatorTimer = Timer(
+      const Duration(seconds: 2),
+      () => _volBright.value = null,
+    );
   }
 
   late final _playerWidget = Player(controller);
 
   final _volBright = ValueNotifier<({bool isVol, double val})?>(null);
-  final _skipAnim = ValueNotifier<({bool forward, int count, bool visible})>((count: 0, forward: true, visible: false));
+  final _skipAnim = ValueNotifier<({bool forward, int count, bool visible})>((
+    count: 0,
+    forward: true,
+    visible: false,
+  ));
   // final _hidePointer = ValueNotifier<bool>(false);
 
   @override
   Widget build(BuildContext context) {
-    final openError = context.select<PlayerProvider, String?>((p) => p.openError);
-    final controlsVisible = context.select<PlayerProvider, bool>((p) => p.state.controlsVisible);
-    final showSubs = context.select<PlayerProvider, bool>((p) => p.state.showSubs);
-    final controlsLocked = context.select<PlayerDataProvider, bool>((p) => p.state.controlsLocked);
-    final currentStream = context.select<PlayerDataProvider, VideoStream>((p) => p.state.currentStream);
-    final subtitleSettings = context.select<PlayerDataProvider, SubtitleSettings>((p) => p.subtitleSettings);
+    final openError = context.select<PlayerProvider, String?>(
+      (p) => p.openError,
+    );
+    final controlsVisible = context.select<PlayerProvider, bool>(
+      (p) => p.state.controlsVisible,
+    );
+    final showSubs = context.select<PlayerProvider, bool>(
+      (p) => p.state.showSubs,
+    );
+    final controlsLocked = context.select<PlayerDataProvider, bool>(
+      (p) => p.state.controlsLocked,
+    );
+    final currentStream = context.select<PlayerDataProvider, VideoStream>(
+      (p) => p.state.currentStream,
+    );
+    final subtitleSettings = context
+        .select<PlayerDataProvider, SubtitleSettings>(
+          (p) => p.subtitleSettings,
+        );
 
     return PopScope(
       canPop: true,
@@ -323,7 +380,11 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
           watchPercentage = watchPercentage.clamp(0.0, 1.0);
           await saveAnimeSpecificPreference(
             dp.showId.toString(),
-            AnimeSpecificPreference(lastWatchDuration: {dp.state.currentEpIndex + 1: watchPercentage * 100}),
+            AnimeSpecificPreference(
+              lastWatchDuration: {
+                dp.state.currentEpIndex + 1: watchPercentage * 100,
+              },
+            ),
           );
         }
         await context.read<AppProvider>()
@@ -339,9 +400,11 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
           child: GestureOverlay(
             isDesktop: isDesktop,
             controlsLocked: controlsLocked,
-            enableHoldToSpeedUp: currentUserSettings?.enableHoldToSpeedUp ?? true,
+            enableHoldToSpeedUp:
+                currentUserSettings?.enableHoldToSpeedUp ?? true,
             getInitialBrightness: () => ScreenBrightness.instance.application,
-            getInitialVolume: () async => context.read<PlayerProvider>().state.volume,
+            getInitialVolume: () async =>
+                context.read<PlayerProvider>().state.volume,
             onBrightnessUpdate: (val) {
               ScreenBrightness.instance.setApplicationScreenBrightness(val);
               _showIndicator(brightness: val);
@@ -349,23 +412,34 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
             onDoubleTapCenter: _handleDoubleTap,
             onDoubleTapLeft: () {
               // desktop shouldnt be having double tap to skip functionality
-              if (context.read<PlayerDataProvider>().state.controlsLocked || isDesktop) return;
+              if (context.read<PlayerDataProvider>().state.controlsLocked ||
+                  isDesktop)
+                return;
               if (currentUserSettings?.doubleTapToSkip ?? true) {
-                context.read<PlayerProvider>().fastForward(-(currentUserSettings?.skipDuration ?? 10));
+                context.read<PlayerProvider>().fastForward(
+                  -(currentUserSettings?.skipDuration ?? 10),
+                );
                 _showFastForwardAnim(false);
               }
             },
             onDoubleTapRight: () {
               // desktop shouldnt be having double tap to skip functionality
-              if (context.read<PlayerDataProvider>().state.controlsLocked || isDesktop) return;
+              if (context.read<PlayerDataProvider>().state.controlsLocked ||
+                  isDesktop)
+                return;
               if (currentUserSettings?.doubleTapToSkip ?? true) {
-                context.read<PlayerProvider>().fastForward(currentUserSettings?.skipDuration ?? 10);
+                context.read<PlayerProvider>().fastForward(
+                  currentUserSettings?.skipDuration ?? 10,
+                );
                 _showFastForwardAnim(true);
               }
             },
             onSingleTap: () => _handleSingleTap(),
-            onSpeedChange: (increase) => context.read<PlayerProvider>().stepSpeedBoost(increase),
-            onSpeedUpStart: () => context.read<PlayerProvider>().startSpeedUp(locked: controlsLocked),
+            onSpeedChange: (increase) =>
+                context.read<PlayerProvider>().stepSpeedBoost(increase),
+            onSpeedUpStart: () => context.read<PlayerProvider>().startSpeedUp(
+              locked: controlsLocked,
+            ),
             onSpeedUpEnd: () => context.read<PlayerProvider>().stopSpeedUp(),
             onVerticalDragEnd: () {},
             onVolumeUpdate: (val) {
@@ -378,9 +452,13 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
               // show controls on mouse movement
               if (!pp.state.controlsVisible) {
                 pp.toggleControlsVisibility(action: true);
-                final currentPositionInSeconds = (controller.position ?? 0) ~/ 1000;
+                final currentPositionInSeconds =
+                    (controller.position ?? 0) ~/ 1000;
                 final durationInSeconds = (controller.duration ?? 0) ~/ 1000;
-                dp.updateProgress(positionInSeconds: currentPositionInSeconds, durationInSeconds: durationInSeconds);
+                dp.updateProgress(
+                  positionInSeconds: currentPositionInSeconds,
+                  durationInSeconds: durationInSeconds,
+                );
               }
               hideControlsOnTimeout(dp, pp, timeoutSeconds: 3);
 
@@ -401,16 +479,25 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
               });
             },
             child: MouseRegion(
-              cursor: controlsVisible || !hidePointer ? SystemMouseCursors.basic : SystemMouseCursors.none,
+              cursor: controlsVisible || !hidePointer
+                  ? SystemMouseCursors.basic
+                  : SystemMouseCursors.none,
               child: Stack(
                 children: [
                   _playerWidget,
                   if (openError != null)
-                    Center(child: Text(openError, style: const TextStyle(color: Colors.white))),
+                    Center(
+                      child: Text(
+                        openError,
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
                   if (showSubs && currentStream.subtitle != null)
                     SubViewer(
                       controller: controller,
-                      format: SubtitleFormat.fromName(currentStream.subtitleFormat ?? SubtitleFormat.ASS.name),
+                      format: SubtitleFormat.fromName(
+                        currentStream.subtitleFormat ?? SubtitleFormat.ASS.name,
+                      ),
                       subtitleSource: currentStream.subtitle!,
                       settings: subtitleSettings,
                       headers: currentStream.customHeaders,
@@ -423,7 +510,10 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
                           child: Stack(
                             children: [
                               IgnorePointer(ignoring: true, child: overlay()),
-                              IgnorePointer(ignoring: !controlsVisible, child: const Controls()),
+                              IgnorePointer(
+                                ignoring: !controlsVisible,
+                                child: const Controls(),
+                              ),
                             ],
                           ),
                         )
@@ -436,7 +526,11 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
                               padding: const EdgeInsets.only(top: 10, left: 10),
                               child: IconButton(
                                 onPressed: () => Navigator.pop(context),
-                                icon: Icon(Icons.arrow_back, color: Colors.white, size: 35),
+                                icon: Icon(
+                                  Icons.arrow_back,
+                                  color: Colors.white,
+                                  size: 35,
+                                ),
                               ),
                             ),
                             PlayerLoadingWidget(),
@@ -464,7 +558,9 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
 
         final isVolume = v.isVol;
         final value = v.val;
-        final icon = isVolume ? (value == 0 ? Icons.volume_off : Icons.volume_up) : Icons.light_mode;
+        final icon = isVolume
+            ? (value == 0 ? Icons.volume_off : Icons.volume_up)
+            : Icons.light_mode;
 
         return IgnorePointer(
           child: Align(
@@ -603,7 +699,9 @@ class _SpeedIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (active, speed) = context.select<PlayerProvider, (bool, double)>((p) => (p.state.speedingUp, p.state.speed));
+    final (active, speed) = context.select<PlayerProvider, (bool, double)>(
+      (p) => (p.state.speedingUp, p.state.speed),
+    );
     final playbackSpeeds = context.read<PlayerProvider>().playbackSpeeds;
     final divisions = playbackSpeeds.where((e) => e >= 2).length - 1;
 
@@ -639,7 +737,6 @@ class _SpeedIndicator extends StatelessWidget {
                     activeTrackColor: Colors.transparent,
                     inactiveTrackColor: Colors.transparent,
                     thumbColor: appTheme.accentColor,
-                    year2023: false,
                   ),
                   child: Slider(
                     value: speed.clamp(2, playbackSpeeds.last),

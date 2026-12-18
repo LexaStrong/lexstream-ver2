@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/database/types.dart';
 import 'package:lexstream/ui/models/widgets/cards.dart';
@@ -7,7 +6,11 @@ import 'package:flutter/material.dart';
 
 class ScrollingList {
   static SizedBox character(
-      BuildContext context, int splitWidth, ScrollController controller, List<Map<String, dynamic>> list) {
+    BuildContext context,
+    int splitWidth,
+    ScrollController controller,
+    List<Map<String, dynamic>> list,
+  ) {
     final size = MediaQuery.sizeOf(context);
     return SizedBox(
       width: size.width / (size.width > splitWidth ? 1.75 : 1.3),
@@ -46,7 +49,12 @@ class ScrollingList {
   }
 
   static SizedBox animeCards(
-      BuildContext context, int splitWidth, ScrollController controller, String title, List<DatabaseRelatedRecommendation> list) {
+    BuildContext context,
+    int splitWidth,
+    ScrollController controller,
+    String title,
+    List<DatabaseRelatedRecommendation> list,
+  ) {
     final size = MediaQuery.sizeOf(context);
     return SizedBox(
       width: size.width / (size.width > splitWidth ? 1.75 : 1.3),
@@ -76,8 +84,14 @@ class ScrollingList {
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) {
                 final it = list[index];
-                return Cards.animeCard(it.id, it.title['english'] ?? it.title['romaji']!, it.cover,
-                    isMobile: !PlatformInfo.isWindows, rating: it.rating, subText: it.relationType);
+                return Cards.animeCard(
+                  it.id,
+                  it.title['english'] ?? it.title['romaji']!,
+                  it.cover,
+                  isMobile: !PlatformInfo.isWindows,
+                  rating: it.rating,
+                  subText: it.relationType,
+                );
               },
             ),
           ),
@@ -92,17 +106,25 @@ class ScrollingList {
       spacing: 15,
       children: [
         OutlinedButton(
-            onPressed: () {
-              controller.animateTo(controller.offset - scrollOffset,
-                  duration: Duration(milliseconds: 200), curve: Curves.easeInOut);
-            },
-            child: Icon(Icons.arrow_back_ios_new_rounded)),
+          onPressed: () {
+            controller.animateTo(
+              controller.offset - scrollOffset,
+              duration: Duration(milliseconds: 200),
+              curve: Curves.easeInOut,
+            );
+          },
+          child: Icon(Icons.arrow_back_ios_new_rounded),
+        ),
         OutlinedButton(
-            onPressed: () {
-              controller.animateTo(controller.offset + scrollOffset,
-                  duration: Duration(milliseconds: 200), curve: Curves.easeInOut);
-            },
-            child: Icon(Icons.arrow_forward_ios_rounded)),
+          onPressed: () {
+            controller.animateTo(
+              controller.offset + scrollOffset,
+              duration: Duration(milliseconds: 200),
+              curve: Curves.easeInOut,
+            );
+          },
+          child: Icon(Icons.arrow_forward_ios_rounded),
+        ),
       ],
     );
   }

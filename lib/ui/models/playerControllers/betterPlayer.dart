@@ -21,14 +21,17 @@ class BetterPlayerWrapper implements VideoController {
     autoPlay: true,
     errorBuilder: (context, errorMessage) {
       return Center(
-          child: Text(
-        "Whoops! Ran into some errors playing this video!\nDetails:\n$errorMessage",
-        style: TextStyle(fontSize: 20),
-      ));
+        child: Text(
+          "Whoops! Ran into some errors playing this video!\nDetails:\n$errorMessage",
+          style: TextStyle(fontSize: 20),
+        ),
+      );
     },
     eventListener: (ev) {
       if (ev.betterPlayerEventType == BetterPlayerEventType.exception) {
-        Logs.player.log("[PLAYER] Oooooooh! We've got some issues!!! \n${ev.parameters}");
+        Logs.player.log(
+          "[PLAYER] Oooooooh! We've got some issues!!! \n${ev.parameters}",
+        );
       }
     },
     autoDispose: true,
@@ -38,7 +41,11 @@ class BetterPlayerWrapper implements VideoController {
   );
 
   @override
-  Future<void> initiateVideo(String url, {Map<String, String>? headers, bool offline = false}) async {
+  Future<void> initiateVideo(
+    String url, {
+    Map<String, String>? headers,
+    bool offline = false,
+  }) async {
     final ds = offline
         ? BetterPlayerDataSource.file(url)
         : await dataSourceConfig(url, headers: headers);
@@ -52,13 +59,21 @@ class BetterPlayerWrapper implements VideoController {
   bool? get isPlaying => controller.isPlaying();
 
   @override
-  int? get position => controller.videoPlayerController?.value.position.inMilliseconds;
+  int? get position =>
+      controller.videoPlayerController?.value.position.inMilliseconds;
 
   @override
-  int? get duration => controller.videoPlayerController?.value.duration?.inMilliseconds;
+  int? get duration =>
+      controller.videoPlayerController?.value.duration?.inMilliseconds;
 
   @override
-  int? get buffered => controller.videoPlayerController?.value.buffered.lastOrNull?.end.inMilliseconds;
+  int? get buffered => controller
+      .videoPlayerController
+      ?.value
+      .buffered
+      .lastOrNull
+      ?.end
+      .inMilliseconds;
 
   @override
   double? get volume => controller.videoPlayerController?.value.volume;
@@ -156,17 +171,26 @@ class BetterPlayerWrapper implements VideoController {
     final asmsTracks = await controller.getAudioTracks();
     if (asmsTracks.isEmpty) return;
 
-    final track = asmsTracks.firstWhereOrNull(
-      (element) =>
-          (element.id != null && element.id.toString() == aud.groupId) ||
-          (element.label != null && element.label == aud.name && element.language == aud.language),
-    ) ?? asmsTracks.firstWhereOrNull(
-      (element) => element.language == aud.language,
-    ) ?? asmsTracks.firstWhereOrNull(
-      (element) => element.id != null && element.id.toString() == aud.groupId,
-    ) ?? asmsTracks.first;
+    final track =
+        asmsTracks.firstWhereOrNull(
+          (element) =>
+              (element.id != null && element.id.toString() == aud.groupId) ||
+              (element.label != null &&
+                  element.label == aud.name &&
+                  element.language == aud.language),
+        ) ??
+        asmsTracks.firstWhereOrNull(
+          (element) => element.language == aud.language,
+        ) ??
+        asmsTracks.firstWhereOrNull(
+          (element) =>
+              element.id != null && element.id.toString() == aud.groupId,
+        ) ??
+        asmsTracks.first;
 
-    print("Setting audio track to ${track.label} (${track.language}, id=${track.id})");
+    print(
+      "Setting audio track to ${track.label} (${track.language}, id=${track.id})",
+    );
     return controller.setAudioTrack(track);
   }
 
@@ -174,7 +198,9 @@ class BetterPlayerWrapper implements VideoController {
   Future<void> setQuality(QualityStream qs) async {
     final track = _qsToAsmsTrack(qs);
     if (track == null) {
-      return print("[ERROR] No matching track found for '${qs.resolution}', cannot set quality.");
+      return print(
+        "[ERROR] No matching track found for '${qs.resolution}', cannot set quality.",
+      );
     }
 
     print("Found matching track: $track");
@@ -183,14 +209,21 @@ class BetterPlayerWrapper implements VideoController {
 
   BetterPlayerAsmsTrack? _qsToAsmsTrack(QualityStream qs) {
     try {
-      return controller.betterPlayerAsmsTracks.firstWhere((element) {
-        final resMatch = element.height == (int.tryParse(qs.resolution.split("x").last) ?? 0);
-        // final bwMatch = element.bitrate == (qs.bandwidth ?? 0);
-        return resMatch;
-      }, orElse: () {
-        print("[ERROR] No matching track found for '${qs.resolution}', defaulting to first track.");
-        return controller.betterPlayerAsmsTracks.first;
-      });
+      return controller.betterPlayerAsmsTracks.firstWhere(
+        (element) {
+          final resMatch =
+              element.height ==
+              (int.tryParse(qs.resolution.split("x").last) ?? 0);
+          // final bwMatch = element.bitrate == (qs.bandwidth ?? 0);
+          return resMatch;
+        },
+        orElse: () {
+          print(
+            "[ERROR] No matching track found for '${qs.resolution}', defaulting to first track.",
+          );
+          return controller.betterPlayerAsmsTracks.first;
+        },
+      );
     } catch (err) {
       return null;
     }

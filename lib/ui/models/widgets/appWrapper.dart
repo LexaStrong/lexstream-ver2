@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/models/providers/appProvider.dart';
@@ -17,21 +16,33 @@ class AppWrapper extends StatelessWidget {
   static final navKey = GlobalKey<NavigatorState>();
 
   static final _isDesktop =
-      defaultTargetPlatform == TargetPlatform.windows || defaultTargetPlatform == TargetPlatform.linux;
+      defaultTargetPlatform == TargetPlatform.windows ||
+      defaultTargetPlatform == TargetPlatform.linux;
 
-  static const Set<String> _knownTilers = {'i3', 'sway', 'hyprland', 'bspwm', 'awesome', 'qtile', 'xmonad'};
+  static const Set<String> _knownTilers = {
+    'i3',
+    'sway',
+    'hyprland',
+    'bspwm',
+    'awesome',
+    'qtile',
+    'xmonad',
+  };
 
   bool isLinuxTilingWM() {
     if (!PlatformInfo.isLinux) return false;
 
     final env = PlatformInfo.environment;
-    if (env.containsKey('SWAYSOCK') || env.containsKey('HYPRLAND_INSTANCE_SIGNATURE')) return true;
+    if (env.containsKey('SWAYSOCK') ||
+        env.containsKey('HYPRLAND_INSTANCE_SIGNATURE'))
+      return true;
 
     final currentDesktop = (env['XDG_CURRENT_DESKTOP'] ?? '').toLowerCase();
     final desktopSession = (env['DESKTOP_SESSION'] ?? '').toLowerCase();
 
     for (final wm in _knownTilers) {
-      if (currentDesktop.contains(wm) || desktopSession.contains(wm)) return true;
+      if (currentDesktop.contains(wm) || desktopSession.contains(wm))
+        return true;
     }
 
     return false;
@@ -40,20 +51,21 @@ class AppWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: (_isDesktop &&
+      appBar:
+          (_isDesktop &&
               !Provider.of<AppProvider>(context).isFullScreen &&
               !Provider.of<AppProvider>(context).showTitleBar &&
               !isLinuxTilingWM())
           ? PreferredSize(
               preferredSize: const Size(double.maxFinite, 33),
               child: Container(
-                color: Provider.of<AppProvider>(context).titleBarColor ?? appTheme.backgroundColor.withAlpha(150),
+                color:
+                    Provider.of<AppProvider>(context).titleBarColor ??
+                    appTheme.backgroundColor.withAlpha(150),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Expanded(
-                      child: DragToMoveArea(child: Container()),
-                    ),
+                    Expanded(child: DragToMoveArea(child: Container())),
                     Row(
                       children: [
                         WindowButton(
@@ -63,7 +75,9 @@ class AppWrapper extends StatelessWidget {
                         ),
                         WindowButton(
                           onClick: () async {
-                            await windowManager.isMaximized() ? windowManager.unmaximize() : windowManager.maximize();
+                            await windowManager.isMaximized()
+                                ? windowManager.unmaximize()
+                                : windowManager.maximize();
                           },
                           icon: "lib/assets/images/fluent_max.svg",
                         ),
@@ -80,23 +94,25 @@ class AppWrapper extends StatelessWidget {
               ),
             )
           : null,
-      body: StatefulBuilder(builder: (context, setState) {
-        return Listener(
-          onPointerDown: (event) {
-            if (event.buttons == kBackMouseButton) {
-              Navigator.of(navKey.currentState!.context).maybePop();
-              setState(() {});
-            }
-          },
-          child: Navigator(
-            key: navKey,
-            onGenerateRoute: (settings) {
-              Widget page = firstPage;
-              return MaterialPageRoute(builder: (context) => page);
+      body: StatefulBuilder(
+        builder: (context, setState) {
+          return Listener(
+            onPointerDown: (event) {
+              if (event.buttons == kBackMouseButton) {
+                Navigator.of(navKey.currentState!.context).maybePop();
+                setState(() {});
+              }
             },
-          ),
-        );
-      }),
+            child: Navigator(
+              key: navKey,
+              onGenerateRoute: (settings) {
+                Widget page = firstPage;
+                return MaterialPageRoute(builder: (context) => page);
+              },
+            ),
+          );
+        },
+      ),
     );
   }
 }
@@ -147,8 +163,11 @@ class _WindowButtonState extends State<WindowButton> {
             fit: BoxFit.none,
             // size: widget.size ?? 16,
             colorFilter: ColorFilter.mode(
-                hovered ? (widget.iconColorOnHover ?? appTheme.textMainColor) : appTheme.textMainColor,
-                BlendMode.srcIn),
+              hovered
+                  ? (widget.iconColorOnHover ?? appTheme.textMainColor)
+                  : appTheme.textMainColor,
+              BlendMode.srcIn,
+            ),
           ),
         ),
       ),

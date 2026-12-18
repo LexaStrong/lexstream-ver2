@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:lexstream/core/commons/platform_info.dart';
 import 'package:lexstream/core/data/onboarding.dart';
+
 import 'dart:io';
 
 import 'package:lexstream/core/app/logging.dart';
@@ -17,7 +18,6 @@ import 'package:lexstream/core/database/handler/handler.dart';
 import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:lexstream/ui/models/widgets/cards.dart';
 import 'package:lexstream/ui/models/widgets/cards/animeCard.dart';
-import 'package:flutter/widgets.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MainNavProvider extends ChangeNotifier {
@@ -51,10 +51,18 @@ class MainNavProvider extends ChangeNotifier {
 
   //home items
 
-  AnimeListData<HomePageList> _currentlyAiring = AnimeListData(title: "Currently Airing");
-  AnimeListData<HomePageList> _recentlyWatched = AnimeListData(title: "Continue Watching");
-  AnimeListData<HomePageList> _plannedList = AnimeListData(title: "From Your Planned");
-  AnimeListData<HomePageList> _curatedSuggestions = AnimeListData(title: "Picked For You");
+  AnimeListData<HomePageList> _currentlyAiring = AnimeListData(
+    title: "Currently Airing",
+  );
+  AnimeListData<HomePageList> _recentlyWatched = AnimeListData(
+    title: "Continue Watching",
+  );
+  AnimeListData<HomePageList> _plannedList = AnimeListData(
+    title: "From Your Planned",
+  );
+  AnimeListData<HomePageList> _curatedSuggestions = AnimeListData(
+    title: "Picked For You",
+  );
 
   // bool _homePageError = false;
   // bool _homeDataLoaded = false;
@@ -134,7 +142,8 @@ class MainNavProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<RecentlyUpdatedResult> get recentlyUpdatedListData => _recentlyUpdatedListData;
+  List<RecentlyUpdatedResult> get recentlyUpdatedListData =>
+      _recentlyUpdatedListData;
 
   List<AnimeCard> get thisSeason => _thisSeason;
   set thisSeason(List<AnimeCard> value) {
@@ -149,7 +158,10 @@ class MainNavProvider extends ChangeNotifier {
   /// check login status and get userprofile then load lists
   Future<void> init() async {
     if (!(await isConnectedToInternet())) {
-      floatingSnackBar("You're offline. Connect to the internet and try again.", waitForPreviousToFinish: true);
+      floatingSnackBar(
+        "You're offline. Connect to the internet and try again.",
+        waitForPreviousToFinish: true,
+      );
       currentlyAiring.state = LoadingState.error;
       recentlyWatched.state = LoadingState.error;
       plannedList.state = LoadingState.error;
@@ -159,35 +171,40 @@ class MainNavProvider extends ChangeNotifier {
     if (loggedIn) {
       AnilistLogin()
           .getUserProfile()
-          .then((user) => {
-                _userProfile = user,
-                storedUserData = user,
-                Logs.app.log("[AUTHENTICATION] ${storedUserData?.name} Login Successful"),
-                loadListsForHome(userName: user.name),
-                // loadDiscoverItems(),
-              })
+          .then(
+            (user) => {
+              _userProfile = user,
+              storedUserData = user,
+              Logs.app.log(
+                "[AUTHENTICATION] ${storedUserData?.name} Login Successful",
+              ),
+              loadListsForHome(userName: user.name),
+              // loadDiscoverItems(),
+            },
+          )
           .catchError((err) async {
-        if (err is AnilistApiException &&
-            (err.isUnauthorized || err.message.toLowerCase().contains("invalid token"))) {
-          // token is expired, invalid or has its access revoked!
-          floatingSnackBar("AniList token is invalid. Login again!");
+            if (err is AnilistApiException &&
+                (err.isUnauthorized ||
+                    err.message.toLowerCase().contains("invalid token"))) {
+              // token is expired, invalid or has its access revoked!
+              floatingSnackBar("AniList token is invalid. Login again!");
 
-          await AnilistLogin().removeToken();
-          DatabaseHandler.invalidateTracker();
+              await AnilistLogin().removeToken();
+              DatabaseHandler.invalidateTracker();
 
-          loggedIn = false;
-          userProfile = null;
-        } else {
-          floatingSnackBar("couldnt load user profile");
-        }
-        loadListsForHome();
+              loggedIn = false;
+              userProfile = null;
+            } else {
+              floatingSnackBar("couldnt load user profile");
+            }
+            loadListsForHome();
 
-        // lets let the discover page be lazy loaded
-        // loadDiscoverItems(); 
+            // lets let the discover page be lazy loaded
+            // loadDiscoverItems();
 
-        //return statement so that linter would shut up!
-        return <void>{};
-      });
+            //return statement so that linter would shut up!
+            return <void>{};
+          });
     } else {
       loadListsForHome();
       // loadDiscoverItems(); // lets let the discover page be lazy loaded
@@ -223,7 +240,9 @@ class MainNavProvider extends ChangeNotifier {
       recommendedList.add(
         Cards.animeCard(
           item.id,
-          (currentUserSettings?.nativeTitle ?? false) ? item.title['native'] ?? title : title,
+          (currentUserSettings?.nativeTitle ?? false)
+              ? item.title['native'] ?? title
+              : title,
           item.cover,
           rating: item.rating,
           isMobile: !tv && isAndroid,
@@ -246,7 +265,9 @@ class MainNavProvider extends ChangeNotifier {
         recentlyUpdatedList.add(
           Cards.animeCard(
             elem.id,
-            (currentUserSettings?.nativeTitle ?? false) ? elem.title['native'] ?? title : title,
+            (currentUserSettings?.nativeTitle ?? false)
+                ? elem.title['native'] ?? title
+                : title,
             elem.cover,
             rating: (elem.rating ?? 0) / 10,
             isMobile: !tv && isAndroid,
@@ -289,17 +310,22 @@ class MainNavProvider extends ChangeNotifier {
 
       // fetches "from your planned" list
       if (userName != null)
-        AnilistQueries().getUserAnimeList(userName, status: [MediaStatus.PLANNING]).onError((e, st) {
-          plannedList.state = LoadingState.error;
-          Logs.app.log("Error fetching planned list. $e");
-          return <UserAnimeList>[];
-        }),
+        AnilistQueries()
+            .getUserAnimeList(userName, status: [MediaStatus.PLANNING])
+            .onError((e, st) {
+              plannedList.state = LoadingState.error;
+              Logs.app.log("Error fetching planned list. $e");
+              return <UserAnimeList>[];
+            }),
     ]);
 
     notifyListeners();
 
-    if (currentlyAiring.state.isError || recentlyWatched.state.isError || plannedList.state.isError) {
-      if (currentUserSettings?.enableLogging ?? false) await Logs.app.writeLog();
+    if (currentlyAiring.state.isError ||
+        recentlyWatched.state.isError ||
+        plannedList.state.isError) {
+      if (currentUserSettings?.enableLogging ?? false)
+        await Logs.app.writeLog();
     }
 
     List<UserAnimeListItem> watched = futures[0] as List<UserAnimeListItem>;
@@ -319,7 +345,8 @@ class MainNavProvider extends ChangeNotifier {
     );
     recentlyWatched.state = LoadingState.loaded;
 
-    final List<CurrentlyAiringResult> currentlyAiringResponse = futures[1] as List<CurrentlyAiringResult>;
+    final List<CurrentlyAiringResult> currentlyAiringResponse =
+        futures[1] as List<CurrentlyAiringResult>;
     if (currentlyAiringResponse.isEmpty) return;
 
     currentlyAiring.items = [];
@@ -327,12 +354,13 @@ class MainNavProvider extends ChangeNotifier {
     currentlyAiringResponse.forEach((item) {
       currentlyAiring.items.add(
         HomePageList(
-            coverImage: item.cover,
-            id: item.id,
-            rating: item.rating,
-            title: item.title,
-            totalEpisodes: item.episodes,
-            watchedEpisodeCount: item.watchProgress),
+          coverImage: item.cover,
+          id: item.id,
+          rating: item.rating,
+          title: item.title,
+          totalEpisodes: item.episodes,
+          watchedEpisodeCount: item.watchProgress,
+        ),
       );
       currentlyAiring.state = LoadingState.loaded;
 
@@ -340,7 +368,9 @@ class MainNavProvider extends ChangeNotifier {
       thisSeason.add(
         Cards.animeCard(
           item.id,
-          (currentUserSettings?.nativeTitle ?? false) ? item.title['native'] ?? title : title,
+          (currentUserSettings?.nativeTitle ?? false)
+              ? item.title['native'] ?? title
+              : title,
           item.cover,
           rating: item.rating,
         ),
@@ -357,14 +387,16 @@ class MainNavProvider extends ChangeNotifier {
       List<UserAnimeListItem> itemList = pl[0].list;
       if (itemList.length > 25) itemList = itemList.sublist(0, 25);
       itemList.forEach((item) {
-        plannedList.items.add(HomePageList(
-          coverImage: item.coverImage,
-          rating: item.rating,
-          title: item.title,
-          id: item.id,
-          totalEpisodes: item.episodes,
-          watchedEpisodeCount: item.watchProgress,
-        ));
+        plannedList.items.add(
+          HomePageList(
+            coverImage: item.coverImage,
+            rating: item.rating,
+            title: item.title,
+            id: item.id,
+            totalEpisodes: item.episodes,
+            watchedEpisodeCount: item.watchProgress,
+          ),
+        );
       });
       plannedList.state = LoadingState.loaded;
     }
@@ -374,7 +406,10 @@ class MainNavProvider extends ChangeNotifier {
         currentlyAiring.state.isError &&
         (userName != null ? plannedList.state.isError : false)) {
       if (currentUserSettings?.showErrors ?? false)
-        floatingSnackBar("Couldn't load home data. Is Anilist down?", waitForPreviousToFinish: true);
+        floatingSnackBar(
+          "Couldn't load home data. Is Anilist down?",
+          waitForPreviousToFinish: true,
+        );
     }
 
     notifyListeners();
@@ -392,28 +427,41 @@ class MainNavProvider extends ChangeNotifier {
     } catch (e) {
       Logs.app.log("Error loading discover items: $e");
       discoverDataLoaded = false;
-      if (currentUserSettings!.showErrors != null && currentUserSettings!.showErrors!)
+      if (currentUserSettings!.showErrors != null &&
+          currentUserSettings!.showErrors!)
         floatingSnackBar(e.toString(), waitForPreviousToFinish: true);
     }
   }
 
-  RefreshController homeRefreshController = RefreshController(initialRefresh: false);
-  RefreshController discoverRefreshController = RefreshController(initialRefresh: false);
+  RefreshController homeRefreshController = RefreshController(
+    initialRefresh: false,
+  );
+  RefreshController discoverRefreshController = RefreshController(
+    initialRefresh: false,
+  );
 
   void refreshTree() {
     notifyListeners();
   }
 
   /// refresh [0 = home, 1 = discover]
-  Future<void> refresh({required int refreshPage, bool fromSettings = false}) async {
+  Future<void> refresh({
+    required int refreshPage,
+    bool fromSettings = false,
+  }) async {
     if (refreshPage != 0 && refreshPage != 1) return;
 
     if (!(await isConnectedToInternet())) {
-      floatingSnackBar("You're offline. Connect to the internet and try again.", waitForPreviousToFinish: true);
+      floatingSnackBar(
+        "You're offline. Connect to the internet and try again.",
+        waitForPreviousToFinish: true,
+      );
       currentlyAiring.state = LoadingState.error;
       recentlyWatched.state = LoadingState.error;
       plannedList.state = LoadingState.error;
-      return refreshPage == 0 ? homeRefreshController.refreshCompleted() : discoverRefreshController.refreshCompleted();
+      return refreshPage == 0
+          ? homeRefreshController.refreshCompleted()
+          : discoverRefreshController.refreshCompleted();
     }
 
     if (refreshPage == 1) {
@@ -447,7 +495,8 @@ class MainNavProvider extends ChangeNotifier {
 
   /// Fetches personalized anime suggestions from the onboarding profile's favorite genres and top animes.
   Future<void> loadCuratedSuggestions() async {
-    final profile = currentOnboardingProfile ?? await OnboardingStore.getProfile();
+    final profile =
+        currentOnboardingProfile ?? await OnboardingStore.getProfile();
     if (profile == null || profile.favoriteGenres.isEmpty) {
       curatedSuggestions.items = [];
       curatedSuggestions.state = LoadingState.loaded;
@@ -465,7 +514,9 @@ class MainNavProvider extends ChangeNotifier {
         sort: AnilistSortType.scoreDesc,
       );
 
-      final filtered = results.where((item) => !topIds.contains(item.id)).toList();
+      final filtered = results
+          .where((item) => !topIds.contains(item.id))
+          .toList();
       final itemsToUse = filtered.isNotEmpty ? filtered : results;
 
       curatedSuggestions.items = itemsToUse

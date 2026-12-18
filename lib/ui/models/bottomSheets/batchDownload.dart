@@ -19,7 +19,8 @@ class BatchDownloadSheetContent extends StatefulWidget {
   const BatchDownloadSheetContent({super.key, required this.provider});
 
   @override
-  State<BatchDownloadSheetContent> createState() => _BatchDownloadSheetContentState();
+  State<BatchDownloadSheetContent> createState() =>
+      _BatchDownloadSheetContentState();
 }
 
 class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
@@ -93,7 +94,9 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
 
     final titles = widget.provider.data.title;
     final defaultTitle = titles['english'] ?? titles['romaji'] ?? "";
-    final showTitle = (currentUserSettings?.nativeTitle ?? false) ? titles['native'] ?? defaultTitle : defaultTitle;
+    final showTitle = (currentUserSettings?.nativeTitle ?? false)
+        ? titles['native'] ?? defaultTitle
+        : defaultTitle;
 
     final sourceIdentifier = widget.provider.selectedSource.identifier;
     final epLinks = List<EpisodeDetails>.from(widget.provider.epLinks);
@@ -143,20 +146,28 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
         );
 
         if (streams.isEmpty) {
-          Logs.downloader.log("[BATCH] No streams found for episode ${index + 1}");
+          Logs.downloader.log(
+            "[BATCH] No streams found for episode ${index + 1}",
+          );
           failedCount++;
           continue;
         }
 
-        final matchingDubStreams = streams.where((s) => s.dub == dubPreference).toList();
-        final candidateStreams = matchingDubStreams.isNotEmpty ? matchingDubStreams : streams;
+        final matchingDubStreams = streams
+            .where((s) => s.dub == dubPreference)
+            .toList();
+        final candidateStreams = matchingDubStreams.isNotEmpty
+            ? matchingDubStreams
+            : streams;
 
         VideoStream? selectedVideoStream;
         QualityStream? selectedQualityStream;
         List<AudioStream> selectedAudioStreams = const [];
         String? resolvedSubtitleUrl;
 
-        final multiQualityStream = candidateStreams.firstWhereOrNull(StreamResolver.isExpandable);
+        final multiQualityStream = candidateStreams.firstWhereOrNull(
+          StreamResolver.isExpandable,
+        );
 
         if (multiQualityStream != null) {
           try {
@@ -165,7 +176,9 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
             if (resolved.videos.isNotEmpty) {
               final targetQuality =
                   resolved.videos.firstWhereOrNull(
-                    (q) => q.quality.toLowerCase().contains(preferredQuality.toLowerCase()),
+                    (q) => q.quality.toLowerCase().contains(
+                      preferredQuality.toLowerCase(),
+                    ),
                   ) ??
                   resolved.videos.first;
 
@@ -175,20 +188,26 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
 
               if (resolved.audios.isNotEmpty) {
                 final chosenAudio =
-                    resolved.audios.firstWhereOrNull((a) => dubPreference ? a.isEnglish : !a.isEnglish) ??
+                    resolved.audios.firstWhereOrNull(
+                      (a) => dubPreference ? a.isEnglish : !a.isEnglish,
+                    ) ??
                     resolved.audios.first;
                 selectedAudioStreams = [chosenAudio];
               }
             }
           } catch (e) {
-            Logs.downloader.log("[BATCH] Stream resolve error for ep ${index + 1}: $e");
+            Logs.downloader.log(
+              "[BATCH] Stream resolve error for ep ${index + 1}: $e",
+            );
           }
         }
 
         if (selectedQualityStream == null) {
           selectedVideoStream =
               candidateStreams.firstWhereOrNull(
-                (s) => s.quality.toLowerCase().contains(preferredQuality.toLowerCase()),
+                (s) => s.quality.toLowerCase().contains(
+                  preferredQuality.toLowerCase(),
+                ),
               ) ??
               candidateStreams.first;
 
@@ -201,7 +220,9 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
 
         final providerSubs = selectedVideoStream?.subtitle;
         final subtitleUrl = includeSubs
-            ? ((providerSubs?.isNotEmpty ?? false) ? providerSubs : resolvedSubtitleUrl)
+            ? ((providerSubs?.isNotEmpty ?? false)
+                  ? providerSubs
+                  : resolvedSubtitleUrl)
             : null;
 
         await DownloadManager().addDownloadTask(
@@ -223,7 +244,9 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
     if (failedCount > 0) {
       floatingSnackBar("Queued $queuedCount episodes. $failedCount failed.");
     } else {
-      floatingSnackBar("Successfully queued $queuedCount episodes for download.");
+      floatingSnackBar(
+        "Successfully queued $queuedCount episodes for download.",
+      );
     }
   }
 
@@ -268,17 +291,27 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
       }
     }
 
-    return completer.future.timeout(const Duration(seconds: 15), onTimeout: () => results);
+    return completer.future.timeout(
+      const Duration(seconds: 15),
+      onTimeout: () => results,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(left: 20, right: 20, top: 8, bottom: MediaQuery.of(context).padding.bottom + 12),
+      padding: EdgeInsets.only(
+        left: 20,
+        right: 20,
+        top: 8,
+        bottom: MediaQuery.of(context).padding.bottom + 12,
+      ),
       width: double.infinity,
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 220),
-        child: _step == 0 ? _buildEpisodeSelectionStep() : _buildPreferencesStep(),
+        child: _step == 0
+            ? _buildEpisodeSelectionStep()
+            : _buildPreferencesStep(),
       ),
     );
   }
@@ -310,7 +343,11 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                 ),
                 Text(
                   "${_selectedIndices.length}/$totalEpisodes episodes selected",
-                  style: TextStyle(color: appTheme.textSubColor, fontFamily: "Rubik", fontSize: 13),
+                  style: TextStyle(
+                    color: appTheme.textSubColor,
+                    fontFamily: "Rubik",
+                    fontSize: 13,
+                  ),
                 ),
               ],
             ),
@@ -323,13 +360,21 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
             children: [
               ActionChip(
                 avatar: Icon(
-                  _selectedIndices.length == totalEpisodes ? Icons.check_box_rounded : Icons.select_all_rounded,
+                  _selectedIndices.length == totalEpisodes
+                      ? Icons.check_box_rounded
+                      : Icons.select_all_rounded,
                   size: 16,
                   color: appTheme.textMainColor,
                 ),
                 label: Text(
-                  _selectedIndices.length == totalEpisodes ? "Clear All" : "Select All",
-                  style: TextStyle(fontFamily: "Rubik", fontSize: 12, color: appTheme.textMainColor),
+                  _selectedIndices.length == totalEpisodes
+                      ? "Clear All"
+                      : "Select All",
+                  style: TextStyle(
+                    fontFamily: "Rubik",
+                    fontSize: 12,
+                    color: appTheme.textMainColor,
+                  ),
                 ),
                 backgroundColor: appTheme.backgroundSubColor,
                 side: BorderSide(color: Colors.transparent),
@@ -337,10 +382,18 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
               ),
               const SizedBox(width: 8),
               ActionChip(
-                avatar: Icon(Icons.remove_red_eye_outlined, size: 16, color: appTheme.textMainColor),
+                avatar: Icon(
+                  Icons.remove_red_eye_outlined,
+                  size: 16,
+                  color: appTheme.textMainColor,
+                ),
                 label: Text(
                   "Unwatched",
-                  style: TextStyle(fontFamily: "Rubik", fontSize: 12, color: appTheme.textMainColor),
+                  style: TextStyle(
+                    fontFamily: "Rubik",
+                    fontSize: 12,
+                    color: appTheme.textMainColor,
+                  ),
                 ),
                 backgroundColor: appTheme.backgroundSubColor,
                 side: BorderSide(color: Colors.transparent),
@@ -348,10 +401,18 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
               ),
               const SizedBox(width: 8),
               ActionChip(
-                avatar: Icon(Icons.swap_horiz_rounded, size: 16, color: appTheme.textMainColor),
+                avatar: Icon(
+                  Icons.swap_horiz_rounded,
+                  size: 16,
+                  color: appTheme.textMainColor,
+                ),
                 label: Text(
                   "Invert",
-                  style: TextStyle(fontFamily: "Rubik", fontSize: 12, color: appTheme.textMainColor),
+                  style: TextStyle(
+                    fontFamily: "Rubik",
+                    fontSize: 12,
+                    color: appTheme.textMainColor,
+                  ),
                 ),
                 backgroundColor: appTheme.backgroundSubColor,
                 side: BorderSide(color: Colors.transparent),
@@ -362,14 +423,19 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
         ),
         const SizedBox(height: 12),
         ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.45),
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.45,
+          ),
           child: totalEpisodes == 0
               ? Container(
                   height: 100,
                   alignment: Alignment.center,
                   child: Text(
                     "No episodes available for download.",
-                    style: TextStyle(fontFamily: "Rubik", color: appTheme.textSubColor),
+                    style: TextStyle(
+                      fontFamily: "Rubik",
+                      color: appTheme.textSubColor,
+                    ),
                   ),
                 )
               : GridView.builder(
@@ -386,7 +452,9 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                     final isWatched = index < watched;
 
                     return Material(
-                      color: selected ? appTheme.accentColor : appTheme.backgroundSubColor,
+                      color: selected
+                          ? appTheme.accentColor
+                          : appTheme.backgroundSubColor,
                       borderRadius: BorderRadius.circular(10),
                       clipBehavior: Clip.antiAlias,
                       child: InkWell(
@@ -409,7 +477,9 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                                 fontFamily: "Rubik",
                                 fontWeight: FontWeight.bold,
                                 fontSize: 15,
-                                color: selected ? appTheme.onAccent : appTheme.textMainColor,
+                                color: selected
+                                    ? appTheme.onAccent
+                                    : appTheme.textMainColor,
                               ),
                             ),
                             if (isWatched)
@@ -420,7 +490,9 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                                   width: 6,
                                   height: 6,
                                   decoration: BoxDecoration(
-                                    color: selected ? appTheme.onAccent.withAlpha(180) : appTheme.textSubColor,
+                                    color: selected
+                                        ? appTheme.onAccent.withAlpha(180)
+                                        : appTheme.textSubColor,
                                     shape: BoxShape.circle,
                                   ),
                                 ),
@@ -437,16 +509,24 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
           width: double.infinity,
           height: 48,
           child: FilledButton.icon(
-            onPressed: _selectedIndices.isEmpty ? null : () => setState(() => _step = 1),
+            onPressed: _selectedIndices.isEmpty
+                ? null
+                : () => setState(() => _step = 1),
             label: Text(
               "Next",
-              style: const TextStyle(fontFamily: "Rubik", fontWeight: FontWeight.bold, fontSize: 16),
+              style: const TextStyle(
+                fontFamily: "Rubik",
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+              ),
             ),
             style: FilledButton.styleFrom(
               backgroundColor: appTheme.accentColor,
               foregroundColor: appTheme.onAccent,
               disabledBackgroundColor: appTheme.backgroundSubColor,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
             ),
           ),
         ),
@@ -471,16 +551,26 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
         ),
         Text(
           "${_selectedIndices.length} episodes will be queued",
-          style: TextStyle(color: appTheme.textSubColor, fontFamily: "Rubik", fontSize: 13),
+          style: TextStyle(
+            color: appTheme.textSubColor,
+            fontFamily: "Rubik",
+            fontSize: 13,
+          ),
         ),
         Container(
           margin: EdgeInsets.only(top: 10, bottom: 10),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(color: appTheme.backgroundSubColor, borderRadius: BorderRadius.circular(10)),
+          decoration: BoxDecoration(
+            color: appTheme.backgroundSubColor,
+            borderRadius: BorderRadius.circular(10),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildPreferenceLabel("Preferred Quality", Icons.high_quality_rounded),
+              _buildPreferenceLabel(
+                "Preferred Quality",
+                Icons.high_quality_rounded,
+              ),
               const SizedBox(height: 6),
               Wrap(
                 spacing: 8,
@@ -493,14 +583,20 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                     label: Text(
                       quality,
                       style: TextStyle(
-                        color: selected ? appTheme.onAccent : appTheme.textMainColor,
+                        color: selected
+                            ? appTheme.onAccent
+                            : appTheme.textMainColor,
                         fontFamily: "Rubik",
                         fontSize: 13,
                       ),
                     ),
                     selectedColor: appTheme.accentColor,
                     backgroundColor: appTheme.backgroundColor,
-                    side: BorderSide(color: selected ? appTheme.accentColor : Colors.transparent),
+                    side: BorderSide(
+                      color: selected
+                          ? appTheme.accentColor
+                          : Colors.transparent,
+                    ),
                     onSelected: (val) {
                       if (val) setState(() => _preferredQuality = quality);
                     },
@@ -520,14 +616,20 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                     label: Text(
                       "Sub (Japanese)",
                       style: TextStyle(
-                        color: !_preferDubs ? appTheme.onAccent : appTheme.textMainColor,
+                        color: !_preferDubs
+                            ? appTheme.onAccent
+                            : appTheme.textMainColor,
                         fontFamily: "Rubik",
                         fontSize: 13,
                       ),
                     ),
                     selectedColor: appTheme.accentColor,
                     backgroundColor: appTheme.backgroundColor,
-                    side: BorderSide(color: !_preferDubs ? appTheme.accentColor : Colors.transparent),
+                    side: BorderSide(
+                      color: !_preferDubs
+                          ? appTheme.accentColor
+                          : Colors.transparent,
+                    ),
                     onSelected: (val) {
                       if (val) setState(() => _preferDubs = false);
                     },
@@ -538,14 +640,20 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                     label: Text(
                       "Dub (English)",
                       style: TextStyle(
-                        color: _preferDubs ? appTheme.onAccent : appTheme.textMainColor,
+                        color: _preferDubs
+                            ? appTheme.onAccent
+                            : appTheme.textMainColor,
                         fontFamily: "Rubik",
                         fontSize: 13,
                       ),
                     ),
                     selectedColor: appTheme.accentColor,
                     backgroundColor: appTheme.backgroundColor,
-                    side: BorderSide(color: _preferDubs ? appTheme.accentColor : Colors.transparent),
+                    side: BorderSide(
+                      color: _preferDubs
+                          ? appTheme.accentColor
+                          : Colors.transparent,
+                    ),
                     onSelected: (val) {
                       if (val) setState(() => _preferDubs = true);
                     },
@@ -565,7 +673,9 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                     label: Text(
                       "Include Subtitles",
                       style: TextStyle(
-                        color: _includeSubtitles ? appTheme.onAccent : appTheme.textMainColor,
+                        color: _includeSubtitles
+                            ? appTheme.onAccent
+                            : appTheme.textMainColor,
                         fontFamily: "Rubik",
                         fontSize: 13,
                       ),
@@ -573,7 +683,9 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                     selectedColor: appTheme.accentColor,
                     backgroundColor: appTheme.backgroundColor,
                     side: BorderSide(
-                      color: _includeSubtitles ? appTheme.accentColor : Colors.transparent,
+                      color: _includeSubtitles
+                          ? appTheme.accentColor
+                          : Colors.transparent,
                     ),
                     onSelected: (val) {
                       if (val) setState(() => _includeSubtitles = true);
@@ -585,7 +697,9 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                     label: Text(
                       "No Subtitles",
                       style: TextStyle(
-                        color: !_includeSubtitles ? appTheme.onAccent : appTheme.textMainColor,
+                        color: !_includeSubtitles
+                            ? appTheme.onAccent
+                            : appTheme.textMainColor,
                         fontFamily: "Rubik",
                         fontSize: 13,
                       ),
@@ -593,7 +707,9 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                     selectedColor: appTheme.accentColor,
                     backgroundColor: appTheme.backgroundColor,
                     side: BorderSide(
-                      color: !_includeSubtitles ? appTheme.accentColor : Colors.transparent,
+                      color: !_includeSubtitles
+                          ? appTheme.accentColor
+                          : Colors.transparent,
                     ),
                     onSelected: (val) {
                       if (val) setState(() => _includeSubtitles = false);
@@ -606,15 +722,26 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
         ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(color: appTheme.backgroundSubColor, borderRadius: BorderRadius.circular(10)),
+          decoration: BoxDecoration(
+            color: appTheme.backgroundSubColor,
+            borderRadius: BorderRadius.circular(10),
+          ),
           child: Row(
             children: [
-              Icon(Icons.info_outline_rounded, size: 18, color: appTheme.textSubColor),
+              Icon(
+                Icons.info_outline_rounded,
+                size: 18,
+                color: appTheme.textSubColor,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   "The closest match for your preferred quality and audio will be downloaded.",
-                  style: TextStyle(fontFamily: "Rubik", fontSize: 12, color: appTheme.textSubColor),
+                  style: TextStyle(
+                    fontFamily: "Rubik",
+                    fontSize: 12,
+                    color: appTheme.textSubColor,
+                  ),
                 ),
               ),
             ],
@@ -628,11 +755,17 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
               style: OutlinedButton.styleFrom(
                 side: BorderSide(color: appTheme.textSubColor.withAlpha(100)),
                 fixedSize: const Size.fromHeight(48),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               child: Text(
                 "Back",
-                style: TextStyle(color: appTheme.textMainColor, fontFamily: "Rubik", fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  color: appTheme.textMainColor,
+                  fontFamily: "Rubik",
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
             const SizedBox(width: 10),
@@ -642,13 +775,19 @@ class _BatchDownloadSheetContentState extends State<BatchDownloadSheetContent> {
                 icon: const Icon(Icons.download_rounded, size: 20),
                 label: Text(
                   "Download (${_selectedIndices.length})",
-                  style: const TextStyle(fontFamily: "Rubik", fontWeight: FontWeight.bold, fontSize: 16),
+                  style: const TextStyle(
+                    fontFamily: "Rubik",
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
                 ),
                 style: FilledButton.styleFrom(
                   backgroundColor: appTheme.accentColor,
                   foregroundColor: appTheme.onAccent,
                   fixedSize: const Size.fromHeight(48),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
               ),
             ),

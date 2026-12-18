@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
 import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +24,11 @@ abstract class VideoController {
   Future<void> pause();
 
   // initiate a source
-  Future<void> initiateVideo(String url, {Map<String, String>? headers = null, bool offline = false});
+  Future<void> initiateVideo(
+    String url, {
+    Map<String, String>? headers = null,
+    bool offline = false,
+  });
 
   /// Retuns the Widget of the player
   Widget getWidget();

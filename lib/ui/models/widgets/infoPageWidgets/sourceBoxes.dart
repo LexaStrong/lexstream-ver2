@@ -7,10 +7,7 @@ import 'package:flutter/material.dart';
 
 class SourceSideWidget extends StatelessWidget {
   final InfoProvider provider;
-  const SourceSideWidget({
-    super.key,
-    required this.provider,
-  });
+  const SourceSideWidget({super.key, required this.provider});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +16,8 @@ class SourceSideWidget extends StatelessWidget {
     Color statusColor;
 
     if (provider.foundName != null) {
-      bool isMatched = (provider.foundName == provider.data.title['english']) ||
+      bool isMatched =
+          (provider.foundName == provider.data.title['english']) ||
           (provider.foundName == provider.data.title['romaji']);
 
       sourceMatchString = "Matching title ${isMatched ? "found" : "not found"}";
@@ -33,9 +31,7 @@ class SourceSideWidget extends StatelessWidget {
     final size = MediaQuery.of(context).size;
 
     return Container(
-      margin: EdgeInsets.only(
-        left: 60,
-      ),
+      margin: EdgeInsets.only(left: 60),
       constraints: BoxConstraints(maxWidth: 400),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
@@ -135,7 +131,8 @@ class SourceSideWidget extends StatelessWidget {
                                     provider.getEpisodes();
                                   }
                                 },
-                                dropdownColor: appTheme.backgroundSubColor.withAlpha(242),
+                                dropdownColor: appTheme.backgroundSubColor
+                                    .withAlpha(242),
                                 borderRadius: BorderRadius.circular(14),
                                 style: TextStyle(
                                   color: appTheme.textMainColor,
@@ -145,26 +142,31 @@ class SourceSideWidget extends StatelessWidget {
                                 ),
                                 padding: EdgeInsets.symmetric(horizontal: 16),
                                 items: SourceManager.instance.sources
-                                    .map((source) => DropdownMenuItem(
-                                          value: source,
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(vertical: 8.0),
-                                            child: Row(
-                                              children: [
-                                                Container(
-                                                  width: 6,
-                                                  height: 6,
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    color: appTheme.accentColor.withAlpha(153),
-                                                  ),
-                                                ),
-                                                SizedBox(width: 10),
-                                                Text(source.name),
-                                              ],
-                                            ),
+                                    .map(
+                                      (source) => DropdownMenuItem(
+                                        value: source,
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 8.0,
                                           ),
-                                        ))
+                                          child: Row(
+                                            children: [
+                                              Container(
+                                                width: 6,
+                                                height: 6,
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: appTheme.accentColor
+                                                      .withAlpha(153),
+                                                ),
+                                              ),
+                                              SizedBox(width: 10),
+                                              Text(source.name),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    )
                                     .toList(),
                               ),
                             ),
@@ -183,10 +185,12 @@ class SourceSideWidget extends StatelessWidget {
                       border: Border.all(
                         color: provider.foundName == null
                             ? appTheme.textMainColor.withAlpha(30)
-                            : (provider.foundName == provider.data.title['english'] ||
-                                    provider.foundName == provider.data.title['romaji'])
-                                ? Colors.green.withAlpha(50)
-                                : Colors.orange.withAlpha(50),
+                            : (provider.foundName ==
+                                      provider.data.title['english'] ||
+                                  provider.foundName ==
+                                      provider.data.title['romaji'])
+                            ? Colors.green.withAlpha(50)
+                            : Colors.orange.withAlpha(50),
                         width: 1,
                       ),
                     ),
@@ -214,7 +218,9 @@ class SourceSideWidget extends StatelessWidget {
                                   Text(
                                     "Source Status",
                                     style: TextStyle(
-                                      color: appTheme.textMainColor.withAlpha(150),
+                                      color: appTheme.textMainColor.withAlpha(
+                                        150,
+                                      ),
                                       fontFamily: "Poppins",
                                       fontSize: 13,
                                       fontWeight: FontWeight.w500,
@@ -224,7 +230,9 @@ class SourceSideWidget extends StatelessWidget {
                                   Text(
                                     sourceMatchString,
                                     style: TextStyle(
-                                      color: appTheme.textMainColor.withAlpha(230),
+                                      color: appTheme.textMainColor.withAlpha(
+                                        230,
+                                      ),
                                       fontFamily: "Poppins",
                                       fontSize: 15,
                                       fontWeight: FontWeight.w600,
@@ -243,7 +251,10 @@ class SourceSideWidget extends StatelessWidget {
                           width: double.infinity,
                           child: ElevatedButton.icon(
                             onPressed: () {
-                              final title = provider.data.title['english'] ?? provider.data.title['romaji'] ?? "no bs";
+                              final title =
+                                  provider.data.title['english'] ??
+                                  provider.data.title['romaji'] ??
+                                  "no bs";
                               showDialog(
                                 context: context,
                                 useRootNavigator: false,
@@ -259,7 +270,8 @@ class SourceSideWidget extends StatelessWidget {
                                       height: size.height / 2,
                                       child: ManualSearchSheet(
                                         searchString: title,
-                                        source: provider.selectedSource.identifier,
+                                        source:
+                                            provider.selectedSource.identifier,
                                         anilistId: provider.id.toString(),
                                       ),
                                     ),
@@ -269,16 +281,17 @@ class SourceSideWidget extends StatelessWidget {
                                 if (result == null) return;
                                 provider.epSearcherror = false;
                                 provider.foundName = null;
-                                final links = await SourceManager.instance.getAnimeEpisodes(provider.selectedSource.identifier, result['alias']);
+                                final links = await SourceManager.instance
+                                    .getAnimeEpisodes(
+                                      provider.selectedSource.identifier,
+                                      result['alias'],
+                                    );
 
                                 provider.paginate(links);
                                 provider.foundName = result['name'];
                               });
                             },
-                            icon: Icon(
-                              Icons.search_rounded,
-                              size: 18,
-                            ),
+                            icon: Icon(Icons.search_rounded, size: 18),
                             label: Text(
                               "Manual Search",
                               style: TextStyle(
@@ -317,7 +330,9 @@ class SourceSideWidget extends StatelessWidget {
                                   child: Text(
                                     "Use manual search if automatic matching fails",
                                     style: TextStyle(
-                                      color: appTheme.textMainColor.withAlpha(130),
+                                      color: appTheme.textMainColor.withAlpha(
+                                        130,
+                                      ),
                                       fontFamily: "Poppins",
                                       fontSize: 12,
                                       fontStyle: FontStyle.italic,
@@ -342,10 +357,7 @@ class SourceSideWidget extends StatelessWidget {
 
 class SourceBodyWidget extends StatelessWidget {
   final InfoProvider provider;
-  const SourceBodyWidget({
-    super.key,
-    required this.provider,
-  });
+  const SourceBodyWidget({super.key, required this.provider});
 
   @override
   Widget build(BuildContext context) {
@@ -355,7 +367,8 @@ class SourceBodyWidget extends StatelessWidget {
     Color statusColor;
 
     if (provider.foundName != null) {
-      bool isMatched = (provider.foundName == provider.data.title['english']) ||
+      bool isMatched =
+          (provider.foundName == provider.data.title['english']) ||
           (provider.foundName == provider.data.title['romaji']);
 
       sourceMatchString = "Matching title ${isMatched ? "found" : "not found"}";
@@ -467,7 +480,10 @@ class SourceBodyWidget extends StatelessWidget {
                               ),
                             ),
                             Container(
-                              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
                                 color: statusColor.withAlpha(51),
                                 borderRadius: BorderRadius.circular(12),
@@ -482,10 +498,16 @@ class SourceBodyWidget extends StatelessWidget {
                                   SizedBox(width: 4),
                                   Text(
                                     provider.foundName != null
-                                        ? (provider.foundName == provider.data.title['english'] ||
-                                                provider.foundName == provider.data.title['romaji']
-                                            ? "Matched"
-                                            : "Not Matched")
+                                        ? (provider.foundName ==
+                                                      provider
+                                                          .data
+                                                          .title['english'] ||
+                                                  provider.foundName ==
+                                                      provider
+                                                          .data
+                                                          .title['romaji']
+                                              ? "Matched"
+                                              : "Not Matched")
                                         : "Searching",
                                     style: TextStyle(
                                       color: statusColor,
@@ -534,7 +556,8 @@ class SourceBodyWidget extends StatelessWidget {
                                   provider.getEpisodes();
                                 }
                               },
-                              dropdownColor: appTheme.backgroundSubColor.withAlpha(242),
+                              dropdownColor: appTheme.backgroundSubColor
+                                  .withAlpha(242),
                               borderRadius: BorderRadius.circular(14),
                               style: TextStyle(
                                 color: appTheme.textMainColor,
@@ -542,28 +565,36 @@ class SourceBodyWidget extends StatelessWidget {
                                 fontSize: 15,
                                 fontWeight: FontWeight.w500,
                               ),
-                              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
                               items: SourceManager.instance.sources
-                                  .map((source) => DropdownMenuItem(
-                                        value: source,
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(vertical: 6.0),
-                                          child: Row(
-                                            children: [
-                                              Container(
-                                                width: 6,
-                                                height: 6,
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: appTheme.accentColor.withAlpha(153),
-                                                ),
-                                              ),
-                                              SizedBox(width: 10),
-                                              Text(source.name),
-                                            ],
-                                          ),
+                                  .map(
+                                    (source) => DropdownMenuItem(
+                                      value: source,
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 6.0,
                                         ),
-                                      ))
+                                        child: Row(
+                                          children: [
+                                            Container(
+                                              width: 6,
+                                              height: 6,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: appTheme.accentColor
+                                                    .withAlpha(153),
+                                              ),
+                                            ),
+                                            SizedBox(width: 10),
+                                            Text(source.name),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  )
                                   .toList(),
                             ),
                           ),
@@ -576,7 +607,10 @@ class SourceBodyWidget extends StatelessWidget {
                     width: double.infinity,
                     child: ElevatedButton.icon(
                       onPressed: () {
-                        final title = provider.data.title['english'] ?? provider.data.title['romaji'] ?? "no bs";
+                        final title =
+                            provider.data.title['english'] ??
+                            provider.data.title['romaji'] ??
+                            "no bs";
                         showDialog(
                           context: context,
                           useRootNavigator: false,
@@ -602,16 +636,17 @@ class SourceBodyWidget extends StatelessWidget {
                           if (result == null) return;
                           provider.epSearcherror = false;
                           provider.foundName = null;
-                          final links = await SourceManager.instance.getAnimeEpisodes(provider.selectedSource.identifier, result['alias']);
+                          final links = await SourceManager.instance
+                              .getAnimeEpisodes(
+                                provider.selectedSource.identifier,
+                                result['alias'],
+                              );
 
                           provider.paginate(links);
                           provider.foundName = result['name'];
                         });
                       },
-                      icon: Icon(
-                        Icons.search_rounded,
-                        size: 18,
-                      ),
+                      icon: Icon(Icons.search_rounded, size: 18),
                       label: Text(
                         "Manual Search",
                         style: TextStyle(

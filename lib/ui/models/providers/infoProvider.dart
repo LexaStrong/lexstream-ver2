@@ -105,7 +105,10 @@ class InfoProvider extends ChangeNotifier {
     _selectedSource = val;
     if (aspProvider != val.identifier) {
       aspProvider = val.identifier;
-      saveAnimeSpecificPreference(id.toString(), AnimeSpecificPreference(preferredProvider: val.identifier));
+      saveAnimeSpecificPreference(
+        id.toString(),
+        AnimeSpecificPreference(preferredProvider: val.identifier),
+      );
     }
     notifyListeners();
   }
@@ -122,7 +125,9 @@ class InfoProvider extends ChangeNotifier {
   set viewMode(int newIndex) {
     _viewMode = newIndex;
     UserPreferences.saveUserPreferences(
-      UserPreferencesModel(episodesViewMode: UserPreferencesModel.getViewModeEnum(newIndex)),
+      UserPreferencesModel(
+        episodesViewMode: UserPreferencesModel.getViewModeEnum(newIndex),
+      ),
     );
     notifyListeners();
   }
@@ -176,7 +181,12 @@ class InfoProvider extends ChangeNotifier {
     // Set up sources.
     final sources = sourceManager.sources;
     final matchedSource = sources
-        .where((e) => e.identifier == (asp?.preferredProvider ?? currentUserSettings?.preferredProvider))
+        .where(
+          (e) =>
+              e.identifier ==
+              (asp?.preferredProvider ??
+                  currentUserSettings?.preferredProvider),
+        )
         .firstOrNull; // pick provider from last selected provider or default one
     selectedSource = matchedSource != null
         ? matchedSource
@@ -196,7 +206,9 @@ class InfoProvider extends ChangeNotifier {
   /// Fetch preferences
   Future<void> loadPreferences() async {
     final preferences = await UserPreferences.getUserPreferences();
-    _viewMode = UserPreferencesModel.getViewModeIndex(preferences.episodesViewMode ?? EpisodeViewModes.tile);
+    _viewMode = UserPreferencesModel.getViewModeIndex(
+      preferences.episodesViewMode ?? EpisodeViewModes.tile,
+    );
     _preferDubs = preferences.preferDubs ?? false;
 
     //load TV stuff
@@ -212,7 +224,10 @@ class InfoProvider extends ChangeNotifier {
     _previouslyUsedServerQuality = quality;
     await saveAnimeSpecificPreference(
       id.toString(),
-      AnimeSpecificPreference(previouslyUsedServer: server, previouslyUsedServerQuality: quality),
+      AnimeSpecificPreference(
+        previouslyUsedServer: server,
+        previouslyUsedServerQuality: quality,
+      ),
     );
     notifyListeners();
   }
@@ -223,7 +238,7 @@ class InfoProvider extends ChangeNotifier {
 
       final (watched, status) = await getAnimeWatchProgress(id);
       if (_disposed) return;
-      
+
       _watched = watched;
       _started = watched > 0;
       _mediaListStatus = status;
@@ -237,15 +252,20 @@ class InfoProvider extends ChangeNotifier {
       //   }
       // }
 
-      final supposedPageIndex = watched ~/ 25; //index increases when the episodes are >24
+      final supposedPageIndex =
+          watched ~/ 25; //index increases when the episodes are >24
 
       _currentPageIndex = visibleEpList.isEmpty
           ? 0
-          : (supposedPageIndex >= visibleEpList.length ? visibleEpList.length - 1 : supposedPageIndex);
+          : (supposedPageIndex >= visibleEpList.length
+                ? visibleEpList.length - 1
+                : supposedPageIndex);
 
       if (refreshLastWatchDuration) {
         try {
-          _lastWatchedDurationMap = (await getAnimeSpecificPreference(id.toString()))?.lastWatchDuration;
+          _lastWatchedDurationMap = (await getAnimeSpecificPreference(
+            id.toString(),
+          ))?.lastWatchDuration;
         } catch (err) {
           Logs.app.log("failed to update last watch duration");
         }
@@ -253,7 +273,10 @@ class InfoProvider extends ChangeNotifier {
     } catch (err) {
       Logs.app.log("[WATCH PROGRESS] $err");
       if (currentUserSettings?.showErrors ?? false) {
-        floatingSnackBar("Couldn't fetch watch progress: $err", waitForPreviousToFinish: true);
+        floatingSnackBar(
+          "Couldn't fetch watch progress: $err",
+          waitForPreviousToFinish: true,
+        );
       }
     }
 
@@ -279,14 +302,21 @@ class InfoProvider extends ChangeNotifier {
       // Resolve Simkl ID asynchronously
       final anilistId = currentUserSettings?.database == Databases.anilist
           ? id
-          : _altDatabases.where((d) => d.database == Databases.anilist).firstOrNull?.id;
+          : _altDatabases
+                .where((d) => d.database == Databases.anilist)
+                .firstOrNull
+                ?.id;
       final malId = currentUserSettings?.database == Databases.mal
           ? id
-          : _altDatabases.where((d) => d.database == Databases.mal).firstOrNull?.id;
+          : _altDatabases
+                .where((d) => d.database == Databases.mal)
+                .firstOrNull
+                ?.id;
       _resolveSimklId(anilistId: anilistId, malId: malId);
     } catch (err) {
       Logs.app.log(err.toString());
-      if (currentUserSettings?.showErrors ?? false) floatingSnackBar(err.toString());
+      if (currentUserSettings?.showErrors ?? false)
+        floatingSnackBar(err.toString());
       _infoLoadError = true;
       notifyListeners();
     }
@@ -296,7 +326,10 @@ class InfoProvider extends ChangeNotifier {
     try {
       if (_altDatabases.any((db) => db.database == Databases.simkl)) return;
 
-      final simklId = await Simkl().getIdFromRedirect(anilistId: anilistId, malId: malId);
+      final simklId = await Simkl().getIdFromRedirect(
+        anilistId: anilistId,
+        malId: malId,
+      );
       if (simklId != null) {
         final s = _altDatabases.toSet();
         s.add(AlternateDatabaseId(database: Databases.simkl, id: simklId));
@@ -336,14 +369,19 @@ class InfoProvider extends ChangeNotifier {
       _visibleEpList.add([]);
       _currentPageIndex = 0;
     } else {
-      _currentPageIndex = watchedProgressIndex != null ? (watchedProgressIndex ~/ 24) : 0;
+      _currentPageIndex = watchedProgressIndex != null
+          ? (watchedProgressIndex ~/ 24)
+          : 0;
     }
 
     // _currentPageIndex = _currentPageIndex >= _visibleEpList.length ? _visibleEpList.length-1 : _currentPageIndex;
   }
 
   Future<void> _search(String query) async {
-    final sr = await sourceManager.searchInSource(selectedSource.identifier, query);
+    final sr = await sourceManager.searchInSource(
+      selectedSource.identifier,
+      query,
+    );
     if (sr.isEmpty) {
       _foundName = null;
       notifyListeners();
@@ -351,9 +389,14 @@ class InfoProvider extends ChangeNotifier {
     }
 
     //to find a exact match
-    List<Map<String, String?>> match = sr.where((e) => e['name'] == query).toList();
+    List<Map<String, String?>> match = sr
+        .where((e) => e['name'] == query)
+        .toList();
     if (match.isEmpty) match = sr;
-    final links = await sourceManager.getAnimeEpisodes(selectedSource.identifier, match[0]['alias']!);
+    final links = await sourceManager.getAnimeEpisodes(
+      selectedSource.identifier,
+      match[0]['alias']!,
+    );
     paginate(links);
     _foundName = match[0]['name'];
     notifyListeners();
@@ -377,7 +420,10 @@ class InfoProvider extends ChangeNotifier {
       final didUseManualQuery = _manualSearchQuery != null;
 
       final romajiTitle = data.title['romaji'];
-      if (hasEnglishTitle && !didUseManualQuery && romajiTitle != null && romajiTitle != data.title['english']) {
+      if (hasEnglishTitle &&
+          !didUseManualQuery &&
+          romajiTitle != null &&
+          romajiTitle != data.title['english']) {
         // try once more with romaji title if english title failed and romaji is different
         try {
           await _search(romajiTitle);

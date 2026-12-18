@@ -1,6 +1,6 @@
 import 'package:lexstream/core/commons/platform_info.dart';
+
 import 'dart:async';
-import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/data/preferences.dart';
@@ -73,15 +73,19 @@ class _SearchState extends State<Search> {
           padding: pagePadding(context).copyWith(left: 0),
           child: Column(
             children: [
-              buildHeader("Search", context, afterNavigation: () => setState(() {})),
+              buildHeader(
+                "Search",
+                context,
+                afterNavigation: () => setState(() {}),
+              ),
               Container(
-                padding: EdgeInsets.only(top: 15, left: 25, right: 25, bottom: 10),
-                child: Column(
-                  children: [
-                    _searchBar(),
-                    _searchOptions(),
-                  ],
+                padding: EdgeInsets.only(
+                  top: 15,
+                  left: 25,
+                  right: 25,
+                  bottom: 10,
                 ),
+                child: Column(children: [_searchBar(), _searchOptions()]),
               ),
               Expanded(
                 child: _searching
@@ -96,12 +100,13 @@ class _SearchState extends State<Search> {
                             child: Text(
                               "searching...",
                               style: TextStyle(
-                                  color: appTheme.accentColor,
-                                  fontFamily: "NotoSans",
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16),
+                                color: appTheme.accentColor,
+                                fontFamily: "NotoSans",
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                              ),
                             ),
-                          )
+                          ),
                         ],
                       )
                     : _searchResults(),
@@ -114,9 +119,7 @@ class _SearchState extends State<Search> {
   }
 
   SizedBox footSpace() {
-    return SizedBox(
-      height: MediaQuery.of(context).padding.bottom + 60,
-    );
+    return SizedBox(height: MediaQuery.of(context).padding.bottom + 60);
   }
 
   Container _searchOptions() {
@@ -145,7 +148,9 @@ class _SearchState extends State<Search> {
             value: verticalCards,
             onChanged: (val) => setState(() {
               verticalCards = val!;
-              UserPreferences.saveUserPreferences(UserPreferencesModel(searchPageListMode: val));
+              UserPreferences.saveUserPreferences(
+                UserPreferencesModel(searchPageListMode: val),
+              );
             }),
             activeColor: appTheme.accentColor,
             checkColor: Colors.black,
@@ -174,17 +179,18 @@ class _SearchState extends State<Search> {
             GridView.builder(
               padding: EdgeInsets.zero,
               gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: verticalCards ? 450 : 180,
-                  mainAxisExtent: verticalCards
-                      ? 150
-                      : PlatformInfo.isMobileLayout(context)
-                          ? 220
-                          : 265,
-                  crossAxisSpacing: verticalCards ? 10 : 0,
-                  // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
-                  // childAspectRatio: 1 / 1.88,
-                  // childAspectRatio: 120 / 220, //set as width and height of each child container
-                  mainAxisSpacing: 15),
+                maxCrossAxisExtent: verticalCards ? 450 : 180,
+                mainAxisExtent: verticalCards
+                    ? 150
+                    : PlatformInfo.isMobileLayout(context)
+                    ? 220
+                    : 265,
+                crossAxisSpacing: verticalCards ? 10 : 0,
+                // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
+                // childAspectRatio: 1 / 1.88,
+                // childAspectRatio: 120 / 220, //set as width and height of each child container
+                mainAxisSpacing: 15,
+              ),
               shrinkWrap: true,
               physics: NeverScrollableScrollPhysics(),
               itemCount: exactMatch ? exactMatches.length : results.length,
@@ -192,7 +198,8 @@ class _SearchState extends State<Search> {
                 if (verticalCards) {
                   final it = results[index];
                   final image = it.cover;
-                  final String title = it.title['english'] ?? it.title['romaji'] ?? '';
+                  final String title =
+                      it.title['english'] ?? it.title['romaji'] ?? '';
                   final id = it.id;
                   return AnimeCardExtended(
                     id: id,
@@ -206,11 +213,18 @@ class _SearchState extends State<Search> {
                 } else {
                   final it = exactMatch ? exactMatches[index] : results[index];
                   final image = it.cover;
-                  final String title = it.title['english'] ?? it.title['romaji'] ?? '';
+                  final String title =
+                      it.title['english'] ?? it.title['romaji'] ?? '';
                   final id = it.id;
                   return Container(
-                    child: Cards.animeCard(id, nativeTitle ? it.title['native'] ?? title : title, image,
-                        rating: it.rating, isAnime: true, isMobile: PlatformInfo.isMobileLayout(context)),
+                    child: Cards.animeCard(
+                      id,
+                      nativeTitle ? it.title['native'] ?? title : title,
+                      image,
+                      rating: it.rating,
+                      isAnime: true,
+                      isMobile: PlatformInfo.isMobileLayout(context),
+                    ),
                   );
                 }
               },
@@ -251,8 +265,12 @@ class _SearchState extends State<Search> {
       cursorColor: appTheme.accentColor,
       decoration: InputDecoration(
         labelText: "search",
-        labelStyle:
-            TextStyle(color: appTheme.textMainColor, fontFamily: "Rubik", fontWeight: FontWeight.bold, fontSize: 17),
+        labelStyle: TextStyle(
+          color: appTheme.textMainColor,
+          fontFamily: "Rubik",
+          fontWeight: FontWeight.bold,
+          fontSize: 17,
+        ),
         suffixIcon: Padding(
           padding: EdgeInsets.only(right: 10),
           child: Image.asset(
@@ -270,8 +288,16 @@ class _SearchState extends State<Search> {
           borderSide: BorderSide(color: appTheme.accentColor),
         ),
         hintText: "Search...",
-        hintStyle: TextStyle(fontFamily: "Poppins", color: Color.fromARGB(255, 168, 168, 168)),
-        contentPadding: EdgeInsets.only(left: 20, right: 20, top: 15, bottom: 15),
+        hintStyle: TextStyle(
+          fontFamily: "Poppins",
+          color: Color.fromARGB(255, 168, 168, 168),
+        ),
+        contentPadding: EdgeInsets.only(
+          left: 20,
+          right: 20,
+          top: 15,
+          bottom: 15,
+        ),
       ),
       style: TextStyle(color: appTheme.textMainColor, fontFamily: "Poppins"),
     );

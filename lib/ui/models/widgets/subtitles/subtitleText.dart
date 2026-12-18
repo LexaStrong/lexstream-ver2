@@ -44,7 +44,11 @@ class SubtitleText extends StatelessWidget {
             style: style.copyWith(
               shadows: enableShadows
                   ? [
-                      Shadow(color: Colors.black, blurRadius: 3.5, offset: Offset(1, 1)),
+                      Shadow(
+                        color: Colors.black,
+                        blurRadius: 3.5,
+                        offset: Offset(1, 1),
+                      ),
                     ]
                   : null,
             ),

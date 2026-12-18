@@ -9,7 +9,11 @@ import 'package:flutter/material.dart';
 class InfoPageEpisodeGrid extends StatelessWidget {
   final Size size;
   final InfoProvider provider;
-  const InfoPageEpisodeGrid({super.key, required this.provider, required this.size});
+  const InfoPageEpisodeGrid({
+    super.key,
+    required this.provider,
+    required this.size,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,10 +30,14 @@ class InfoPageEpisodeGrid extends StatelessWidget {
       itemBuilder: (context, index) {
         final ValueNotifier<bool> hovered = ValueNotifier<bool>(false);
         return Container(
-          decoration: BoxDecoration(color: appTheme.backgroundColor, borderRadius: BorderRadius.circular(15)),
+          decoration: BoxDecoration(
+            color: appTheme.backgroundColor,
+            borderRadius: BorderRadius.circular(15),
+          ),
           child: GestureDetector(
             onTap: () {
-              provider.selectedEpisodeToLoadStreams = index + (provider.currentPageIndex * 24);
+              provider.selectedEpisodeToLoadStreams =
+                  index + (provider.currentPageIndex * 24);
               showDialog(
                 context: context,
                 useRootNavigator: false,
@@ -56,8 +64,16 @@ class InfoPageEpisodeGrid extends StatelessWidget {
                 valueListenable: hovered,
                 builder: (context, value, child) {
                   // Subject to change
-                  final desktopWidgets = [_episodeTileDesktop, _episodeGridTileDesktop, _episodeCompactTileDesktop];
-                  return desktopWidgets[provider.viewMode](hovered, index, context);
+                  final desktopWidgets = [
+                    _episodeTileDesktop,
+                    _episodeGridTileDesktop,
+                    _episodeCompactTileDesktop,
+                  ];
+                  return desktopWidgets[provider.viewMode](
+                    hovered,
+                    index,
+                    context,
+                  );
                 },
               ),
             ),
@@ -67,8 +83,14 @@ class InfoPageEpisodeGrid extends StatelessWidget {
     );
   }
 
-  Widget _episodeCompactTileDesktop(ValueNotifier<bool> hovered, int index, BuildContext context) {
-    final episodeNumber = provider.visibleEpList[provider.currentPageIndex][index]['realIndex'] + 1;
+  Widget _episodeCompactTileDesktop(
+    ValueNotifier<bool> hovered,
+    int index,
+    BuildContext context,
+  ) {
+    final episodeNumber =
+        provider.visibleEpList[provider.currentPageIndex][index]['realIndex'] +
+        1;
 
     return ContextMenu(
       menuItems: [
@@ -76,7 +98,8 @@ class InfoPageEpisodeGrid extends StatelessWidget {
           icon: Icons.play_arrow_rounded,
           label: "Watch",
           onClick: () {
-            provider.selectedEpisodeToLoadStreams = index + (provider.currentPageIndex * 24);
+            provider.selectedEpisodeToLoadStreams =
+                index + (provider.currentPageIndex * 24);
             showDialog(
               context: context,
               useRootNavigator: false,
@@ -109,19 +132,31 @@ class InfoPageEpisodeGrid extends StatelessWidget {
         padding: EdgeInsets.all(8),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: hovered.value ? appTheme.backgroundColor : appTheme.backgroundSubColor,
+          color: hovered.value
+              ? appTheme.backgroundColor
+              : appTheme.backgroundSubColor,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
           "$episodeNumber",
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: appTheme.textMainColor),
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: appTheme.textMainColor,
+          ),
         ),
       ),
     );
   }
 
-  Widget _episodeGridTileDesktop(ValueNotifier<bool> hovered, int index, BuildContext context) {
-    final episodeNumber = provider.visibleEpList[provider.currentPageIndex][index]['realIndex'] + 1;
+  Widget _episodeGridTileDesktop(
+    ValueNotifier<bool> hovered,
+    int index,
+    BuildContext context,
+  ) {
+    final episodeNumber =
+        provider.visibleEpList[provider.currentPageIndex][index]['realIndex'] +
+        1;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
@@ -147,7 +182,11 @@ class InfoPageEpisodeGrid extends StatelessWidget {
               AnimatedOpacity(
                 duration: Duration(milliseconds: 100),
                 opacity: hovered.value ? 1 : 0,
-                child: Icon(Icons.play_circle_fill_rounded, size: 35, color: appTheme.textMainColor),
+                child: Icon(
+                  Icons.play_circle_fill_rounded,
+                  size: 35,
+                  color: appTheme.textMainColor,
+                ),
               ),
             ],
           ),
@@ -158,7 +197,11 @@ class InfoPageEpisodeGrid extends StatelessWidget {
               children: [
                 Text(
                   "EP $episodeNumber",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: appTheme.textMainColor),
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: appTheme.textMainColor,
+                  ),
                 ),
                 if (provider.selectedSource.supportDownloads)
                   IconButton(
@@ -167,8 +210,14 @@ class InfoPageEpisodeGrid extends StatelessWidget {
                     },
                     icon: Icon(Icons.download_rounded, color: Colors.white),
                     style: ButtonStyle(
-                      backgroundColor: WidgetStatePropertyAll(Colors.black.withAlpha(180)),
-                      shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+                      backgroundColor: WidgetStatePropertyAll(
+                        Colors.black.withAlpha(180),
+                      ),
+                      shape: WidgetStatePropertyAll(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
                     ),
                   ),
               ],
@@ -179,11 +228,18 @@ class InfoPageEpisodeGrid extends StatelessWidget {
     );
   }
 
-  Widget _episodeTileDesktop(ValueNotifier<bool> hovered, int index, BuildContext context) {
-    final episode = provider.visibleEpList[provider.currentPageIndex][index]['epLink'] as EpisodeDetails;
+  Widget _episodeTileDesktop(
+    ValueNotifier<bool> hovered,
+    int index,
+    BuildContext context,
+  ) {
+    final episode =
+        provider.visibleEpList[provider.currentPageIndex][index]['epLink']
+            as EpisodeDetails;
     final episodeNumber = episode.episodeNumber;
     final thumbnail = episode.thumbnail ?? provider.data.cover;
-    final title = episode.episodeTitle != null && episode.episodeTitle!.isNotEmpty
+    final title =
+        episode.episodeTitle != null && episode.episodeTitle!.isNotEmpty
         ? "$episodeNumber: ${episode.episodeTitle}"
         : 'Episode $episodeNumber';
     final isFiller = episode.isFiller ?? false;
@@ -240,45 +296,71 @@ class InfoPageEpisodeGrid extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Colors.white),
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
                 if (isFiller)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: Text('Filler', style: TextStyle(fontSize: 12, color: appTheme.accentColor)),
+                    child: Text(
+                      'Filler',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: appTheme.accentColor,
+                      ),
+                    ),
                   ),
               ],
             ),
           ),
           if (provider.selectedSource.supportDownloads)
-          Positioned(
-            bottom: 10,
-            right: 10,
-            child: IconButton(
-              onPressed: () {
-                _showDownloadDialog(context, provider, index);
-              },
-              icon: Icon(Icons.download_rounded, color: Colors.white),
-              style: ButtonStyle(
-                backgroundColor: WidgetStatePropertyAll(Colors.black.withAlpha(150)),
-                shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+            Positioned(
+              bottom: 10,
+              right: 10,
+              child: IconButton(
+                onPressed: () {
+                  _showDownloadDialog(context, provider, index);
+                },
+                icon: Icon(Icons.download_rounded, color: Colors.white),
+                style: ButtonStyle(
+                  backgroundColor: WidgetStatePropertyAll(
+                    Colors.black.withAlpha(150),
+                  ),
+                  shape: WidgetStatePropertyAll(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                ),
+                tooltip: 'Download',
               ),
-              tooltip: 'Download',
             ),
-          ),
           AnimatedOpacity(
             duration: Duration(milliseconds: 120),
             opacity: hovered.value ? 1 : 0,
-            child: Center(child: Icon(Icons.play_circle_fill_rounded, size: 52, color: Colors.white.withAlpha(204))),
+            child: Center(
+              child: Icon(
+                Icons.play_circle_fill_rounded,
+                size: 52,
+                color: Colors.white.withAlpha(204),
+              ),
+            ),
           ),
         ],
       ),
     );
   }
 
-  void _showDownloadDialog(BuildContext context, InfoProvider provider, int index) {
+  void _showDownloadDialog(
+    BuildContext context,
+    InfoProvider provider,
+    int index,
+  ) {
     showDialog(
       context: context,
       useRootNavigator: false,

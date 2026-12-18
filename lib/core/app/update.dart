@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:lexstream/core/app/logging.dart';
 import 'package:lexstream/core/app/runtimeDatas.dart';
@@ -52,25 +51,34 @@ Future<UpdateCheckResult?> checkForUpdates() async {
   if (PlatformInfo.isWeb) return null;
   // print(_checkIfTheNewVersionIsActuallyAnUpgrade("1.6.0-beta1", "1.6.0-beta1"));
   try {
-    final releasesUrl = 'https://api.github.com/repos/LexaStrong/LexStream/releases';
+    final releasesUrl =
+        'https://api.github.com/repos/LexaStrong/LexStream/releases';
     final packageInfo = await PackageInfo.fromPlatform();
     final releases = json.decode(await fetch(releasesUrl)) as List<dynamic>;
     final allowPrereleases = currentUserSettings?.receivePreReleases ?? false;
 
-    final releasesRes =
-        releases.where((it) => it['draft'] == false && (it['prerelease'] == false || allowPrereleases)).firstOrNull;
+    final releasesRes = releases
+        .where(
+          (it) =>
+              it['draft'] == false &&
+              (it['prerelease'] == false || allowPrereleases),
+        )
+        .firstOrNull;
 
     if (releasesRes == null) return null;
     final String currentVersion = packageInfo.version;
     final String latestVersion = releasesRes['tag_name'];
-    Logs.app.log("<UPDATE-CHECK> current ver: $currentVersion , latest ver: ${latestVersion.replaceAll('v', '')}");
+    Logs.app.log(
+      "<UPDATE-CHECK> current ver: $currentVersion , latest ver: ${latestVersion.replaceAll('v', '')}",
+    );
     final String description = releasesRes['body'];
     final bool pre = releasesRes['prerelease'];
     // if (!allowPrereleases && pre) {
     //   return null;
     // }
 
-    bool triggerSheet = false; // Change this flag for triggering the sheet for debugging
+    bool triggerSheet =
+        false; // Change this flag for triggering the sheet for debugging
     // int? currentVersionJoined, latestVersionJoined;
 
     final latestVersionCode = latestVersion.replaceAll('v', '');
@@ -78,11 +86,15 @@ Future<UpdateCheckResult?> checkForUpdates() async {
     bool isAnUpgrade = false;
 
     try {
-      isAnUpgrade = _checkIfTheNewVersionIsActuallyAnUpgrade(latestVersionCode, currentVersion);
+      isAnUpgrade = _checkIfTheNewVersionIsActuallyAnUpgrade(
+        latestVersionCode,
+        currentVersion,
+      );
     } catch (err) {
       // old version check logic as a backup method!
       final versionNumber = latestVersionCode.split("-")[0];
-      if (currentVersion.split("-").firstOrNull != versionNumber) triggerSheet = true;
+      if (currentVersion.split("-").firstOrNull != versionNumber)
+        triggerSheet = true;
     }
 
     // we can assert not null since we do null check in try statement & the comparison wont occur if theres an issue
@@ -91,12 +103,16 @@ Future<UpdateCheckResult?> checkForUpdates() async {
       final assetName = PlatformInfo.isLinux
           ? "linux.zip"
           : PlatformInfo.isAndroid
-              ? "app-release.apk"
-              : "lexstream-x86_64.exe";
-      final List<dynamic> asset = releasesRes['assets'].where((item) => item['name'] == assetName).toList();
+          ? "app-release.apk"
+          : "lexstream-x86_64.exe";
+      final List<dynamic> asset = releasesRes['assets']
+          .where((item) => item['name'] == assetName)
+          .toList();
       if (asset.isEmpty) return null;
       final downloadLink = asset[0]['browser_download_url'];
-      final hash = PlatformInfo.isLinux ? (asset[0]['digest'] as String? ?? '') : asset[0]['digest'] as String;
+      final hash = PlatformInfo.isLinux
+          ? (asset[0]['digest'] as String? ?? '')
+          : asset[0]['digest'] as String;
       return UpdateCheckResult(
         latestVersion: latestVersion,
         currentVersion: currentVersion,
@@ -117,7 +133,10 @@ Future<UpdateCheckResult?> checkForUpdates() async {
 }
 
 // Naming Conventions?
-bool _checkIfTheNewVersionIsActuallyAnUpgrade(String newVersion, String oldVersion) {
+bool _checkIfTheNewVersionIsActuallyAnUpgrade(
+  String newVersion,
+  String oldVersion,
+) {
   final oldSplit = oldVersion.split('-');
   final newSplit = newVersion.split('-');
 
@@ -129,10 +148,16 @@ bool _checkIfTheNewVersionIsActuallyAnUpgrade(String newVersion, String oldVersi
   }
 
   // Parse the version parts to integers
-  final (oldMajor, oldMinor, oldPatch) =
-      (int.tryParse(oldParts[0]), int.tryParse(oldParts[1]), int.tryParse(oldParts[2]));
-  final (newMajor, newMinor, newPatch) =
-      (int.tryParse(newParts[0]), int.tryParse(newParts[1]), int.tryParse(newParts[2]));
+  final (oldMajor, oldMinor, oldPatch) = (
+    int.tryParse(oldParts[0]),
+    int.tryParse(oldParts[1]),
+    int.tryParse(oldParts[2]),
+  );
+  final (newMajor, newMinor, newPatch) = (
+    int.tryParse(newParts[0]),
+    int.tryParse(newParts[1]),
+    int.tryParse(newParts[2]),
+  );
 
   // probably redundant but yeah!
   if (oldMajor == null ||
@@ -186,8 +211,10 @@ bool _checkIfTheNewVersionIsActuallyAnUpgrade(String newVersion, String oldVersi
 
   final oldStageName = oldVerMatches.firstOrNull?.group(1) ?? '';
   final newStageName = newVerMatches.firstOrNull?.group(1) ?? '';
-  final oldStageNum = int.tryParse(oldVerMatches.firstOrNull?.group(2) ?? '') ?? 0;
-  final newStageNum = int.tryParse(newVerMatches.firstOrNull?.group(2) ?? '') ?? 0;
+  final oldStageNum =
+      int.tryParse(oldVerMatches.firstOrNull?.group(2) ?? '') ?? 0;
+  final newStageNum =
+      int.tryParse(newVerMatches.firstOrNull?.group(2) ?? '') ?? 0;
 
   // weights for stages, higher weight means newer stage. if the stage is not recognized, it gets 0 weight by default
   final stageWeights = {
@@ -207,9 +234,14 @@ bool _checkIfTheNewVersionIsActuallyAnUpgrade(String newVersion, String oldVersi
   return newStageNum > oldStageNum;
 }
 
-showUpdateSheet(BuildContext context, UpdateCheckResult data, {bool forceTrigger = false}) async {
+showUpdateSheet(
+  BuildContext context,
+  UpdateCheckResult data, {
+  bool forceTrigger = false,
+}) async {
   //dont show the sheet if recievePreRelease if off and release is a pre release
-  if (data.preRelease && data.preRelease != (currentUserSettings?.receivePreReleases! ?? false)) {
+  if (data.preRelease &&
+      data.preRelease != (currentUserSettings?.receivePreReleases! ?? false)) {
     return;
   }
 
@@ -218,16 +250,17 @@ showUpdateSheet(BuildContext context, UpdateCheckResult data, {bool forceTrigger
     return;
   }
 
-  if (PlatformInfo.isWeb || PlatformInfo.isWindows || PlatformInfo.isLinux || await isTv()) {
+  if (PlatformInfo.isWeb ||
+      PlatformInfo.isWindows ||
+      PlatformInfo.isLinux ||
+      await isTv()) {
     return showDialog(
       context: context,
       useRootNavigator: false,
       builder: (context) => AlertDialog(
         content: Container(
           width: MediaQuery.sizeOf(context).width / 3,
-          child: UpdateSheet(
-            data: data,
-          ),
+          child: UpdateSheet(data: data),
         ),
       ),
     );
@@ -238,9 +271,7 @@ showUpdateSheet(BuildContext context, UpdateCheckResult data, {bool forceTrigger
     isScrollControlled: true,
     context: context,
     builder: (context) {
-      return UpdateSheet(
-        data: data,
-      );
+      return UpdateSheet(data: data);
     },
   );
 }
@@ -249,40 +280,79 @@ showUpdateSheet(BuildContext context, UpdateCheckResult data, {bool forceTrigger
 // ignore: unused_element
 void _testVersionCheck() {
   print("--- STANDARD UPGRADES (Expected: true) ---");
-  print("1.0.1 > 1.0.0: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.1", "1.0.0")}");
-  print("1.1.0 > 1.0.9: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.1.0", "1.0.9")}");
-  print("2.0.0 > 1.9.9: ${_checkIfTheNewVersionIsActuallyAnUpgrade("2.0.0", "1.9.9")}");
+  print(
+    "1.0.1 > 1.0.0: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.1", "1.0.0")}",
+  );
+  print(
+    "1.1.0 > 1.0.9: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.1.0", "1.0.9")}",
+  );
+  print(
+    "2.0.0 > 1.9.9: ${_checkIfTheNewVersionIsActuallyAnUpgrade("2.0.0", "1.9.9")}",
+  );
 
   print("\n--- STAGE UPGRADES (Expected: true) ---");
-  print("1.0.0-beta > 1.0.0-alpha: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta", "1.0.0-alpha")}");
-  print("1.0.0-rc > 1.0.0-beta:    ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-rc", "1.0.0-beta")}");
-  print("1.0.0-beta2 > 1.0.0-beta1: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta2", "1.0.0-beta1")}");
   print(
-      "1.0.0-beta10 > 1.0.0-beta2: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta10", "1.0.0-beta2")}"); // Numeric check
+    "1.0.0-beta > 1.0.0-alpha: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta", "1.0.0-alpha")}",
+  );
+  print(
+    "1.0.0-rc > 1.0.0-beta:    ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-rc", "1.0.0-beta")}",
+  );
+  print(
+    "1.0.0-beta2 > 1.0.0-beta1: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta2", "1.0.0-beta1")}",
+  );
+  print(
+    "1.0.0-beta10 > 1.0.0-beta2: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta10", "1.0.0-beta2")}",
+  ); // Numeric check
 
   print("\n--- GRADUATION (Expected: true) ---");
-  print("1.0.0 > 1.0.0-rc:    ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0", "1.0.0-rc")}");
-  print("1.0.0 > 1.0.0-beta:  ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0", "1.0.0-beta")}");
-  print("1.0.0 > 1.0.0-alpha: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0", "1.0.0-alpha")}");
+  print(
+    "1.0.0 > 1.0.0-rc:    ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0", "1.0.0-rc")}",
+  );
+  print(
+    "1.0.0 > 1.0.0-beta:  ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0", "1.0.0-beta")}",
+  );
+  print(
+    "1.0.0 > 1.0.0-alpha: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0", "1.0.0-alpha")}",
+  );
 
   print("\n--- NO CHANGE / EQUAL (Expected: false) ---");
-  print("1.0.0 vs 1.0.0:       ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0", "1.0.0")}");
-  print("1.0.0-beta vs 1.0.0-beta: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta", "1.0.0-beta")}");
-  print("1.0.5 vs 1.0.5:       ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.5", "1.0.5")}");
+  print(
+    "1.0.0 vs 1.0.0:       ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0", "1.0.0")}",
+  );
+  print(
+    "1.0.0-beta vs 1.0.0-beta: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta", "1.0.0-beta")}",
+  );
+  print(
+    "1.0.5 vs 1.0.5:       ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.5", "1.0.5")}",
+  );
 
   print("\n--- DOWNGRADES (Expected: false) ---");
-  print("1.0.0 < 1.0.1:       ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0", "1.0.1")}");
-  print("0.9.9 < 1.0.0:       ${_checkIfTheNewVersionIsActuallyAnUpgrade("0.9.9", "1.0.0")}");
-  print("1.0.0-alpha < 1.0.0-beta: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-alpha", "1.0.0-beta")}");
-  print("1.0.0-beta1 < 1.0.0-beta2: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta1", "1.0.0-beta2")}");
+  print(
+    "1.0.0 < 1.0.1:       ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0", "1.0.1")}",
+  );
+  print(
+    "0.9.9 < 1.0.0:       ${_checkIfTheNewVersionIsActuallyAnUpgrade("0.9.9", "1.0.0")}",
+  );
+  print(
+    "1.0.0-alpha < 1.0.0-beta: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-alpha", "1.0.0-beta")}",
+  );
+  print(
+    "1.0.0-beta1 < 1.0.0-beta2: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta1", "1.0.0-beta2")}",
+  );
 
   print("\n--- STABILITY DOWNGRADES (Expected: false) ---");
-  print("1.0.0-beta < 1.0.0:  ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta", "1.0.0")}");
-  print("1.0.0-rc < 1.0.0:    ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-rc", "1.0.0")}");
+  print(
+    "1.0.0-beta < 1.0.0:  ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta", "1.0.0")}",
+  );
+  print(
+    "1.0.0-rc < 1.0.0:    ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-rc", "1.0.0")}",
+  );
 
   print("\n--- EDGE CASES (Expected: varies) ---");
   print(
-      "1.0.0-beta (implicit 0) < 1.0.0-beta1: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta1", "1.0.0-beta")}"); // True
+    "1.0.0-beta (implicit 0) < 1.0.0-beta1: ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.0-beta1", "1.0.0-beta")}",
+  ); // True
   print(
-      "1.0.1-alpha > 1.0.0 (Version > Stage): ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.1-alpha", "1.0.0")}"); // True (Core version is higher)
+    "1.0.1-alpha > 1.0.0 (Version > Stage): ${_checkIfTheNewVersionIsActuallyAnUpgrade("1.0.1-alpha", "1.0.0")}",
+  ); // True (Core version is higher)
 }

@@ -74,7 +74,9 @@ class PlayerDataProvider extends ChangeNotifier {
     }
   }
 
-  final discord = (currentUserSettings?.enableDiscordRichPresence ?? false) ? DiscordDesktopRPC() : null;
+  final discord = (currentUserSettings?.enableDiscordRichPresence ?? false)
+      ? DiscordDesktopRPC()
+      : null;
 
   SubtitleSettings subtitleSettings = const SubtitleSettings();
 
@@ -98,19 +100,34 @@ class PlayerDataProvider extends ChangeNotifier {
 
     if (isContainer) {
       _state = _state.copyWith(
-        qualities: [QualityStream(url: url, resolution: 'default', quality: _state.currentStream.quality)],
+        qualities: [
+          QualityStream(
+            url: url,
+            resolution: 'default',
+            quality: _state.currentStream.quality,
+          ),
+        ],
       );
       notifyListeners();
       return;
     }
 
     try {
-      final master = await HlsParser.parseMasterPlaylist(url, customHeader: headers);
+      final master = await HlsParser.parseMasterPlaylist(
+        url,
+        customHeader: headers,
+      );
       _state = _state.copyWith(qualities: master.qualityStreams);
     } catch (e) {
       // just a backup, the code shouldnt reach here, but my luck... brooo....
       _state = _state.copyWith(
-        qualities: [QualityStream(url: url, resolution: 'default', quality: _state.currentStream.quality)],
+        qualities: [
+          QualityStream(
+            url: url,
+            resolution: 'default',
+            quality: _state.currentStream.quality,
+          ),
+        ],
       );
     }
     notifyListeners();
@@ -120,7 +137,11 @@ class PlayerDataProvider extends ChangeNotifier {
   /// Selects the preferred quality stream from available qualities, if it exists. Just a small helper
   QualityStream getPreferredQualityStreamFromQualities() {
     return _state.qualities
-            .where((it) => it.quality == (currentUserSettings?.preferredQuality ?? '720p'))
+            .where(
+              (it) =>
+                  it.quality ==
+                  (currentUserSettings?.preferredQuality ?? '720p'),
+            )
             .firstOrNull ??
         _state.qualities[0];
   }
@@ -163,7 +184,11 @@ class PlayerDataProvider extends ChangeNotifier {
 
   /// Update the state of currentEpIndex
   void updateCurrentEpIndex(int newIndex) {
-    _state = _state.copyWith(currentEpIndex: newIndex, preloadStarted: false, preloadedSources: []);
+    _state = _state.copyWith(
+      currentEpIndex: newIndex,
+      preloadStarted: false,
+      preloadedSources: [],
+    );
     if (discord != null) updatePresence();
     notifyListeners();
   }
@@ -176,7 +201,8 @@ class PlayerDataProvider extends ChangeNotifier {
 
   /// Update the state of time stamps
   void updateTimeStamps(String current, String max) {
-    if (_state.currentTimeStamp == current && _state.maxTimeStamp == max) return;
+    if (_state.currentTimeStamp == current && _state.maxTimeStamp == max)
+      return;
     _state = _state.copyWith(currentTimeStamp: current, maxTimeStamp: max);
     notifyListeners();
   }
@@ -189,13 +215,22 @@ class PlayerDataProvider extends ChangeNotifier {
   }
 
   /// Update time stamps and slider value only if they have changed
-  void updateProgress({required int positionInSeconds, required int durationInSeconds}) {
+  void updateProgress({
+    required int positionInSeconds,
+    required int durationInSeconds,
+  }) {
     final current = getFormattedTime(positionInSeconds);
     final max = getFormattedTime(durationInSeconds);
-    if (_state.sliderValue == positionInSeconds && _state.currentTimeStamp == current && _state.maxTimeStamp == max) {
+    if (_state.sliderValue == positionInSeconds &&
+        _state.currentTimeStamp == current &&
+        _state.maxTimeStamp == max) {
       return;
     }
-    _state = _state.copyWith(sliderValue: positionInSeconds, currentTimeStamp: current, maxTimeStamp: max);
+    _state = _state.copyWith(
+      sliderValue: positionInSeconds,
+      currentTimeStamp: current,
+      maxTimeStamp: max,
+    );
     notifyListeners();
   }
 
@@ -204,14 +239,17 @@ class PlayerDataProvider extends ChangeNotifier {
     // Just return if its the last episode!
     if (_state.currentEpIndex + 1 >= epLinks.length) {
       _state = _state.copyWith(
-        preloadStarted: true, // setting to true to avoid unwanted repeated calls
+        preloadStarted:
+            true, // setting to true to avoid unwanted repeated calls
       );
       return;
     }
 
     _state = _state.copyWith(preloadStarted: true, preloadedSources: []);
 
-    final index = _state.currentEpIndex + 1 == epLinks.length ? null : _state.currentEpIndex + 1;
+    final index = _state.currentEpIndex + 1 == epLinks.length
+        ? null
+        : _state.currentEpIndex + 1;
     if (index == null) {
       print("On the final episode. No preloads available");
       return;
@@ -235,13 +273,20 @@ class PlayerDataProvider extends ChangeNotifier {
 
   /// Get skip times for current episode
   Future<void> getSkipTimesForCurrentEpisode({double videoDuration = 0}) async {
-    final malId = altDatabases.where((element) => element.database == Databases.mal).firstOrNull?.id;
+    final malId = altDatabases
+        .where((element) => element.database == Databases.mal)
+        .firstOrNull
+        ?.id;
     if (malId == null) {
       Logs.player.log("No MAL id found for skip times");
       return;
     }
     final episodeNumber = epLinks[_state.currentEpIndex].episodeNumber;
-    final skipTimes = await AniSkip().getSkipTimes(malId, episodeNumber, episodeLength: videoDuration / 1000);
+    final skipTimes = await AniSkip().getSkipTimes(
+      malId,
+      episodeNumber,
+      episodeLength: videoDuration / 1000,
+    );
     // print(skipTimes);
     if (skipTimes == null) {
       Logs.player.log("No skip times found");
@@ -266,9 +311,13 @@ class PlayerDataProvider extends ChangeNotifier {
           details: "$showTitle",
           statusDisplayType: DiscordStatusDisplayType.details,
           state: "Episode ${_state.currentEpIndex + 1}",
-          largeAsset: hasCover ? DiscordAsset.fromUrl(cover) : DiscordAsset.fromKey("app_icon"),
+          largeAsset: hasCover
+              ? DiscordAsset.fromUrl(cover)
+              : DiscordAsset.fromKey("app_icon"),
           smallAsset: hasCover ? DiscordAsset.fromKey("app_icon") : null,
-          timestamps: DiscordTimestamps(start: DateTime.now().millisecondsSinceEpoch ~/ 1000),
+          timestamps: DiscordTimestamps(
+            start: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+          ),
         ),
       );
     } catch (e) {
@@ -424,6 +473,10 @@ class ViewMode {
 
 final List<ViewMode> viewModes = [
   ViewMode(icon: Icons.fullscreen, desc: "fit", value: BoxFit.contain),
-  ViewMode(icon: Icons.zoom_out_map_rounded, desc: "filled", value: BoxFit.fill),
+  ViewMode(
+    icon: Icons.zoom_out_map_rounded,
+    desc: "filled",
+    value: BoxFit.fill,
+  ),
   ViewMode(icon: Icons.crop_outlined, desc: "cropped", value: BoxFit.cover),
 ];

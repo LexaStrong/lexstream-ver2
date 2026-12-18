@@ -10,8 +10,10 @@ class AppVersion {
   static AppVersion? _instance;
 
   static AppVersion get instance {
-    if (_instance != null) return _instance!;
-    else throw Exception("AppVersion has not yet been initialised.");
+    if (_instance != null)
+      return _instance!;
+    else
+      throw Exception("AppVersion has not yet been initialised.");
   }
 
   /// Initialises the instance, Loads version
@@ -26,5 +28,8 @@ class AppVersion {
   final String nickname = 'Moonrise';
 
   /// Color code
-  final colorCode = [Color.fromARGB(255, 60, 66, 87), Color.fromARGB(255, 78, 64, 85)];
+  final colorCode = [
+    Color.fromARGB(255, 60, 66, 87),
+    Color.fromARGB(255, 78, 64, 85),
+  ];
 }

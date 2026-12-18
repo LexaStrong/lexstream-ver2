@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
@@ -14,16 +13,12 @@ class Cards {
       color: appTheme.backgroundColor,
       clipBehavior: Clip.hardEdge,
       elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Column(
         children: [
           Container(
             margin: EdgeInsets.only(bottom: 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
             clipBehavior: Clip.hardEdge,
             height: 175,
             width: 115,
@@ -71,22 +66,26 @@ class Cards {
   }
 
   /**Builds a card for news */
-  static Widget NewsCard(String title, String imageUrl, String date, String time) {
+  static Widget NewsCard(
+    String title,
+    String imageUrl,
+    String date,
+    String time,
+  ) {
     return Card(
       surfaceTintColor: appTheme.textSubColor,
       color: appTheme.backgroundColor,
       child: Container(
         decoration: BoxDecoration(
-            // boxShadow: [BoxShadow(color: Color.fromARGB(82, 92, 92, 92), blurRadius: 10, blurStyle: BlurStyle.normal, offset: Offset(0.0, 3), spreadRadius: 0)],
-            color: Colors.transparent),
+          // boxShadow: [BoxShadow(color: Color.fromARGB(82, 92, 92, 92), blurRadius: 10, blurStyle: BlurStyle.normal, offset: Offset(0.0, 3), spreadRadius: 0)],
+          color: Colors.transparent,
+        ),
         height: 200,
         padding: EdgeInsets.only(right: 10),
         child: Row(
           children: [
             Container(
-              margin: EdgeInsets.only(
-                right: 20,
-              ),
+              margin: EdgeInsets.only(right: 20),
               width: 135,
               height: 175,
               clipBehavior: Clip.hardEdge,
@@ -183,19 +182,18 @@ class Cards {
     int? watchedEpisodeCount,
     int? totalEpisodes,
     String? bannerImageUrl,
-     InfoView openTo = InfoView.info,
-  }) =>
-      AnimeCardExtended(
-        id: id,
-        title: title,
-        imageUrl: imageUrl,
-        rating: rating,
-        afterNavigation: afterNavigation,
-        bannerImageUrl: bannerImageUrl,
-        isAnime: isAnime,
-        shouldNavigate: shouldNavigate,
-        totalEpisodes: totalEpisodes,
-        watchedEpisodeCount: watchedEpisodeCount,
-        openTo: openTo,
-      );
+    InfoView openTo = InfoView.info,
+  }) => AnimeCardExtended(
+    id: id,
+    title: title,
+    imageUrl: imageUrl,
+    rating: rating,
+    afterNavigation: afterNavigation,
+    bannerImageUrl: bannerImageUrl,
+    isAnime: isAnime,
+    shouldNavigate: shouldNavigate,
+    totalEpisodes: totalEpisodes,
+    watchedEpisodeCount: watchedEpisodeCount,
+    openTo: openTo,
+  );
 }

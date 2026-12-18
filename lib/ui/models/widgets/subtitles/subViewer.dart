@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/logging.dart';
 import 'package:lexstream/core/commons/enums.dart';
@@ -59,14 +58,21 @@ class _SubViewerState extends State<SubViewer> {
       subs.clear(); // clear the old subs (if any)
       print("[SUBVIEWER]: Loading ${widget.format.name} subs");
       if (widget.isOffline) {
-        subs = await Subtitleparsers().parseSubsFromFile(widget.subtitleSource, widget.format);
+        subs = await Subtitleparsers().parseSubsFromFile(
+          widget.subtitleSource,
+          widget.format,
+        );
       } else {
-        subs = await Subtitleparsers()
-            .parseSubsFromUrl(widget.subtitleSource, widget.format, headers: widget.headers ?? {});
+        subs = await Subtitleparsers().parseSubsFromUrl(
+          widget.subtitleSource,
+          widget.format,
+          headers: widget.headers ?? {},
+        );
       }
 
       print("Loaded subs from: ${widget.subtitleSource}");
-      _loadedSubsUrl = widget.subtitleSource; // for changing subs when episode changes
+      _loadedSubsUrl =
+          widget.subtitleSource; // for changing subs when episode changes
       setState(() {
         areSubsLoading = false;
       });
@@ -95,12 +101,14 @@ class _SubViewerState extends State<SubViewer> {
 
     // If we seeked backward (current time is before the last known start), reset hint.
     if (lastLineIndex >= subs.length ||
-        (lastLineIndex > 0 && subs[lastLineIndex].start.inMilliseconds > currentPosition)) {
+        (lastLineIndex > 0 &&
+            subs[lastLineIndex].start.inMilliseconds > currentPosition)) {
       lastLineIndex = 0; // reset to start for safety
     }
 
     // Move forward past any subtitles that are over
-    while (lastLineIndex < subs.length && subs[lastLineIndex].end.inMilliseconds < currentPosition) {
+    while (lastLineIndex < subs.length &&
+        subs[lastLineIndex].end.inMilliseconds < currentPosition) {
       lastLineIndex++;
     }
 
@@ -147,7 +155,9 @@ class _SubViewerState extends State<SubViewer> {
   //i tried to make it beautiful! okay???
   TextStyle subTextStyle() {
     return TextStyle(
-      fontSize: (PlatformInfo.isWindows || PlatformInfo.isLinux) ? widget.settings.fontSize * 1.5 : widget.settings.fontSize,
+      fontSize: (PlatformInfo.isWindows || PlatformInfo.isLinux)
+          ? widget.settings.fontSize * 1.5
+          : widget.settings.fontSize,
       fontFamily: widget.settings.fontFamily ?? "Rubik",
       color: widget.settings.textColor,
       fontWeight: widget.settings.bold ? FontWeight.w700 : FontWeight.w500,
@@ -180,7 +190,10 @@ class _SubViewerState extends State<SubViewer> {
           alignment: getLineAlignment(alignment),
           child: Container(
             width: MediaQuery.sizeOf(context).width / 1.4,
-            margin: EdgeInsets.only(bottom: widget.settings.bottomMargin, top: widget.settings.bottomMargin),
+            margin: EdgeInsets.only(
+              bottom: widget.settings.bottomMargin,
+              top: widget.settings.bottomMargin,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: subs
@@ -191,7 +204,8 @@ class _SubViewerState extends State<SubViewer> {
                       strokeColor: widget.settings.strokeColor,
                       strokeWidth: widget.settings.strokeWidth,
                       backgroundColor: widget.settings.backgroundColor,
-                      backgroundTransparency: widget.settings.backgroundTransparency,
+                      backgroundTransparency:
+                          widget.settings.backgroundTransparency,
                       enableShadows: widget.settings.enableShadows,
                     ),
                   )

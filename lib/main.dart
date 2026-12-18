@@ -39,7 +39,8 @@ import 'package:lexstream/core/stubs/fvp_export.dart' as fvp;
 class _HttpOverrides extends HttpOverrides {
   @override
   HttpClient createHttpClient(SecurityContext? context) {
-    return super.createHttpClient(context)..userAgent = AppValues.defaultClientUserAgent;
+    return super.createHttpClient(context)
+      ..userAgent = AppValues.defaultClientUserAgent;
   }
 }
 
@@ -50,7 +51,9 @@ void main(List<String> args) async {
     // Initialise app version instance
     AppVersion.init();
 
-    await Hive.initFlutter(!kIsWeb && !PlatformInfo.isAndroid ? "lexstream" : null);
+    await Hive.initFlutter(
+      !kIsWeb && !PlatformInfo.isAndroid ? "lexstream" : null,
+    );
 
     await loadAndAssignSettings();
 
@@ -60,7 +63,10 @@ void main(List<String> args) async {
 
     if (PlatformInfo.isWindows || PlatformInfo.isLinux) {
       await windowManager.ensureInitialized();
-      await windowManager.setTitleBarStyle(TitleBarStyle.hidden, windowButtonVisibility: false);
+      await windowManager.setTitleBarStyle(
+        TitleBarStyle.hidden,
+        windowButtonVisibility: false,
+      );
 
       // No frameless for now!
       // if (currentUserSettings?.useFramelessWindow ?? true) await windowManager.setAsFrameless();
@@ -80,7 +86,12 @@ void main(List<String> args) async {
       HttpOverrides.global = _HttpOverrides();
     }
 
-    runApp(ChangeNotifierProvider(create: (context) => AppProvider(), child: const LexStream()));
+    runApp(
+      ChangeNotifierProvider(
+        create: (context) => AppProvider(),
+        child: const LexStream(),
+      ),
+    );
   } catch (err) {
     // These are critical errors, so we force log them
     Logs.app.log(err.toString(), addToBuffer: true);
@@ -94,7 +105,10 @@ void main(List<String> args) async {
 
 Future<void> loadAndAssignSettings() async {
   await Settings().getSettings().then(
-    (settings) => {currentUserSettings = settings, Logs.app.log("[STARTUP] Loaded user settings")},
+    (settings) => {
+      currentUserSettings = settings,
+      Logs.app.log("[STARTUP] Loaded user settings"),
+    },
   );
 
   await UserPreferences.getUserPreferences().then((pref) {
@@ -108,7 +122,9 @@ Future<void> loadAndAssignSettings() async {
   await getTheme().then((themeId) {
     // ignore the themeid limit checks for debug mode
     if ((themeId > availableThemes.length && !kDebugMode) || themeId < 1) {
-      Logs.app.log("[STARTUP] Failed to apply theme with ID $themeId, Applying default theme");
+      Logs.app.log(
+        "[STARTUP] Failed to apply theme with ID $themeId, Applying default theme",
+      );
       showToast("Failed to apply theme. Using default theme");
       setTheme(01);
       themeId = 01;
@@ -116,17 +132,23 @@ Future<void> loadAndAssignSettings() async {
 
     final darkMode = currentUserSettings!.darkMode!;
 
-    ThemeItem? theme = availableThemes.where((theme) => theme.id == themeId).toList().firstOrNull;
+    ThemeItem? theme = availableThemes
+        .where((theme) => theme.id == themeId)
+        .toList()
+        .firstOrNull;
 
     if (theme == null) {
       // Set default theme incase of any corruptions/issues n stuff
       theme = CobaltBlue();
-      Logs.app.log("[STARTUP] Failed to apply theme with ID $themeId, Applying default theme");
+      Logs.app.log(
+        "[STARTUP] Failed to apply theme with ID $themeId, Applying default theme",
+      );
     }
 
     if (darkMode) {
       appTheme = theme.theme;
-      appTheme.backgroundColor = (currentUserSettings!.amoledBackground ?? false)
+      appTheme.backgroundColor =
+          (currentUserSettings!.amoledBackground ?? false)
           ? Colors.black
           : theme.theme.backgroundColor;
     } else {
@@ -148,7 +170,8 @@ Future<void> loadAndAssignSettings() async {
 class LexStream extends StatefulWidget {
   const LexStream({super.key});
 
-  static final GlobalKey<ScaffoldMessengerState> snackbarKey = GlobalKey<ScaffoldMessengerState>();
+  static final GlobalKey<ScaffoldMessengerState> snackbarKey =
+      GlobalKey<ScaffoldMessengerState>();
 
   static final navigatorKey = GlobalKey<NavigatorState>();
 
@@ -169,12 +192,18 @@ class _LexStreamState extends State<LexStream> {
 
       AwesomeNotifications().setListeners(
         onActionReceivedMethod: NotificationController.onActionReceivedMethod,
-        onNotificationCreatedMethod: NotificationController.onNotificationCreatedMethod,
-        onNotificationDisplayedMethod: NotificationController.onNotificationDisplayedMethod,
-        onDismissActionReceivedMethod: NotificationController.onDismissActionReceivedMethod,
+        onNotificationCreatedMethod:
+            NotificationController.onNotificationCreatedMethod,
+        onNotificationDisplayedMethod:
+            NotificationController.onNotificationDisplayedMethod,
+        onDismissActionReceivedMethod:
+            NotificationController.onDismissActionReceivedMethod,
       );
 
-      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge, overlays: [SystemUiOverlay.top]);
+      SystemChrome.setEnabledSystemUIMode(
+        SystemUiMode.edgeToEdge,
+        overlays: [SystemUiOverlay.top],
+      );
       SystemChrome.setSystemUIOverlayStyle(
         SystemUiOverlayStyle(
           statusBarColor: Colors.black.withValues(alpha: 0.002),
@@ -214,7 +243,8 @@ class _LexStreamState extends State<LexStream> {
               if (id != null) {
                 LexStream.navigatorKey.currentState?.push(
                       MaterialPageRoute(
-                        builder: (context) => AppWrapper(firstPage: Info(id: id)),
+                        builder: (context) =>
+                            AppWrapper(firstPage: Info(id: id)),
                       ),
                     ) ??
                     print("Nah");
@@ -233,7 +263,9 @@ class _LexStreamState extends State<LexStream> {
   Widget build(BuildContext context) {
     return AnnotatedRegion(
       value: SystemUiOverlayStyle(
-        statusBarIconBrightness: (currentUserSettings?.darkMode ?? true) ? Brightness.light : Brightness.dark,
+        statusBarIconBrightness: (currentUserSettings?.darkMode ?? true)
+            ? Brightness.light
+            : Brightness.dark,
         statusBarColor: Colors.black.withValues(alpha: 0.002),
         systemNavigationBarColor: Colors.black.withValues(alpha: 0.002),
       ),
@@ -248,20 +280,27 @@ class _LexStreamState extends State<LexStream> {
               backgroundColor: (currentUserSettings?.amoledBackground ?? false)
                   ? Colors.black
                   : darkScheme?.surface ?? appTheme.backgroundColor,
-              backgroundSubColor: darkScheme?.secondaryContainer ?? appTheme.backgroundSubColor,
+              backgroundSubColor:
+                  darkScheme?.secondaryContainer ?? appTheme.backgroundSubColor,
               textMainColor: darkScheme?.onSurface ?? appTheme.textMainColor,
-              textSubColor: darkScheme?.onSurfaceVariant ?? appTheme.textSubColor,
-              modalSheetBackgroundColor: darkScheme?.surface ?? appTheme.modalSheetBackgroundColor,
+              textSubColor:
+                  darkScheme?.onSurfaceVariant ?? appTheme.textSubColor,
+              modalSheetBackgroundColor:
+                  darkScheme?.surface ?? appTheme.modalSheetBackgroundColor,
               onAccent: darkScheme?.onPrimary ?? appTheme.onAccent,
             );
           } else {
             scheme = LexStreamTheme(
               accentColor: lightScheme?.primary ?? appTheme.accentColor,
               backgroundColor: lightScheme?.surface ?? appTheme.accentColor,
-              backgroundSubColor: lightScheme?.secondaryContainer ?? appTheme.backgroundSubColor,
+              backgroundSubColor:
+                  lightScheme?.secondaryContainer ??
+                  appTheme.backgroundSubColor,
               textMainColor: lightScheme?.onSurface ?? appTheme.textMainColor,
-              textSubColor: lightScheme?.onSurfaceVariant ?? appTheme.textSubColor,
-              modalSheetBackgroundColor: lightScheme?.surface ?? appTheme.modalSheetBackgroundColor,
+              textSubColor:
+                  lightScheme?.onSurfaceVariant ?? appTheme.textSubColor,
+              modalSheetBackgroundColor:
+                  lightScheme?.surface ?? appTheme.modalSheetBackgroundColor,
               onAccent: lightScheme?.onPrimary ?? appTheme.onAccent,
             );
           }
@@ -296,13 +335,24 @@ class _LexStreamState extends State<LexStream> {
             navigatorObservers: [LexStream.routeObserver],
             theme: ThemeData(
               useMaterial3: true,
-              brightness: themeProvider.isDark ? Brightness.dark : Brightness.light,
-              textTheme: Theme.of(context).textTheme.apply(bodyColor: appTheme.textMainColor, fontFamily: "NotoSans"),
+              brightness: themeProvider.isDark
+                  ? Brightness.dark
+                  : Brightness.light,
+              textTheme: Theme.of(context).textTheme.apply(
+                bodyColor: appTheme.textMainColor,
+                fontFamily: "NotoSans",
+              ),
               scaffoldBackgroundColor: appTheme.backgroundColor,
-              bottomSheetTheme: BottomSheetThemeData(backgroundColor: appTheme.modalSheetBackgroundColor),
+              bottomSheetTheme: BottomSheetThemeData(
+                backgroundColor: appTheme.modalSheetBackgroundColor,
+              ),
               colorScheme: ColorScheme.fromSeed(
-                brightness: themeProvider.isDark ? Brightness.dark : Brightness.light,
-                seedColor: (currentUserSettings?.materialTheme ?? false) ? scheme.accentColor : appTheme.accentColor,
+                brightness: themeProvider.isDark
+                    ? Brightness.dark
+                    : Brightness.light,
+                seedColor: (currentUserSettings?.materialTheme ?? false)
+                    ? scheme.accentColor
+                    : appTheme.accentColor,
               ),
               iconTheme: IconThemeData(color: appTheme.textMainColor),
             ),

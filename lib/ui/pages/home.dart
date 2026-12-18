@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/core/app/logging.dart';
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
@@ -56,7 +55,9 @@ class _HomeState extends State<Home> {
         setState(() {
           refreshing = true;
         });
-      List<UserAnimeListItem> watched = await getWatchedList(userName: userName);
+      List<UserAnimeListItem> watched = await getWatchedList(
+        userName: userName,
+      );
       if (watched.length > 40) watched = watched.sublist(0, 40);
       recentlyWatched = [];
       watched.forEach(
@@ -80,7 +81,9 @@ class _HomeState extends State<Home> {
         });
     } catch (err) {
       Logs.app.log(err.toString());
-      if (currentUserSettings!.showErrors != null && currentUserSettings!.showErrors!) floatingSnackBar(err.toString());
+      if (currentUserSettings!.showErrors != null &&
+          currentUserSettings!.showErrors!)
+        floatingSnackBar(err.toString());
       if (mounted)
         setState(() {
           refreshing = false;
@@ -98,11 +101,18 @@ class _HomeState extends State<Home> {
       backgroundColor: appTheme.backgroundColor,
       body: SmartRefresher(
         // reset the controller, to prevent error: "Dont use one controller for multiple SmartRefresher"
-        controller: widget.mainNavProvider.homeRefreshController = RefreshController(initialRefresh: false),
+        controller: widget.mainNavProvider.homeRefreshController =
+            RefreshController(initialRefresh: false),
         onRefresh: () async {
-          await widget.mainNavProvider.refresh(refreshPage: 0, fromSettings: false);
+          await widget.mainNavProvider.refresh(
+            refreshPage: 0,
+            fromSettings: false,
+          );
         },
-        header: WaterDropMaterialHeader(backgroundColor: appTheme.backgroundSubColor, color: appTheme.accentColor),
+        header: WaterDropMaterialHeader(
+          backgroundColor: appTheme.backgroundSubColor,
+          color: appTheme.accentColor,
+        ),
         child: Container(
           padding: pagePadding(context).copyWith(left: 0),
           child: Row(
@@ -127,7 +137,11 @@ class _HomeState extends State<Home> {
                         child: Align(
                           alignment: Alignment.center,
                           child: Container(
-                            margin: EdgeInsets.only(left: 20, bottom: 20, right: 20),
+                            margin: EdgeInsets.only(
+                              left: 20,
+                              bottom: 20,
+                              right: 20,
+                            ),
                             constraints: BoxConstraints(maxWidth: 450),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -142,8 +156,13 @@ class _HomeState extends State<Home> {
                         showRefreshIndication: refreshing,
                         openTo: InfoView.watch,
                       ),
-                      if (widget.mainNavProvider.curatedSuggestions.items.isNotEmpty ||
-                          widget.mainNavProvider.curatedSuggestions.state == LoadingState.loading) ...[
+                      if (widget
+                              .mainNavProvider
+                              .curatedSuggestions
+                              .items
+                              .isNotEmpty ||
+                          widget.mainNavProvider.curatedSuggestions.state ==
+                              LoadingState.loading) ...[
                         divider(),
                         _titleAndList(
                           "Picked For You",
@@ -151,17 +170,27 @@ class _HomeState extends State<Home> {
                         ),
                       ],
                       divider(),
-                      _titleAndList("Aired This Season", widget.mainNavProvider.currentlyAiring),
+                      _titleAndList(
+                        "Aired This Season",
+                        widget.mainNavProvider.currentlyAiring,
+                      ),
                       if (widget.mainNavProvider.loggedIn) ...[
                         divider(),
-                        _titleAndList("From Your Planned", widget.mainNavProvider.plannedList),
+                        _titleAndList(
+                          "From Your Planned",
+                          widget.mainNavProvider.plannedList,
+                        ),
                       ],
                       footSpace(),
                     ],
                   ),
                 ),
               ),
-              if (selectedList != null) Expanded(flex: selectedList == null ? 0 : 1, child: _rightPanel()),
+              if (selectedList != null)
+                Expanded(
+                  flex: selectedList == null ? 0 : 1,
+                  child: _rightPanel(),
+                ),
             ],
           ),
         ),
@@ -192,13 +221,21 @@ class _HomeState extends State<Home> {
                           selectedList = null;
                         });
                       },
-                      icon: Icon(Icons.arrow_forward_ios_rounded, color: appTheme.textMainColor, size: 20),
+                      icon: Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        color: appTheme.textMainColor,
+                        size: 20,
+                      ),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(right: 12),
                       child: Text(
                         selectedList!.title ?? "Which list might this be?",
-                        style: TextStyle(fontFamily: "Rubik", fontSize: 20, color: appTheme.textMainColor),
+                        style: TextStyle(
+                          fontFamily: "Rubik",
+                          fontSize: 20,
+                          color: appTheme.textMainColor,
+                        ),
                       ),
                     ),
                   ],
@@ -207,10 +244,16 @@ class _HomeState extends State<Home> {
                   child: Padding(
                     padding: const EdgeInsets.only(top: 12),
                     child: GridView.builder(
-                      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+                      padding: EdgeInsets.only(
+                        bottom: MediaQuery.of(context).padding.bottom,
+                      ),
                       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                        maxCrossAxisExtent: PlatformInfo.isMobileLayout(context) ? 140 : 180,
-                        mainAxisExtent: PlatformInfo.isMobileLayout(context) ? 220 : 265,
+                        maxCrossAxisExtent: PlatformInfo.isMobileLayout(context)
+                            ? 140
+                            : 180,
+                        mainAxisExtent: PlatformInfo.isMobileLayout(context)
+                            ? 220
+                            : 265,
                         // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
                         childAspectRatio: 120 / 220,
                         mainAxisSpacing: 10,
@@ -251,7 +294,9 @@ class _HomeState extends State<Home> {
             elevation: 0,
             shadowColor: Colors.transparent,
             backgroundColor: appTheme.backgroundSubColor,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
           ),
           onPressed: () =>
               Navigator.of(context)
@@ -326,7 +371,9 @@ class _HomeState extends State<Home> {
             tooltip: "Edit Taste Preferences",
             onPressed: () async {
               final updated = await Navigator.of(context).push<bool>(
-                MaterialPageRoute(builder: (_) => const OnboardingPage(isEditing: true)),
+                MaterialPageRoute(
+                  builder: (_) => const OnboardingPage(isEditing: true),
+                ),
               );
               if (updated == true && mounted) {
                 setState(() {});
@@ -348,11 +395,16 @@ class _HomeState extends State<Home> {
         clipBehavior: Clip.hardEdge,
         color: appTheme.backgroundSubColor,
         child: InkWell(
-          overlayColor: WidgetStatePropertyAll(appTheme.accentColor.withValues(alpha: 0.1)),
+          overlayColor: WidgetStatePropertyAll(
+            appTheme.accentColor.withValues(alpha: 0.1),
+          ),
           onTap: () {
             if (storedUserData != null) {
-              Navigator.of(context)
-                  .push(MaterialPageRoute(builder: (context) => UserStats(userModal: storedUserData!)));
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => UserStats(userModal: storedUserData!),
+                ),
+              );
             } else {
               floatingSnackBar("You need to be logged in to view your stats!");
             }
@@ -367,12 +419,15 @@ class _HomeState extends State<Home> {
                 CircleAvatar(
                   backgroundImage: storedUserData?.avatar != null
                       ? NetworkImage(storedUserData!.avatar!)
-                      : AssetImage('lib/assets/images/chisato_AI.jpg') as ImageProvider,
+                      : AssetImage('lib/assets/images/chisato_AI.jpg')
+                            as ImageProvider,
                 ),
                 Padding(
                   padding: EdgeInsets.only(left: 10),
                   child: Text(
-                    storedUserData?.name ?? currentOnboardingProfile?.username ?? "LexaStrong",
+                    storedUserData?.name ??
+                        currentOnboardingProfile?.username ??
+                        "LexaStrong",
                     style: TextStyle(
                       fontFamily: "Poppins",
                       fontSize: 16,
@@ -422,7 +477,11 @@ class _HomeState extends State<Home> {
               padding: EdgeInsets.only(left: 15, right: 15),
               child: Text(
                 title,
-                style: TextStyle(fontFamily: "Rubik", fontSize: 20, color: appTheme.textMainColor),
+                style: TextStyle(
+                  fontFamily: "Rubik",
+                  fontSize: 20,
+                  color: appTheme.textMainColor,
+                ),
               ),
             ),
             if (showRefreshIndication)
@@ -430,12 +489,16 @@ class _HomeState extends State<Home> {
                 margin: EdgeInsets.only(left: 5),
                 height: 15,
                 width: 15,
-                child: CircularProgressIndicator(color: appTheme.accentColor, strokeWidth: 2),
+                child: CircularProgressIndicator(
+                  color: appTheme.accentColor,
+                  strokeWidth: 2,
+                ),
               ),
             Spacer(),
             IconButton(
               onPressed: () {
-                if (context.screenType == ScreenType.expanded || context.screenType == ScreenType.large) {
+                if (context.screenType == ScreenType.expanded ||
+                    context.screenType == ScreenType.large) {
                   setState(() {
                     selectedList = list;
                     selectedOpenTo = openTo;
@@ -455,21 +518,32 @@ class _HomeState extends State<Home> {
                         ),
                         Expanded(
                           child: GridView.builder(
-                            padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
-                            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                              maxCrossAxisExtent: PlatformInfo.isMobileLayout(context) ? 140 : 180,
-                              mainAxisExtent: PlatformInfo.isMobileLayout(context) ? 220 : 260,
-                              // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
-                              childAspectRatio: 120 / 220,
-                              mainAxisSpacing: 10,
+                            padding: EdgeInsets.only(
+                              bottom: MediaQuery.of(context).padding.bottom,
                             ),
+                            gridDelegate:
+                                SliverGridDelegateWithMaxCrossAxisExtent(
+                                  maxCrossAxisExtent:
+                                      PlatformInfo.isMobileLayout(context)
+                                      ? 140
+                                      : 180,
+                                  mainAxisExtent:
+                                      PlatformInfo.isMobileLayout(context)
+                                      ? 220
+                                      : 260,
+                                  // crossAxisCount: MediaQuery.of(context).orientation == Orientation.portrait ? 3 : 6,
+                                  childAspectRatio: 120 / 220,
+                                  mainAxisSpacing: 10,
+                                ),
                             itemCount: list.items.length,
                             itemBuilder: (context, index) {
                               final item = list.items[index];
                               return Center(
                                 child: Cards.animeCard(
                                   item.id,
-                                  item.title['english'] ?? item.title['romaji'] ?? "",
+                                  item.title['english'] ??
+                                      item.title['romaji'] ??
+                                      "",
                                   item.coverImage,
                                   rating: item.rating,
                                   openTo: openTo,
@@ -496,7 +570,10 @@ class _HomeState extends State<Home> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Image.asset("lib/assets/images/ghost.png", color: Color.fromARGB(255, 80, 80, 80)),
+                        Image.asset(
+                          "lib/assets/images/ghost.png",
+                          color: Color.fromARGB(255, 80, 80, 80),
+                        ),
                         Padding(
                           padding: const EdgeInsets.only(top: 10.0),
                           child: Text(
@@ -523,10 +600,16 @@ class _HomeState extends State<Home> {
                         itemCount: list.items.length,
                         itemBuilder: (context, index) {
                           final item = list.items[index];
-                          final preferNative = currentUserSettings?.nativeTitle ?? false;
+                          final preferNative =
+                              currentUserSettings?.nativeTitle ?? false;
                           final normalTitle =
-                              item.title['english'] ?? item.title['romaji'] ?? item.title['title'] ?? '';
-                          final title = preferNative ? item.title['native'] ?? normalTitle : normalTitle;
+                              item.title['english'] ??
+                              item.title['romaji'] ??
+                              item.title['title'] ??
+                              '';
+                          final title = preferNative
+                              ? item.title['native'] ?? normalTitle
+                              : normalTitle;
                           return Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Cards.animeCardExtended(
@@ -538,7 +621,8 @@ class _HomeState extends State<Home> {
                               watchedEpisodeCount: item.watchedEpisodeCount,
                               totalEpisodes: item.totalEpisodes,
                               openTo: openTo,
-                              afterNavigation: () => getLists(userName: storedUserData?.name),
+                              afterNavigation: () =>
+                                  getLists(userName: storedUserData?.name),
                             ),
                           );
                         },
@@ -550,7 +634,10 @@ class _HomeState extends State<Home> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Image.asset("lib/assets/images/ghost.png", color: Color.fromARGB(255, 80, 80, 80)),
+                              Image.asset(
+                                "lib/assets/images/ghost.png",
+                                color: Color.fromARGB(255, 80, 80, 80),
+                              ),
                               Padding(
                                 padding: const EdgeInsets.only(top: 10.0),
                                 child: Text(
@@ -569,7 +656,9 @@ class _HomeState extends State<Home> {
                         ),
                       )
               // Still in loading phase!
-              : Center(child: CircularProgressIndicator(color: appTheme.accentColor)),
+              : Center(
+                  child: CircularProgressIndicator(color: appTheme.accentColor),
+                ),
         ),
       ],
     );

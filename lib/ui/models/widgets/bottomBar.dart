@@ -4,10 +4,7 @@ class BottomBarItem {
   final String title;
   final Widget icon;
 
-  BottomBarItem({
-    required this.title,
-    required this.icon,
-  });
+  BottomBarItem({required this.title, required this.icon});
 }
 
 class LexStreamBottomBar extends StatefulWidget {
@@ -40,12 +37,16 @@ class _LexStreamBottomBarState extends State<LexStreamBottomBar> {
   @override
   void initState() {
     super.initState();
-    widget.controller.currentIndexNotifier.addListener(_onControllerIndexChanged);
+    widget.controller.currentIndexNotifier.addListener(
+      _onControllerIndexChanged,
+    );
   }
 
   @override
   void dispose() {
-    widget.controller.currentIndexNotifier.removeListener(_onControllerIndexChanged);
+    widget.controller.currentIndexNotifier.removeListener(
+      _onControllerIndexChanged,
+    );
     super.dispose();
   }
 
@@ -86,12 +87,17 @@ class _LexStreamBottomBarState extends State<LexStreamBottomBar> {
                         alignment: Alignment.bottomCenter,
                       );
                     },
-                    duration: Duration(milliseconds: widget.controller.animDuration),
+                    duration: Duration(
+                      milliseconds: widget.controller.animDuration,
+                    ),
                     child: isSelected
                         ? Text(
                             e.title,
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: widget.accentColor, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              color: widget.accentColor,
+                              fontWeight: FontWeight.bold,
+                            ),
                           )
                         : e.icon,
                   ),
@@ -103,7 +109,11 @@ class _LexStreamBottomBarState extends State<LexStreamBottomBar> {
               duration: Duration(milliseconds: widget.controller.animDuration),
               transitionBuilder: (child, animation) {
                 return SlideTransition(
-                    position: animation.drive(Tween<Offset>(begin: Offset(0, 1), end: Offset(0, 0))), child: child);
+                  position: animation.drive(
+                    Tween<Offset>(begin: Offset(0, 1), end: Offset(0, 0)),
+                  ),
+                  child: child,
+                );
               },
               child: isSelected
                   ? Container(
@@ -111,7 +121,10 @@ class _LexStreamBottomBarState extends State<LexStreamBottomBar> {
                       width: (widget.width / widget.items.length) - 20,
                       decoration: BoxDecoration(
                         color: widget.accentColor,
-                        borderRadius: BorderRadius.only(topLeft: Radius.circular(5), topRight: Radius.circular(5)),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(5),
+                          topRight: Radius.circular(5),
+                        ),
                       ),
                     )
                   : null,
@@ -125,7 +138,9 @@ class _LexStreamBottomBarState extends State<LexStreamBottomBar> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + widget.bottomPadding),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.paddingOf(context).bottom + widget.bottomPadding,
+      ),
       child: Align(
         alignment: Alignment.bottomCenter,
         // mainAxisAlignment: MainAxisAlignment.end,
@@ -135,9 +150,10 @@ class _LexStreamBottomBarState extends State<LexStreamBottomBar> {
             color: widget.backgroundColor,
             width: widget.width,
             child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                mainAxisSize: MainAxisSize.max,
-                children: generateWidgets()),
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisSize: MainAxisSize.max,
+              children: generateWidgets(),
+            ),
           ),
         ),
       ),
@@ -148,7 +164,11 @@ class _LexStreamBottomBarState extends State<LexStreamBottomBar> {
 class BottomBarView extends StatefulWidget {
   final List<Widget> children;
   final LexStreamBottomBarController controller;
-  const BottomBarView({super.key, required this.children, required this.controller});
+  const BottomBarView({
+    super.key,
+    required this.children,
+    required this.controller,
+  });
 
   @override
   State<BottomBarView> createState() => _BottomBarViewState();
@@ -158,12 +178,16 @@ class _BottomBarViewState extends State<BottomBarView> {
   @override
   void initState() {
     super.initState();
-    widget.controller.currentIndexNotifier.addListener(_onControllerIndexChanged);
+    widget.controller.currentIndexNotifier.addListener(
+      _onControllerIndexChanged,
+    );
   }
 
   @override
   void dispose() {
-    widget.controller.currentIndexNotifier.removeListener(_onControllerIndexChanged);
+    widget.controller.currentIndexNotifier.removeListener(
+      _onControllerIndexChanged,
+    );
     super.dispose();
   }
 
@@ -176,14 +200,16 @@ class _BottomBarViewState extends State<BottomBarView> {
     if (widget.children.length < 2) {
       throw Exception("BottomBarView requires at least 2 children");
     }
-    if ((widget.controller.length - widget.controller.nonViewIndices.length) != widget.children.length) {
+    if ((widget.controller.length - widget.controller.nonViewIndices.length) !=
+        widget.children.length) {
       throw Exception("Index out of bounds");
     }
 
     // Generate list based on available views
-    List<int> viewIndices = List.generate(widget.controller.length, (i) => i)
-        .where((i) => !widget.controller.nonViewIndices.contains(i))
-        .toList();
+    List<int> viewIndices = List.generate(
+      widget.controller.length,
+      (i) => i,
+    ).where((i) => !widget.controller.nonViewIndices.contains(i)).toList();
 
     final activeViewIndex = viewIndices.indexOf(widget.controller.currentIndex);
 
@@ -191,7 +217,7 @@ class _BottomBarViewState extends State<BottomBarView> {
       throw Exception(
         [
           "The index of active views recieved as -1.",
-          "This usually means that you have only provided a non view buttons to controller"
+          "This usually means that you have only provided a non view buttons to controller",
         ].join(" "),
       );
 
@@ -200,10 +226,7 @@ class _BottomBarViewState extends State<BottomBarView> {
       duration: Duration(milliseconds: widget.controller.animDuration),
       reverseDuration: Duration(milliseconds: widget.controller.animDuration),
       transitionBuilder: (Widget child, Animation<double> animation) {
-        return FadeTransition(
-          opacity: animation,
-          child: child,
-        );
+        return FadeTransition(opacity: animation, child: child);
       },
       child: widget.children[activeViewIndex],
     );

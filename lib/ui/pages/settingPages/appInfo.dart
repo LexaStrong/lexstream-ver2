@@ -5,7 +5,6 @@ import 'package:lexstream/ui/models/widgets/contextMenu.dart';
 import 'package:lexstream/ui/models/widgets/clickableItem.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
 import 'package:lexstream/ui/pages/settingPages/logs.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -46,29 +45,28 @@ class _AppInfoSettingState extends State<AppInfoSetting> {
       backgroundColor: appTheme.backgroundColor,
       body: SingleChildScrollView(
         child: Padding(
-            padding: pagePadding(context, bottom: true),
-            child: loaded
-                ? Column(
-                    children: [
-                      settingPagesTitleHeader(context, "App Info"),
-                      SizedBox(height: 20),
-                      _header(),
-                      SizedBox(height: 40),
-                      _linksGroup(),
-                      SizedBox(height: 30),
-                      if (iconPressed)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 20),
-                          child: _codename(),
-                        ),
-                      _footer(),
-                    ],
-                  )
-                : Center(
-                    child: CircularProgressIndicator(
-                      color: appTheme.accentColor,
-                    ),
-                  )),
+          padding: pagePadding(context, bottom: true),
+          child: loaded
+              ? Column(
+                  children: [
+                    settingPagesTitleHeader(context, "App Info"),
+                    SizedBox(height: 20),
+                    _header(),
+                    SizedBox(height: 40),
+                    _linksGroup(),
+                    SizedBox(height: 30),
+                    if (iconPressed)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 20),
+                        child: _codename(),
+                      ),
+                    _footer(),
+                  ],
+                )
+              : Center(
+                  child: CircularProgressIndicator(color: appTheme.accentColor),
+                ),
+        ),
       ),
     );
   }
@@ -80,7 +78,10 @@ class _AppInfoSettingState extends State<AppInfoSetting> {
           onTap: () {
             devTapCounter++;
             if (devTapCounter % 5 == 0) {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => LogScreen()));
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => LogScreen()),
+              );
             }
           },
           onLongPress: () => setState(() {
@@ -90,48 +91,59 @@ class _AppInfoSettingState extends State<AppInfoSetting> {
           child: ContextMenu(
             menuItems: [
               ContextMenuItem(
-                  icon: Icons.open_in_new,
-                  label: "Open secret link",
-                  onClick: () async {
-                    if (await canLaunchUrl(Uri.parse("https://www.youtube.com/watch?v=dQw4w9WgXcQ"))) {
-                      launchUrl(
-                        Uri.parse("https://www.youtube.com/watch?v=dQw4w9WgXcQ&autoplay=1"),
-                      );
-                    }
-                  })
+                icon: Icons.open_in_new,
+                label: "Open secret link",
+                onClick: () async {
+                  if (await canLaunchUrl(
+                    Uri.parse("https://www.youtube.com/watch?v=dQw4w9WgXcQ"),
+                  )) {
+                    launchUrl(
+                      Uri.parse(
+                        "https://www.youtube.com/watch?v=dQw4w9WgXcQ&autoplay=1",
+                      ),
+                    );
+                  }
+                },
+              ),
             ],
             child: Container(
-                child: AnimatedSwitcher(
-              duration: Duration(milliseconds: 400),
-              switchInCurve: Curves.easeOutCubic,
-              switchOutCurve: Curves.easeInCubic,
-              transitionBuilder: (child, animation) {
-                return FadeTransition(
-                  opacity: animation,
-                  child: ScaleTransition(
-                    scale: Tween<double>(begin: 0.95, end: 1.0).animate(animation),
-                    child: child,
-                  ),
-                );
-              },
-              child: iconPressed
-                  ? ShaderMask(
-                      shaderCallback: (bounds) => RadialGradient(
-                              colors: AppVersion.instance.colorCode, center: Alignment.bottomLeft, radius: 1.5)
-                          .createShader(bounds),
-                      blendMode: BlendMode.srcIn,
-                      child: Image.asset(
+              child: AnimatedSwitcher(
+                duration: Duration(milliseconds: 400),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeInCubic,
+                transitionBuilder: (child, animation) {
+                  return FadeTransition(
+                    opacity: animation,
+                    child: ScaleTransition(
+                      scale: Tween<double>(
+                        begin: 0.95,
+                        end: 1.0,
+                      ).animate(animation),
+                      child: child,
+                    ),
+                  );
+                },
+                child: iconPressed
+                    ? ShaderMask(
+                        shaderCallback: (bounds) => RadialGradient(
+                          colors: AppVersion.instance.colorCode,
+                          center: Alignment.bottomLeft,
+                          radius: 1.5,
+                        ).createShader(bounds),
+                        blendMode: BlendMode.srcIn,
+                        child: Image.asset(
+                          'lib/assets/icons/logo_foreground.png',
+                          height: 110,
+                          width: 110,
+                        ),
+                      )
+                    : Image.asset(
                         'lib/assets/icons/logo_foreground.png',
                         height: 110,
                         width: 110,
                       ),
-                    )
-                  : Image.asset(
-                      'lib/assets/icons/logo_foreground.png',
-                      height: 110,
-                      width: 110,
-                    ),
-            )),
+              ),
+            ),
           ),
         ),
         SizedBox(height: 15),
@@ -175,14 +187,19 @@ class _AppInfoSettingState extends State<AppInfoSetting> {
       child: Column(
         children: [
           ClickableItem(
-              onTap: () => launchUrl(
-                    Uri.parse("https://github.com/LexaStrong/LexStream"),
-                    mode: LaunchMode.externalApplication,
-                  ),
-              label: "GitHub Repository",
-              description: "Source code n stuff",
-              suffixIcon: Icon(Icons.arrow_outward_rounded, size: 20, color: appTheme.textSubColor),
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+            onTap: () => launchUrl(
+              Uri.parse("https://github.com/LexaStrong/LexStream"),
+              mode: LaunchMode.externalApplication,
+            ),
+            label: "GitHub Repository",
+            description: "Source code n stuff",
+            suffixIcon: Icon(
+              Icons.arrow_outward_rounded,
+              size: 20,
+              color: appTheme.textSubColor,
+            ),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
           _divider(),
           ClickableItem(
             onTap: () => launchUrl(
@@ -191,18 +208,29 @@ class _AppInfoSettingState extends State<AppInfoSetting> {
             ),
             label: "Report an Issue",
             description: "Found a bug? Let us know!",
-            suffixIcon: Icon(Icons.bug_report_rounded, size: 20, color: appTheme.textSubColor),
+            suffixIcon: Icon(
+              Icons.bug_report_rounded,
+              size: 20,
+              color: appTheme.textSubColor,
+            ),
           ),
           _divider(),
           ClickableItem(
-              onTap: () {
-                Clipboard.setData(ClipboardData(text: "https://github.com/LexaStrong/LexStream"));
-                floatingSnackBar("Repository link copied!");
-              },
-              label: "Share App",
-              description: "Copy link to clipboard",
-              suffixIcon: Icon(Icons.copy_rounded, size: 20, color: appTheme.textSubColor),
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(20))),
+            onTap: () {
+              Clipboard.setData(
+                ClipboardData(text: "https://github.com/LexaStrong/LexStream"),
+              );
+              floatingSnackBar("Repository link copied!");
+            },
+            label: "Share App",
+            description: "Copy link to clipboard",
+            suffixIcon: Icon(
+              Icons.copy_rounded,
+              size: 20,
+              color: appTheme.textSubColor,
+            ),
+            borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
+          ),
         ],
       ),
     );

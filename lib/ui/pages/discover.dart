@@ -1,6 +1,6 @@
 import 'package:lexstream/core/commons/platform_info.dart';
+
 import 'dart:async';
-import 'dart:io';
 import 'dart:ui';
 
 import 'package:lexstream/ui/models/providers/mainNavProvider.dart';
@@ -20,10 +20,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 class Discover extends StatefulWidget {
   final MainNavProvider mainNavProvider;
 
-  const Discover({
-    super.key,
-    required this.mainNavProvider,
-  });
+  const Discover({super.key, required this.mainNavProvider});
 
   @override
   State<Discover> createState() => _DiscoverState();
@@ -33,7 +30,8 @@ class _DiscoverState extends State<Discover> {
   @override
   void initState() {
     super.initState();
-    if (!widget.mainNavProvider.discoverDataLoaded) widget.mainNavProvider.loadDiscoverItems();
+    if (!widget.mainNavProvider.discoverDataLoaded)
+      widget.mainNavProvider.loadDiscoverItems();
     _pageController.addListener(onScroll);
   }
 
@@ -62,7 +60,11 @@ class _DiscoverState extends State<Discover> {
         currentPage = 0;
       if (mounted)
         setState(() {
-          _pageController.animateToPage(currentPage, duration: Duration(milliseconds: 400), curve: Curves.easeOut);
+          _pageController.animateToPage(
+            currentPage,
+            duration: Duration(milliseconds: 400),
+            curve: Curves.easeOut,
+          );
         });
     });
   }
@@ -73,7 +75,8 @@ class _DiscoverState extends State<Discover> {
 
   @override
   Widget build(BuildContext context) {
-    if (!initialTimeOutCalled && widget.mainNavProvider.trendingList.length > 0) {
+    if (!initialTimeOutCalled &&
+        widget.mainNavProvider.trendingList.length > 0) {
       pageTimeout();
       initialTimeOutCalled = true;
     }
@@ -81,23 +84,31 @@ class _DiscoverState extends State<Discover> {
       backgroundColor: appTheme.backgroundColor,
       body: SmartRefresher(
         // reset the controller on build, preventing it from causing error: "Dont use one controller for multiple SmartRefresher"
-        controller: widget.mainNavProvider.discoverRefreshController = RefreshController(initialRefresh: false),
+        controller: widget.mainNavProvider.discoverRefreshController =
+            RefreshController(initialRefresh: false),
         onRefresh: () async {
-          await widget.mainNavProvider.refresh(refreshPage: 1, fromSettings: false);
+          await widget.mainNavProvider.refresh(
+            refreshPage: 1,
+            fromSettings: false,
+          );
         },
         header: WaterDropMaterialHeader(
           backgroundColor: appTheme.backgroundSubColor,
           color: appTheme.accentColor,
         ),
         child: SingleChildScrollView(
-          physics: isHoveredOverScrollList ? NeverScrollableScrollPhysics() : null,
+          physics: isHoveredOverScrollList
+              ? NeverScrollableScrollPhysics()
+              : null,
           child: Column(
             children: [
               Stack(
                 children: [
                   Container(
                     // margin: EdgeInsets.only(top: 30),
-                    height: (PlatformInfo.isWindows || PlatformInfo.isLinux) ? 450 : 370,
+                    height: (PlatformInfo.isWindows || PlatformInfo.isLinux)
+                        ? 450
+                        : 370,
                     // width: double.infinity,
                     child: widget.mainNavProvider.trendingList.length > 0
                         ? _trendingAnimesPageView()
@@ -111,8 +122,12 @@ class _DiscoverState extends State<Discover> {
                   ),
                   Padding(
                     padding: pagePadding(context).copyWith(left: 0),
-                    child: buildHeader("Discover", context, afterNavigation: () => setState(() {})),
-                  )
+                    child: buildHeader(
+                      "Discover",
+                      context,
+                      afterNavigation: () => setState(() {}),
+                    ),
+                  ),
                 ],
               ),
               Row(
@@ -123,7 +138,9 @@ class _DiscoverState extends State<Discover> {
                     child: InkWell(
                       borderRadius: BorderRadius.circular(20),
                       onTap: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => News()));
+                        Navigator.of(
+                          context,
+                        ).push(MaterialPageRoute(builder: (context) => News()));
                       },
                       child: Container(
                         height: 75,
@@ -132,11 +149,10 @@ class _DiscoverState extends State<Discover> {
                           // color: Colors.black,
                           borderRadius: BorderRadius.circular(20),
                           image: DecorationImage(
-                              image: AssetImage(
-                                'lib/assets/images/chisato.jpeg',
-                              ),
-                              fit: BoxFit.cover,
-                              opacity: 0.4),
+                            image: AssetImage('lib/assets/images/chisato.jpeg'),
+                            fit: BoxFit.cover,
+                            opacity: 0.4,
+                          ),
                           border: Border.all(color: appTheme.accentColor),
                         ),
                         child: Center(
@@ -158,7 +174,9 @@ class _DiscoverState extends State<Discover> {
                     child: InkWell(
                       borderRadius: BorderRadius.circular(20),
                       onTap: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => GenresPage()));
+                        Navigator.of(context).push(
+                          MaterialPageRoute(builder: (context) => GenresPage()),
+                        );
                       },
                       child: Container(
                         height: 75,
@@ -167,11 +185,10 @@ class _DiscoverState extends State<Discover> {
                           // color: Colors.black,
                           borderRadius: BorderRadius.circular(20),
                           image: DecorationImage(
-                              image: AssetImage(
-                                'lib/assets/images/mitsuha.jpg',
-                              ),
-                              fit: BoxFit.cover,
-                              opacity: 0.4),
+                            image: AssetImage('lib/assets/images/mitsuha.jpg'),
+                            fit: BoxFit.cover,
+                            opacity: 0.4,
+                          ),
                           border: Border.all(color: appTheme.accentColor),
                         ),
                         child: Center(
@@ -191,11 +208,20 @@ class _DiscoverState extends State<Discover> {
                 ],
               ),
               _itemTitle("Recently updated", recentlyUpdatedScrollController),
-              _scrollList(widget.mainNavProvider.recentlyUpdatedList, recentlyUpdatedScrollController),
+              _scrollList(
+                widget.mainNavProvider.recentlyUpdatedList,
+                recentlyUpdatedScrollController,
+              ),
               _itemTitle("This season", thisSeasonScrollController),
-              _scrollList(widget.mainNavProvider.thisSeason, thisSeasonScrollController),
+              _scrollList(
+                widget.mainNavProvider.thisSeason,
+                thisSeasonScrollController,
+              ),
               _itemTitle("Recommended", recommendedScrollController),
-              _scrollList(widget.mainNavProvider.recommendedList, recommendedScrollController),
+              _scrollList(
+                widget.mainNavProvider.recommendedList,
+                recommendedScrollController,
+              ),
               footSpace(),
             ],
           ),
@@ -205,146 +231,156 @@ class _DiscoverState extends State<Discover> {
   }
 
   SizedBox footSpace() {
-    return SizedBox(
-      height: MediaQuery.of(context).padding.bottom + 60,
-    );
+    return SizedBox(height: MediaQuery.of(context).padding.bottom + 60);
   }
 
   PageView _trendingAnimesPageView() {
     return PageView.builder(
-        pageSnapping: true,
-        controller: _pageController,
-        allowImplicitScrolling: true,
-        onPageChanged: (page) async {
-          currentPage = page;
-          await pageTimeout();
-        },
-        scrollDirection: Axis.horizontal,
-        itemBuilder: (context, index) {
-          final trendingList = widget.mainNavProvider.trendingList;
-          final moddedIndex = index % trendingList.length;
-          final titles = trendingList[moddedIndex].title;
-          final title = titles['english'] ?? titles['romaji'] ?? '';
-          final preferNative = currentUserSettings?.nativeTitle ?? false;
+      pageSnapping: true,
+      controller: _pageController,
+      allowImplicitScrolling: true,
+      onPageChanged: (page) async {
+        currentPage = page;
+        await pageTimeout();
+      },
+      scrollDirection: Axis.horizontal,
+      itemBuilder: (context, index) {
+        final trendingList = widget.mainNavProvider.trendingList;
+        final moddedIndex = index % trendingList.length;
+        final titles = trendingList[moddedIndex].title;
+        final title = titles['english'] ?? titles['romaji'] ?? '';
+        final preferNative = currentUserSettings?.nativeTitle ?? false;
 
-          return GestureDetector(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => Info(
-                    id: trendingList[moddedIndex].id,
-                  ),
-                ),
-              );
-            },
-            child: Container(
-              child: Stack(
-                alignment: Alignment.center,
-                fit: StackFit.expand,
-                children: [
-                  Container(
-                    width: double.infinity,
-                    child: ClipRRect(
-                      child: ImageFiltered(
-                        imageFilter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-                        child: Image.network(
-                          trendingList[moddedIndex].banner ?? trendingList[moddedIndex].cover,
-                          alignment: Alignment((index - page).clamp(-1, 1).toDouble(), 1),
-                          opacity: AlwaysStoppedAnimation(0.5),
-                          frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-                            if (wasSynchronouslyLoaded) return child;
-                            return AnimatedOpacity(
-                              opacity: frame == null ? 0 : 1,
-                              duration: Duration(milliseconds: 150),
-                              child: child,
-                            );
-                          },
-                          height: 360,
-                          fit: BoxFit.cover,
+        return GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => Info(id: trendingList[moddedIndex].id),
+              ),
+            );
+          },
+          child: Container(
+            child: Stack(
+              alignment: Alignment.center,
+              fit: StackFit.expand,
+              children: [
+                Container(
+                  width: double.infinity,
+                  child: ClipRRect(
+                    child: ImageFiltered(
+                      imageFilter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                      child: Image.network(
+                        trendingList[moddedIndex].banner ??
+                            trendingList[moddedIndex].cover,
+                        alignment: Alignment(
+                          (index - page).clamp(-1, 1).toDouble(),
+                          1,
                         ),
+                        opacity: AlwaysStoppedAnimation(0.5),
+                        frameBuilder:
+                            (context, child, frame, wasSynchronouslyLoaded) {
+                              if (wasSynchronouslyLoaded) return child;
+                              return AnimatedOpacity(
+                                opacity: frame == null ? 0 : 1,
+                                duration: Duration(milliseconds: 150),
+                                child: child,
+                              );
+                            },
+                        height: 360,
+                        fit: BoxFit.cover,
                       ),
                     ),
-                    // ),
                   ),
-                  Padding(
-                    padding: EdgeInsets.only(left: 20.0, top: MediaQuery.of(context).padding.top + 50),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(20),
-                          child: CachedNetworkImage(
-                            imageUrl: trendingList[moddedIndex].cover,
-                            height: 170,
-                            width: 120,
-                            fit: BoxFit.cover,
-                            placeholder: (context, url) => Container(
-                              color: appTheme.backgroundSubColor,
-                            )
-                          ),
+                  // ),
+                ),
+                Padding(
+                  padding: EdgeInsets.only(
+                    left: 20.0,
+                    top: MediaQuery.of(context).padding.top + 50,
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: CachedNetworkImage(
+                          imageUrl: trendingList[moddedIndex].cover,
+                          height: 170,
+                          width: 120,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) =>
+                              Container(color: appTheme.backgroundSubColor),
                         ),
-                        Container(
-                          padding: EdgeInsets.only(left: 10, right: 10),
-                          width: 250,
-                          child: Column(
-                            // mainAxisAlignment: MainAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 10.0),
-                                child: Text(
-                                  preferNative ? titles['native'] ?? title : title,
-                                  style: TextStyle(
-                                    color: appTheme.textMainColor,
-                                    fontFamily: 'NunitoSans',
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.bold,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  maxLines: 2,
-                                ),
-                              ),
-                              Text(
-                                trendingList[moddedIndex].genres.join(', '),
+                      ),
+                      Container(
+                        padding: EdgeInsets.only(left: 10, right: 10),
+                        width: 250,
+                        child: Column(
+                          // mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10.0),
+                              child: Text(
+                                preferNative
+                                    ? titles['native'] ?? title
+                                    : title,
                                 style: TextStyle(
-                                    color: appTheme.textMainColor.withAlpha(145),
-                                    fontFamily: 'NunitoSans',
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                    overflow: TextOverflow.ellipsis),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(top: 10),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.star,
-                                      color: appTheme.textMainColor,
-                                      size: 20,
-                                    ),
-                                    Text(
-                                      "${trendingList[moddedIndex].rating != null ? trendingList[moddedIndex].rating! / 10 : '??'}",
-                                      style:
-                                          TextStyle(color: appTheme.textMainColor, fontFamily: "Rubik", fontSize: 17),
-                                    ),
-                                  ],
+                                  color: appTheme.textMainColor,
+                                  fontFamily: 'NunitoSans',
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.bold,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
+                                maxLines: 2,
                               ),
-                            ],
-                          ),
-                        )
-                      ],
-                    ),
+                            ),
+                            Text(
+                              trendingList[moddedIndex].genres.join(', '),
+                              style: TextStyle(
+                                color: appTheme.textMainColor.withAlpha(145),
+                                fontFamily: 'NunitoSans',
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 10),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.star,
+                                    color: appTheme.textMainColor,
+                                    size: 20,
+                                  ),
+                                  Text(
+                                    "${trendingList[moddedIndex].rating != null ? trendingList[moddedIndex].rating! / 10 : '??'}",
+                                    style: TextStyle(
+                                      color: appTheme.textMainColor,
+                                      fontFamily: "Rubik",
+                                      fontSize: 17,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          );
-        });
+          ),
+        );
+      },
+    );
   }
 
   Container _scrollList(List<AnimeCard> list, ScrollController controller) {
@@ -360,9 +396,7 @@ class _DiscoverState extends State<Discover> {
               itemBuilder: (context, index) => list[index],
             )
           : Center(
-              child: CircularProgressIndicator(
-                color: appTheme.accentColor,
-              ),
+              child: CircularProgressIndicator(color: appTheme.accentColor),
             ),
     );
   }
@@ -374,11 +408,11 @@ class _DiscoverState extends State<Discover> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: basicTextStyle("Rubik", 20),
-          ),
-          if (PlatformInfo.isWindows || PlatformInfo.isLinux) ScrollingList.scrollButtons(controller) else SizedBox.shrink()
+          Text(title, style: basicTextStyle("Rubik", 20)),
+          if (PlatformInfo.isWindows || PlatformInfo.isLinux)
+            ScrollingList.scrollButtons(controller)
+          else
+            SizedBox.shrink(),
         ],
       ),
     );

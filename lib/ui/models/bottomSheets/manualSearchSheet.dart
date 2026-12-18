@@ -8,7 +8,12 @@ class ManualSearchSheet extends StatefulWidget {
   final String searchString;
   final String source;
   final String anilistId;
-  const ManualSearchSheet({super.key, required this.searchString, required this.source, required this.anilistId});
+  const ManualSearchSheet({
+    super.key,
+    required this.searchString,
+    required this.source,
+    required this.anilistId,
+  });
 
   @override
   State<ManualSearchSheet> createState() => _ManualSearchSheetState();
@@ -34,12 +39,20 @@ class _ManualSearchSheetState extends State<ManualSearchSheet> {
         searching = true;
       });
     try {
-      final res = await SourceManager.instance.searchInSource(widget.source, searchTerm);
+      final res = await SourceManager.instance.searchInSource(
+        widget.source,
+        searchTerm,
+      );
       for (final item in res) {
         searchResults.add(
           GestureDetector(
             onTap: () async {
-              await saveAnimeSpecificPreference(widget.anilistId, AnimeSpecificPreference(manualSearchQuery: item['name'] ?? searchTerm));
+              await saveAnimeSpecificPreference(
+                widget.anilistId,
+                AnimeSpecificPreference(
+                  manualSearchQuery: item['name'] ?? searchTerm,
+                ),
+              );
               Navigator.of(context).pop(item);
             },
             child: Container(
@@ -51,20 +64,31 @@ class _ManualSearchSheetState extends State<ManualSearchSheet> {
                     width: 100,
                     margin: EdgeInsets.only(bottom: 5),
                     clipBehavior: Clip.hardEdge,
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
                     child: Image.network(
                       item['imageUrl'] ?? '',
                       fit: BoxFit.cover,
                       height: 140,
                       width: 100,
                       errorBuilder: (context, error, stackTrace) {
-                        return Center(child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image.asset("lib/assets/images/ghost.png", color: appTheme.textMainColor,),
-                            Text("Couldn't load image", textAlign: TextAlign.center, style: TextStyle(fontSize: 12),),
-                          ],
-                        ));
+                        return Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(
+                                "lib/assets/images/ghost.png",
+                                color: appTheme.textMainColor,
+                              ),
+                              Text(
+                                "Couldn't load image",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: 12),
+                              ),
+                            ],
+                          ),
+                        );
                       },
                     ),
                   ),
@@ -79,7 +103,7 @@ class _ManualSearchSheetState extends State<ManualSearchSheet> {
                     ),
                     maxLines: 2,
                     textAlign: TextAlign.left,
-                  )
+                  ),
                 ],
               ),
             ),
@@ -98,7 +122,12 @@ class _ManualSearchSheetState extends State<ManualSearchSheet> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(right: 15, left: 15, top: 10, bottom: MediaQuery.of(context).padding.bottom),
+      padding: EdgeInsets.only(
+        right: 15,
+        left: 15,
+        top: 10,
+        bottom: MediaQuery.of(context).padding.bottom,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -109,26 +138,34 @@ class _ManualSearchSheetState extends State<ManualSearchSheet> {
               onSubmitted: (val) => search(val),
               controller: searchBarController,
               focusNode: searchBarFocusNode,
-              style: TextStyle(color: appTheme.textMainColor, fontFamily: "NotoSans", fontWeight: FontWeight.bold),
+              style: TextStyle(
+                color: appTheme.textMainColor,
+                fontFamily: "NotoSans",
+                fontWeight: FontWeight.bold,
+              ),
               autocorrect: false,
               decoration: InputDecoration(
-                contentPadding: EdgeInsets.only(top: 5, bottom: 5, left: 15, right: 20),
+                contentPadding: EdgeInsets.only(
+                  top: 5,
+                  bottom: 5,
+                  left: 15,
+                  right: 20,
+                ),
                 labelText: "search",
                 labelStyle: TextStyle(
-                    fontFamily: "Poppins",
-                    fontWeight: FontWeight.bold,
-                    color: searchBarFocusNode.hasFocus ? appTheme.accentColor : appTheme.textMainColor),
+                  fontFamily: "Poppins",
+                  fontWeight: FontWeight.bold,
+                  color: searchBarFocusNode.hasFocus
+                      ? appTheme.accentColor
+                      : appTheme.textMainColor,
+                ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
-                  borderSide: BorderSide(
-                    color: appTheme.accentColor,
-                  ),
+                  borderSide: BorderSide(color: appTheme.accentColor),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
-                  borderSide: BorderSide(
-                    color: appTheme.textMainColor,
-                  ),
+                  borderSide: BorderSide(color: appTheme.textMainColor),
                 ),
               ),
             ),
@@ -137,9 +174,7 @@ class _ManualSearchSheetState extends State<ManualSearchSheet> {
             child: Container(
               // height: 350,
               // margin: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
-              padding: EdgeInsets.only(
-                top: 10,
-              ),
+              padding: EdgeInsets.only(top: 10),
               child: searching
                   ? Center(
                       child: CircularProgressIndicator(
@@ -147,29 +182,36 @@ class _ManualSearchSheetState extends State<ManualSearchSheet> {
                       ),
                     )
                   : searchResults.isEmpty
-                      ? Center(
-                          child: Text(
-                            "No Results!",
-                            style: TextStyle(
-                              color: appTheme.textMainColor,
-                              fontFamily: "NunitoSans",
-                              fontWeight: FontWeight.bold,
-                              fontSize: 18,
-                            ),
-                          ),
-                        )
-                      : GridView.builder(
-                          gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                              maxCrossAxisExtent: 130, mainAxisSpacing: 15, crossAxisSpacing: 15, mainAxisExtent: 190),
-                          itemCount: searchResults.length,
-                          shrinkWrap: true,
-                          padding: EdgeInsets.only(left: 5, right: 5, top: 10),
-                          itemBuilder: (context, index) {
-                            return MouseRegion(cursor: SystemMouseCursors.click, child: searchResults[index]);
-                          },
+                  ? Center(
+                      child: Text(
+                        "No Results!",
+                        style: TextStyle(
+                          color: appTheme.textMainColor,
+                          fontFamily: "NunitoSans",
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
                         ),
+                      ),
+                    )
+                  : GridView.builder(
+                      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                        maxCrossAxisExtent: 130,
+                        mainAxisSpacing: 15,
+                        crossAxisSpacing: 15,
+                        mainAxisExtent: 190,
+                      ),
+                      itemCount: searchResults.length,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.only(left: 5, right: 5, top: 10),
+                      itemBuilder: (context, index) {
+                        return MouseRegion(
+                          cursor: SystemMouseCursors.click,
+                          child: searchResults[index],
+                        );
+                      },
+                    ),
             ),
-          )
+          ),
         ],
       ),
     );

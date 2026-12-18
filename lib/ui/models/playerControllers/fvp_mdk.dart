@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
 import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
 import 'package:lexstream/ui/models/playerControllers/videoController.dart';
@@ -42,20 +43,22 @@ class FvpWrapper implements VideoController {
   @override
   Widget getWidget() {
     return AspectRatio(
-        aspectRatio: 16 / 9,
-        child: ValueListenableBuilder(
-            valueListenable: _player.textureId,
-            builder: (context, value, child) {
-              return value != null
-                  ? Texture(
-                      textureId: value,
-                    )
-                  : Container();
-            }));
+      aspectRatio: 16 / 9,
+      child: ValueListenableBuilder(
+        valueListenable: _player.textureId,
+        builder: (context, value, child) {
+          return value != null ? Texture(textureId: value) : Container();
+        },
+      ),
+    );
   }
 
   @override
-  Future<void> initiateVideo(String url, {Map<String, String>? headers = null, bool offline = false}) async {
+  Future<void> initiateVideo(
+    String url, {
+    Map<String, String>? headers = null,
+    bool offline = false,
+  }) async {
     _player.state = mdk.PlaybackState.stopped;
 
     _player.setMedia('', mdk.MediaType.audio);
@@ -77,7 +80,9 @@ class FvpWrapper implements VideoController {
     }
 
     if (headers != null && headers.isNotEmpty) {
-      final headerStr = headers.entries.map((e) => '${e.key}: ${e.value}').join('\r\n') + '\r\n';
+      final headerStr =
+          headers.entries.map((e) => '${e.key}: ${e.value}').join('\r\n') +
+          '\r\n';
       _player.setProperty('avio.headers', headerStr);
       _player.setProperty('headers', headerStr);
     }
@@ -137,7 +142,8 @@ class FvpWrapper implements VideoController {
     final audioTracks = _player.mediaInfo.audio;
     if (audioTracks == null || audioTracks.isEmpty) return [];
     return audioTracks.map((track) {
-      final lang = track.metadata['language'] ?? track.metadata['LANGUAGE'] ?? 'und';
+      final lang =
+          track.metadata['language'] ?? track.metadata['LANGUAGE'] ?? 'und';
       final title = track.metadata['title'] ?? track.metadata['TITLE'] ?? lang;
       return AudioStream(
         groupId: track.index.toString(),
@@ -152,7 +158,7 @@ class FvpWrapper implements VideoController {
   @override
   Future<void> setAudioTrack(AudioStream aud) async {
     print("Setting audio track: ${aud.language}");
-    
+
     // final currentPos = _player.position ?? 0;
     // final wasPlaying = _player.state == mdk.PlaybackState.playing;
 

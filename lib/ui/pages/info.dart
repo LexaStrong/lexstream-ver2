@@ -1,5 +1,4 @@
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'dart:io';
 
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
 import 'package:lexstream/ui/pages/info/infoDesktop.dart';
@@ -16,7 +15,8 @@ class Info extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => InfoProvider(id, initialSection: initialSection)..init(),
+      create: (context) =>
+          InfoProvider(id, initialSection: initialSection)..init(),
       builder: (context, child) {
         if (PlatformInfo.isWindows ||
             PlatformInfo.isLinux ||

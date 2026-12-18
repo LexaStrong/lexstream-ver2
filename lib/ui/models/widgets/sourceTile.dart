@@ -5,11 +5,7 @@ import 'package:flutter/material.dart';
 class SourceTile extends StatefulWidget {
   final VideoStream source;
   final VoidCallback onTap;
-  const SourceTile({
-    super.key,
-    required this.source,
-    required this.onTap,
-  });
+  const SourceTile({super.key, required this.source, required this.onTap});
 
   @override
   State<SourceTile> createState() => _SourceTileState();
@@ -36,10 +32,14 @@ class _SourceTileState extends State<SourceTile> {
           duration: Duration(milliseconds: 100),
           padding: EdgeInsets.symmetric(vertical: 14, horizontal: 20),
           decoration: BoxDecoration(
-            color: hovered ? appTheme.backgroundSubColor.withAlpha(242) : appTheme.backgroundSubColor,
+            color: hovered
+                ? appTheme.backgroundSubColor.withAlpha(242)
+                : appTheme.backgroundSubColor,
             borderRadius: BorderRadius.circular(15),
             border: Border.all(
-              color: hovered ? appTheme.accentColor.withAlpha(178) : Colors.transparent,
+              color: hovered
+                  ? appTheme.accentColor.withAlpha(178)
+                  : Colors.transparent,
               width: 1.5,
             ),
             boxShadow: [
@@ -52,7 +52,11 @@ class _SourceTileState extends State<SourceTile> {
           ),
           child: Row(
             children: [
-              Icon(Icons.video_library_rounded, color: appTheme.accentColor, size: 24),
+              Icon(
+                Icons.video_library_rounded,
+                color: appTheme.accentColor,
+                size: 24,
+              ),
               SizedBox(width: 12),
               Expanded(
                 child: Column(
