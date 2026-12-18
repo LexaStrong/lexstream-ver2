@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:lexstream/core/app/logging.dart';
 import 'package:lexstream/core/app/values.dart';
 import 'package:lexstream/core/database/anilist/mutations.dart';
@@ -26,11 +27,12 @@ class AnilistApiException implements Exception {
 
 class Anilist extends Database implements Tracker {
   Future<List<AnilistSearchResult>> search(String query) async {
+    final encodedQuery = jsonEncode(query.trim());
     final gquery =
         '''
             query {
                 Page(perPage: 15) {
-                    media(search: "$query", type: ANIME, isAdult: false) {
+                    media(search: $encodedQuery, type: ANIME, isAdult: false) {
                         id
                         idMal
                         title {

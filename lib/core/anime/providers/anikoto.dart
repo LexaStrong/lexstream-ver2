@@ -22,7 +22,8 @@ class Anikoto implements AnimeProvider {
 
   @override
   Future<List<Map<String, String?>>> search(String query) async {
-    final url = "$_ajaxUrl/anime/search?keyword=$query";
+    final encoded = Uri.encodeQueryComponent(query.trim());
+    final url = "$_ajaxUrl/anime/search?keyword=$encoded";
     final sr = <Map<String, String?>>[];
     final res = await get(
       Uri.parse(url),

@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:lexstream/core/app/logging.dart';
 import 'package:lexstream/core/app/values.dart';
+import 'package:lexstream/core/network/web_proxy.dart';
 import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
 import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
 import 'package:lexstream/ui/models/playerControllers/videoController.dart';
@@ -61,15 +63,28 @@ class FvpWrapper implements VideoController {
     await controller.dispose();
     controllerInitialized = false;
 
-    controller = offline
-        ? VideoPlayerController.file(File(url))
-        : VideoPlayerController.networkUrl(
-            Uri.parse(url),
-            httpHeaders: {
-              'User-Agent': AppValues.defaultClientUserAgent,
+    final effectiveUrl = (!offline && kIsWeb)
+        ? WebProxy.proxiedVideoUrl(
+            url,
+            headers: {
+              if (AppValues.defaultClientUserAgent.isNotEmpty)
+                'User-Agent': AppValues.defaultClientUserAgent,
               ...(headers ?? const {}),
             },
-          );
+          )
+        : url;
+
+    controller = offline
+        ? VideoPlayerController.file(File(url))
+        : kIsWeb
+            ? VideoPlayerController.networkUrl(Uri.parse(effectiveUrl))
+            : VideoPlayerController.networkUrl(
+                Uri.parse(effectiveUrl),
+                httpHeaders: {
+                  'User-Agent': AppValues.defaultClientUserAgent,
+                  ...(headers ?? const {}),
+                },
+              );
 
     controllerInitialized = true;
 

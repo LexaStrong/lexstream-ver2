@@ -108,70 +108,80 @@ class ServerSelectionBottomSheetState
         }
       }
     } else {
-      await src.getStreams(
-        widget.provider.selectedSource.identifier,
-        widget.provider.epLinks[widget.episodeIndex].episodeLink,
-        dub: provider.preferDubs,
-        metadata: provider.epLinks[widget.episodeIndex].metadata,
-        (list, finished) {
-          if (mounted)
-            setState(() {
-              streamSources = streamSources + list;
-              if (finished) {
-                _isLoading = (widget.type == ServerSheetType.download)
-                    ? true
-                    : false;
+      try {
+        await src.getStreams(
+          widget.provider.selectedSource.identifier,
+          widget.provider.epLinks[widget.episodeIndex].episodeLink,
+          dub: provider.preferDubs,
+          metadata: provider.epLinks[widget.episodeIndex].metadata,
+          (list, finished) {
+            if (mounted)
+              setState(() {
+                streamSources = streamSources + list;
+                if (finished) {
+                  _isLoading = (widget.type == ServerSheetType.download)
+                      ? true
+                      : false;
 
-                // we're checking for "_isLoading" since its on download mode if its still on loading.
-                // by doing this, we can just skip a equality check.
-                if (widget.provider.previouslyUsedServer != null &&
-                    userPreferences?.autoSelectPreviouslyUsedServer == true &&
-                    !_isLoading) {
-                  final autoSelected = streamSources.firstWhereOrNull(
-                    (element) =>
-                        element.server ==
-                            widget.provider.previouslyUsedServer &&
-                        element.quality ==
-                            widget.provider.previouslyUsedServerQuality,
-                  );
-                  if (autoSelected != null) {
-                    _navigateToPlayer(
-                      title,
-                      streamSources.indexOf(autoSelected),
+                  // we're checking for "_isLoading" since its on download mode if its still on loading.
+                  // by doing this, we can just skip a equality check.
+                  if (widget.provider.previouslyUsedServer != null &&
+                      userPreferences?.autoSelectPreviouslyUsedServer == true &&
+                      !_isLoading) {
+                    final autoSelected = streamSources.firstWhereOrNull(
+                      (element) =>
+                          element.server ==
+                              widget.provider.previouslyUsedServer &&
+                          element.quality ==
+                              widget.provider.previouslyUsedServerQuality,
                     );
+                    if (autoSelected != null) {
+                      _navigateToPlayer(
+                        title,
+                        streamSources.indexOf(autoSelected),
+                      );
+                    }
                   }
                 }
-              }
-              if (widget.type == ServerSheetType.download) {
-                list.forEach((element) async {
-                  // HLS master playlists and DASH manifests expand into multiple qualities
-                  if (StreamResolver.isExpandable(element)) {
-                    await getQualities(element);
-                  } else {
-                    qualities.add(
-                      DownloadStreamOptions(
-                        videoStream: QualityStream(
-                          quality: element.quality,
-                          url: element.url,
-                          resolution: "??",
+                if (widget.type == ServerSheetType.download) {
+                  list.forEach((element) async {
+                    // HLS master playlists and DASH manifests expand into multiple qualities
+                    if (StreamResolver.isExpandable(element)) {
+                      await getQualities(element);
+                    } else {
+                      qualities.add(
+                        DownloadStreamOptions(
+                          videoStream: QualityStream(
+                            quality: element.quality,
+                            url: element.url,
+                            resolution: "??",
+                          ),
+                          audioStreams: const [],
+                          server:
+                              "${element.server}  ${element.backup ? "- backup" : ""}",
+                          subtitleUrl: element.subtitle,
+                          headers: element.customHeaders ?? {},
                         ),
-                        audioStreams: const [],
-                        server:
-                            "${element.server}  ${element.backup ? "- backup" : ""}",
-                        subtitleUrl: element.subtitle,
-                        headers: element.customHeaders ?? {},
-                      ),
-                    );
-                  }
-                });
-                if (mounted)
-                  setState(() {
-                    _isLoading = false;
+                      );
+                    }
                   });
-              }
-            });
-        },
-      );
+                  if (mounted)
+                    setState(() {
+                      _isLoading = false;
+                    });
+                }
+              });
+          },
+        );
+      } catch (err) {
+        Logs.app.log("Failed to fetch streams: $err");
+        if (mounted) {
+          setState(() {
+            _isLoading = false;
+          });
+          floatingSnackBar("Failed to load servers. Try another provider.");
+        }
+      }
     }
   }
 

@@ -150,6 +150,61 @@
   
   
   
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+  <script>
+    // Attach hls.js automatically when video_player_web assigns an .m3u8 URL on browsers without native HLS.
+    (function () {
+      function isHlsUrl(src) {
+        if (!src) return false;
+        if (src.indexOf('.m3u8') !== -1) return true;
+        try {
+          const u = new URL(src, window.location.origin);
+          const inner = u.searchParams.get('url');
+          return inner ? inner.indexOf('.m3u8') !== -1 : false;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function attachHlsIfNeeded(video) {
+        if (!video || !window.Hls || !window.Hls.isSupported()) return;
+        const src = video.currentSrc || video.getAttribute('src') || video.src;
+        if (!isHlsUrl(src) || video.canPlayType('application/vnd.apple.mpegurl')) return;
+        if (video._lexHlsUrl === src) return;
+        if (video._lexHls) {
+          video._lexHls.destroy();
+        }
+        const hls = new window.Hls({ enableWorker: true });
+        video._lexHls = hls;
+        video._lexHlsUrl = src;
+        hls.loadSource(src);
+        hls.attachMedia(video);
+      }
+
+      const observer = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          if (m.type === 'attributes' && m.target.tagName === 'VIDEO' && m.attributeName === 'src') {
+            attachHlsIfNeeded(m.target);
+          }
+          for (const node of m.addedNodes || []) {
+            if (node.tagName === 'VIDEO') {
+              attachHlsIfNeeded(node);
+            } else if (node.querySelectorAll) {
+              node.querySelectorAll('video').forEach(attachHlsIfNeeded);
+            }
+          }
+        }
+      });
+
+      observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['src'],
+      });
+    })();
+  </script>
+
   <script>
     window.addEventListener('load', function(ev) {
       // Download main.dart.js

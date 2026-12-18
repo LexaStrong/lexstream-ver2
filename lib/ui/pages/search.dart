@@ -7,6 +7,7 @@ import 'package:lexstream/core/data/preferences.dart';
 import 'package:lexstream/core/data/models.dart';
 import 'package:lexstream/core/database/handler/handler.dart';
 import 'package:lexstream/core/database/types.dart';
+import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:lexstream/ui/models/widgets/cards.dart';
 import 'package:lexstream/ui/models/widgets/cards/animeCardExtended.dart';
 import 'package:lexstream/ui/models/widgets/header.dart';
@@ -35,23 +36,38 @@ class _SearchState extends State<Search> {
   Future addCards(String query) async {
     results = []; //for cleaning the UI
     exactMatches = [];
-    final searchResults = await db.search(query);
-    results = []; //for removing the data from previous search invokation due to debouncing
-    exactMatches = [];
-    if (searchResults.length == 0)
-      return setState(() {
-        _searching = false;
-      });
-    searchResults.forEach((ele) {
-      final String title = ele.title['english'] ?? ele.title['romaji'] ?? '';
-      results.add(ele);
-      if (query.toLowerCase() == title.toLowerCase()) {
-        exactMatches.add(ele);
+    try {
+      final searchResults = await db.search(query);
+      results = []; //for removing the data from previous search invokation due to debouncing
+      exactMatches = [];
+      if (searchResults.isEmpty) {
+        if (mounted) {
+          setState(() {
+            _searching = false;
+          });
+        }
+        return;
       }
-    });
-    setState(() {
-      _searching = false;
-    });
+      for (final ele in searchResults) {
+        final String title = ele.title['english'] ?? ele.title['romaji'] ?? '';
+        results.add(ele);
+        if (query.toLowerCase() == title.toLowerCase()) {
+          exactMatches.add(ele);
+        }
+      }
+      if (mounted) {
+        setState(() {
+          _searching = false;
+        });
+      }
+    } catch (err) {
+      if (mounted) {
+        setState(() {
+          _searching = false;
+        });
+        floatingSnackBar("Search failed. Please try again.");
+      }
+    }
   }
 
   @override

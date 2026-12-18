@@ -95,7 +95,7 @@ class AnimeOnsen extends AnimeProvider {
 
   @override
   Future<List<Map<String, String?>>> search(String query) async {
-    query = query.replaceAll("-", "");
+    query = Uri.encodeComponent(query.replaceAll("-", "").trim());
     final baseUrl = "https://api.animeonsen.xyz/v4/search/$query";
 
     final headers = {

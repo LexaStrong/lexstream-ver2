@@ -9,7 +9,8 @@ class AniZone extends AnimeProvider {
 
   @override
   Future<List<Map<String, String?>>> search(String query) async {
-    final url = "$baseUrl/anime?search=$query";
+    final encoded = Uri.encodeQueryComponent(query.trim());
+    final url = "$baseUrl/anime?search=$encoded";
     final res = await get(
       Uri.parse(url),
       cacheDuration: const Duration(minutes: 5),

@@ -10,6 +10,7 @@ import 'package:lexstream/core/app/values.dart';
 import 'package:lexstream/core/network/caching/cache_manager.dart';
 import 'package:lexstream/core/network/caching/domain/cache_entry.dart';
 import 'package:lexstream/core/network/http_response.dart';
+import 'package:lexstream/core/network/web_proxy.dart';
 
 class HTTP {
   HTTP._internal({CacheManager? cacheManager})
@@ -91,13 +92,25 @@ class HTTP {
     }
 
     if (kIsWeb) {
-      final webReq = pkg_http.Request(method, uri);
-      headers?.forEach((k, v) {
-        final lower = k.toLowerCase();
-        if (lower != 'user-agent' && lower != 'referer' && lower != 'origin') {
-          webReq.headers[k] = v;
+      final useProxy = WebProxy.shouldProxy(uri);
+      final targetUri = useProxy ? WebProxy.proxiedRequestUri(uri, headers: headers) : uri;
+      final webReq = pkg_http.Request(method, targetUri);
+      if (!useProxy) {
+        headers?.forEach((k, v) {
+          final lower = k.toLowerCase();
+          if (lower != 'user-agent' && lower != 'referer' && lower != 'origin') {
+            webReq.headers[k] = v;
+          }
+        });
+      } else {
+        final contentType = headers?.entries
+            .where((e) => e.key.toLowerCase() == 'content-type')
+            .firstOrNull
+            ?.value;
+        if (contentType != null) {
+          webReq.headers['content-type'] = contentType;
         }
-      });
+      }
 
       if (body != null) {
         final contentTypeEntry = headers?.entries.where((e) => e.key.toLowerCase() == 'content-type').firstOrNull;
