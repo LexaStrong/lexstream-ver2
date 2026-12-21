@@ -1,0 +1,9 @@
+[build]
+  command = "bash scripts/netlify-build.sh"
+  publish = "build/web"
+
+# Single-page app fallback so deep links load the Flutter app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
