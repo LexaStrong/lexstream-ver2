@@ -228,16 +228,18 @@ class MainNavProvider extends ChangeNotifier {
   /// Fetch the trending list from Anilist API
   Future<void> getTrendingList() async {
     final list = await Anilist().getTrending();
-    _trendingList = list.sublist(0, 20);
+    _trendingList = list.take(20).toList();
+    notifyListeners();
   }
 
   /// Fetch the recommended list from Anilist API
   Future<void> getRecommended() async {
     final list = await AnilistQueries().getRecommendedAnimes();
     _recommendedListData = list;
+    _recommendedList.clear();
     for (final item in list) {
       final title = item.title['english'] ?? item.title['romaji'] ?? '';
-      recommendedList.add(
+      _recommendedList.add(
         Cards.animeCard(
           item.id,
           (currentUserSettings?.nativeTitle ?? false)
@@ -419,16 +421,21 @@ class MainNavProvider extends ChangeNotifier {
   Future<void> loadDiscoverItems() async {
     try {
       await Future.wait([
-        getTrendingList(),
-        getRecentlyUpdated(),
-        getRecommended(),
+        getTrendingList().catchError((e) {
+          Logs.app.log("Error loading trending list: $e");
+        }),
+        getRecentlyUpdated().catchError((e) {
+          Logs.app.log("Error loading recently updated list: $e");
+        }),
+        getRecommended().catchError((e) {
+          Logs.app.log("Error loading recommended list: $e");
+        }),
       ]);
       discoverDataLoaded = true;
     } catch (e) {
       Logs.app.log("Error loading discover items: $e");
       discoverDataLoaded = false;
-      if (currentUserSettings!.showErrors != null &&
-          currentUserSettings!.showErrors!)
+      if (currentUserSettings?.showErrors ?? false)
         floatingSnackBar(e.toString(), waitForPreviousToFinish: true);
     }
   }
