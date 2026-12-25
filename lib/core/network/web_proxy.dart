@@ -36,11 +36,18 @@ class WebProxy {
     return uri.scheme == 'http' || uri.scheme == 'https';
   }
 
-  static Uri proxiedRequestUri(Uri target, {Map<String, String>? headers}) {
+  static Uri proxiedRequestUri(
+    Uri target, {
+    Map<String, String>? headers,
+    String? filename,
+  }) {
     if (!shouldProxy(target)) return target;
     final params = <String, String>{'url': target.toString()};
     if (headers != null && headers.isNotEmpty) {
       params['headers'] = jsonEncode(headers);
+    }
+    if (filename != null && filename.isNotEmpty) {
+      params['filename'] = filename;
     }
     if (_customProxyBase != null) {
       return _customProxyBase!.replace(queryParameters: params);
@@ -48,10 +55,14 @@ class WebProxy {
     return Uri.base.replace(path: '/api/proxy', queryParameters: params);
   }
 
-  static String proxiedVideoUrl(String url, {Map<String, String>? headers}) {
+  static String proxiedVideoUrl(
+    String url, {
+    Map<String, String>? headers,
+    String? filename,
+  }) {
     if (!kIsWeb) return url;
     final parsed = Uri.tryParse(url);
     if (parsed == null || !shouldProxy(parsed)) return url;
-    return proxiedRequestUri(parsed, headers: headers).toString();
+    return proxiedRequestUri(parsed, headers: headers, filename: filename).toString();
   }
 }

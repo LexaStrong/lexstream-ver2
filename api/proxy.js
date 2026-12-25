@@ -187,6 +187,11 @@ export default async function handler(req, res) {
       }
       res.setHeader(k, v);
     }
+    const filename = req.query?.filename;
+    if (filename && typeof filename === 'string') {
+      const safeName = filename.replace(/["\\\r\n]/g, '_');
+      res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+    }
 
     const arrayBuf = await upstream.arrayBuffer();
     res.send(Buffer.from(arrayBuf));

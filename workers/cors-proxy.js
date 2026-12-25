@@ -174,6 +174,11 @@ export default {
       }
       resHeaders.set(k, v);
     }
+    const filename = reqUrl.searchParams.get('filename');
+    if (filename) {
+      const safeName = filename.replace(/["\\\r\n]/g, '_');
+      resHeaders.set('Content-Disposition', `attachment; filename="${safeName}"`);
+    }
     for (const [k, v] of Object.entries(corsHeaders())) {
       resHeaders.set(k, v);
     }

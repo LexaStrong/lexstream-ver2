@@ -105,8 +105,8 @@ flutter_native_splash:
   android: true
   ios: true
   web: false
-  color: "#181818"
-  color_dark: "#181818"
+  color: "#0B1120"
+  color_dark: "#0B1120"
   image: "lib/assets/icons/logo_foreground_splash.png"
   image_dark: "lib/assets/icons/logo_foreground_splash.png"
 
