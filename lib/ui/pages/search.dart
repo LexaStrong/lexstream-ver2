@@ -2,9 +2,16 @@ import 'package:lexstream/core/commons/platform_info.dart';
 
 import 'dart:async';
 
+import 'package:hive/hive.dart';
 import 'package:lexstream/core/app/runtimeDatas.dart';
+import 'package:lexstream/core/commons/enums.dart';
+import 'package:lexstream/core/commons/enums/hiveEnums.dart';
+import 'package:lexstream/core/data/onboarding.dart';
 import 'package:lexstream/core/data/preferences.dart';
 import 'package:lexstream/core/data/models.dart';
+import 'package:lexstream/core/database/anilist/anilist.dart';
+import 'package:lexstream/core/database/anilist/queries.dart';
+import 'package:lexstream/core/database/anilist/types.dart';
 import 'package:lexstream/core/database/handler/handler.dart';
 import 'package:lexstream/core/database/types.dart';
 import 'package:lexstream/ui/models/snackBar.dart';
@@ -24,6 +31,12 @@ class Search extends StatefulWidget {
 class _SearchState extends State<Search> {
   List<DatabaseSearchResult> results = [];
   List<DatabaseSearchResult> exactMatches = [];
+  List<String> _recentSearches = [];
+  List<AnimeCardData> _suggestedAnimes = [];
+  bool _loadingSuggestions = false;
+
+  static const String _historyKey = 'search_history';
+  static const int _maxHistory = 12;
 
   TextEditingController textEditingController = TextEditingController();
 
@@ -33,9 +46,102 @@ class _SearchState extends State<Search> {
 
   final db = DatabaseHandler();
 
+  Future<void> _loadSearchHistory() async {
+    try {
+      final box = await Hive.openBox(HiveBox.lexstream.boxName);
+      final raw = box.get(_historyKey);
+      await box.close();
+      if (raw is List && mounted) {
+        setState(() {
+          _recentSearches = raw.map((e) => e.toString()).toList();
+        });
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _saveSearchTerm(String query) async {
+    final trimmed = query.trim();
+    if (trimmed.length <= 2) return;
+    final updated = [
+      trimmed,
+      ..._recentSearches.where((e) => e.toLowerCase() != trimmed.toLowerCase()),
+    ].take(_maxHistory).toList();
+    if (mounted) {
+      setState(() {
+        _recentSearches = updated;
+      });
+    }
+    try {
+      final box = await Hive.openBox(HiveBox.lexstream.boxName);
+      await box.put(_historyKey, updated);
+      await box.close();
+    } catch (_) {}
+  }
+
+  Future<void> _removeSearchTerm(String term) async {
+    final updated = _recentSearches.where((e) => e != term).toList();
+    setState(() {
+      _recentSearches = updated;
+    });
+    try {
+      final box = await Hive.openBox(HiveBox.lexstream.boxName);
+      await box.put(_historyKey, updated);
+      await box.close();
+    } catch (_) {}
+  }
+
+  Future<void> _clearSearchHistory() async {
+    setState(() {
+      _recentSearches = [];
+    });
+    try {
+      final box = await Hive.openBox(HiveBox.lexstream.boxName);
+      await box.delete(_historyKey);
+      await box.close();
+    } catch (_) {}
+  }
+
+  Future<void> _loadSuggestions() async {
+    if (mounted) setState(() => _loadingSuggestions = true);
+    try {
+      final profile =
+          currentOnboardingProfile ?? await OnboardingStore.getProfile();
+      List<AnimeCardData> items = [];
+      if (profile != null && profile.favoriteGenres.isNotEmpty) {
+        items = await AnilistQueries().advancedSearch(
+          genres: profile.favoriteGenres.take(3).toList(),
+          sort: AnilistSortType.trendingDesc,
+        );
+      }
+      if (items.isEmpty) {
+        final trending = await Anilist().getTrending();
+        items = trending
+            .map(
+              (e) => AnimeCardData(
+                id: e.id,
+                cover: e.cover,
+                title: e.title,
+                status: '',
+                rating: e.rating != null ? e.rating! / 10 : null,
+              ),
+            )
+            .toList();
+      }
+      if (mounted) {
+        setState(() {
+          _suggestedAnimes = items.take(15).toList();
+          _loadingSuggestions = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _loadingSuggestions = false);
+    }
+  }
+
   Future addCards(String query) async {
     results = []; //for cleaning the UI
     exactMatches = [];
+    _saveSearchTerm(query);
     try {
       final searchResults = await db.search(query);
       results = []; //for removing the data from previous search invokation due to debouncing
@@ -73,6 +179,8 @@ class _SearchState extends State<Search> {
   @override
   void initState() {
     super.initState();
+    _loadSearchHistory();
+    _loadSuggestions();
   }
 
   bool exactMatch = false;
@@ -185,7 +293,10 @@ class _SearchState extends State<Search> {
     );
   }
 
-  Container _searchResults() {
+  Widget _searchResults() {
+    if (textEditingController.text.trim().isEmpty && results.isEmpty) {
+      return _emptySearchDiscovery();
+    }
     return Container(
       padding: EdgeInsets.only(left: 15, right: 15),
       child: SingleChildScrollView(
@@ -289,11 +400,27 @@ class _SearchState extends State<Search> {
         ),
         suffixIcon: Padding(
           padding: EdgeInsets.only(right: 10),
-          child: Image.asset(
-            'lib/assets/images/search.png',
-            color: appTheme.textMainColor,
-            scale: 1.75,
-          ),
+          child: textEditingController.text.isNotEmpty
+              ? IconButton(
+                  icon: Icon(
+                    Icons.clear_rounded,
+                    color: appTheme.textMainColor,
+                  ),
+                  onPressed: () {
+                    debounce?.cancel();
+                    textEditingController.clear();
+                    setState(() {
+                      results = [];
+                      exactMatches = [];
+                      _searching = false;
+                    });
+                  },
+                )
+              : Image.asset(
+                  'lib/assets/images/search.png',
+                  color: appTheme.textMainColor,
+                  scale: 1.75,
+                ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(50.0),
@@ -316,6 +443,123 @@ class _SearchState extends State<Search> {
         ),
       ),
       style: TextStyle(color: appTheme.textMainColor, fontFamily: "Poppins"),
+    );
+  }
+
+  Widget _emptySearchDiscovery() {
+    final isMobile = PlatformInfo.isMobileLayout(context);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (_recentSearches.isNotEmpty) ...[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Recent Searches",
+                  style: TextStyle(
+                    color: appTheme.textMainColor,
+                    fontFamily: "Rubik",
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                TextButton(
+                  onPressed: _clearSearchHistory,
+                  child: Text(
+                    "Clear",
+                    style: TextStyle(
+                      color: appTheme.accentColor,
+                      fontFamily: "Poppins",
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: _recentSearches.map((term) {
+                return InputChip(
+                  label: Text(
+                    term,
+                    style: TextStyle(
+                      color: appTheme.textMainColor,
+                      fontFamily: "Poppins",
+                      fontSize: 13,
+                    ),
+                  ),
+                  backgroundColor: appTheme.backgroundSubColor,
+                  deleteIconColor: appTheme.textSubColor,
+                  onPressed: () {
+                    textEditingController.text = term;
+                    textEditingController.selection =
+                        TextSelection.fromPosition(
+                          TextPosition(offset: term.length),
+                        );
+                    setState(() => _searching = true);
+                    addCards(term);
+                  },
+                  onDeleted: () => _removeSearchTerm(term),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 22),
+          ],
+          Text(
+            "Suggested Anime",
+            style: TextStyle(
+              color: appTheme.textMainColor,
+              fontFamily: "Rubik",
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 12),
+          if (_loadingSuggestions)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
+              child: Center(
+                child: CircularProgressIndicator(color: appTheme.accentColor),
+              ),
+            )
+          else
+            GridView.builder(
+              padding: EdgeInsets.zero,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: isMobile ? 140 : 180,
+                mainAxisExtent: isMobile ? 220 : 265,
+                mainAxisSpacing: 14,
+              ),
+              itemCount: _suggestedAnimes.length,
+              itemBuilder: (context, index) {
+                final item = _suggestedAnimes[index];
+                final rawTitle =
+                    item.title['english'] ?? item.title['romaji'] ?? '';
+                final title = nativeTitle
+                    ? (item.title['native'] ?? rawTitle)
+                    : rawTitle;
+                return Center(
+                  child: Cards.animeCard(
+                    item.id,
+                    title,
+                    item.cover,
+                    rating: item.rating,
+                    isAnime: true,
+                    isMobile: isMobile,
+                  ),
+                );
+              },
+            ),
+          footSpace(),
+        ],
+      ),
     );
   }
 

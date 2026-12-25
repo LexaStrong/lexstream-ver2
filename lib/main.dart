@@ -96,7 +96,7 @@ void main(List<String> args) async {
       await windowManager.setResizable(true);
     }
 
-    AnimeOnsen().checkAndUpdateToken();
+    AnimeOnsen().checkAndUpdateToken().catchError((Object _) {});
 
     if (!kIsWeb) {
       NotificationService().init();

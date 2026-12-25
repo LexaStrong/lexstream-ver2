@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:lexstream/core/commons/platform_info.dart';
+import 'package:lexstream/core/network/web_proxy.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:lexstream/core/downloader/downloadManager.dart';
 import 'package:lexstream/core/anime/providers/models.dart';
@@ -438,6 +441,18 @@ class _DownloadTileState extends State<_DownloadTile> {
   }
 
   void _startDownload({AudioStream? audioOverride}) {
+    if (kIsWeb) {
+      final rawUrl = widget.stream.videoStream.url;
+      final downloadUrl = WebProxy.proxiedVideoUrl(
+        rawUrl,
+        headers: widget.stream.headers,
+      );
+      launchUrl(Uri.parse(downloadUrl), mode: LaunchMode.externalApplication);
+      Navigator.of(context).pop();
+      floatingSnackBar("Starting download in browser...");
+      return;
+    }
+
     String? subs = widget.stream.subtitleUrl;
     subs = (subs?.isEmpty ?? true) ? null : subs;
 

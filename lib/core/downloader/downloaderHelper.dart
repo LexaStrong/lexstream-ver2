@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:lexstream/core/commons/platform_info.dart';
 import 'dart:async';
 import 'dart:io';
@@ -20,8 +21,8 @@ class DownloaderHelper {
 
   // Requests for file permission.
   Future<bool> checkAndRequestPermission() async {
-    // We have perm to store anywhere in windows n linux ig (not the root-ish paths ofc)
-    if (PlatformInfo.isWindows || PlatformInfo.isLinux) return true;
+    // Web, Windows, and Linux handle downloads without Android storage permissions.
+    if (kIsWeb || PlatformInfo.isWindows || PlatformInfo.isLinux) return true;
 
     Permission fileAccessPermission;
 
