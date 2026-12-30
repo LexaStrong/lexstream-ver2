@@ -2,7 +2,7 @@ import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/models/bottomSheets/mediaListStatus.dart';
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The Common part (cover, banner stuff)
 class CommonInfo extends StatelessWidget {

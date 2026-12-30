@@ -1,5 +1,5 @@
 import 'package:lexstream/ui/theme/types.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Warm charcoal and amber theme with a cream light variant.
 class Astral implements ThemeItem {

@@ -21,7 +21,7 @@ import 'package:lexstream/ui/models/widgets/appWrapper.dart';
 import 'package:lexstream/ui/models/widgets/sourceTile.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
 import 'package:lexstream/ui/pages/watch.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lexstream/core/anime/providers/sourceManager.dart';
 import 'package:provider/provider.dart';
 import 'package:collection/collection.dart';

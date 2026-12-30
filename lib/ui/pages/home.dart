@@ -4,7 +4,7 @@ import 'package:lexstream/core/app/logging.dart';
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
 import 'package:lexstream/ui/models/providers/mainNavProvider.dart';
 import 'package:lexstream/ui/models/screenType.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/commons/enums/loadingState.dart';

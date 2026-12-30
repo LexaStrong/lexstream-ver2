@@ -6,7 +6,7 @@ import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:lexstream/ui/models/widgets/clickableItem.dart';
 import 'package:lexstream/ui/models/widgets/toggleItem.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CacheSetting extends StatefulWidget {
   const CacheSetting({super.key});

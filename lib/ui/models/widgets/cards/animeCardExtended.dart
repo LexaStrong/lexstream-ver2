@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/models/snackBar.dart';

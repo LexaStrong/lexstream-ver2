@@ -6,7 +6,7 @@ import 'package:lexstream/core/commons/utils.dart';
 import 'package:lexstream/ui/models/bottomSheets/updateSheet.dart';
 import 'package:flutter/foundation.dart';
 import 'package:lexstream/core/commons/platform_info.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 class UpdateCheckResult {

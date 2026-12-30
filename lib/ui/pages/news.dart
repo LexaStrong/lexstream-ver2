@@ -2,7 +2,7 @@ import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/news/animenews.dart';
 import 'package:lexstream/ui/models/widgets/cards.dart';
 import 'package:lexstream/ui/pages/newsDetail.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class News extends StatefulWidget {
   const News({super.key});

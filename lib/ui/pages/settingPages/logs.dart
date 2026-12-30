@@ -4,7 +4,7 @@ import 'package:lexstream/core/downloader/downloaderHelper.dart';
 import 'package:lexstream/core/app/logging.dart';
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/models/snackBar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LogScreen extends StatefulWidget {
   final int initialTabBarIndex;

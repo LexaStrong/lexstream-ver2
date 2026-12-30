@@ -1,6 +1,6 @@
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/models/widgets/floatyBar/controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FloatyBarItem {
   final String title;

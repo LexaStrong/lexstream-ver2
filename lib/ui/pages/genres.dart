@@ -8,7 +8,7 @@ import 'package:lexstream/ui/models/widgets/cards.dart';
 import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:lexstream/ui/models/widgets/cards/animeCard.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lexstream/core/commons/genresAndTags.dart';
 
 class GenresPage extends StatefulWidget {

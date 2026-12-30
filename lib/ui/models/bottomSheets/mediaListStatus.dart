@@ -6,7 +6,7 @@ import 'package:lexstream/core/database/handler/syncHandler.dart';
 import 'package:lexstream/core/database/local/types.dart';
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
 import 'package:lexstream/ui/models/snackBar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MediaListStatusBottomSheet extends StatefulWidget {
   final InfoProvider provider;

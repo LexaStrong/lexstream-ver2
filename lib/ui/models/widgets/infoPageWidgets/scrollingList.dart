@@ -2,7 +2,7 @@ import 'package:lexstream/core/commons/platform_info.dart';
 
 import 'package:lexstream/core/database/types.dart';
 import 'package:lexstream/ui/models/widgets/cards.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ScrollingList {
   static SizedBox character(

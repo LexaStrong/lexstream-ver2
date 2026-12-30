@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/database/anilist/types.dart';
 import 'package:lexstream/ui/pages/settingPages/stats.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProfileCard extends StatelessWidget {
   final UserModel? userModal;

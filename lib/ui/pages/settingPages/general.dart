@@ -12,7 +12,7 @@ import 'package:lexstream/ui/models/widgets/toggleItem.dart';
 import 'package:lexstream/ui/pages/settingPages/cache.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
 import 'package:lexstream/ui/pages/settingPages/plugin.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GeneralSetting extends StatefulWidget {
   const GeneralSetting({super.key});

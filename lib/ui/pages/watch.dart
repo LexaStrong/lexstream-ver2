@@ -14,7 +14,7 @@ import 'package:lexstream/ui/models/widgets/player/gestureOverlay.dart';
 import 'package:lexstream/ui/models/widgets/subtitles/subViewer.dart';
 import 'package:lexstream/core/data/models/subtitleSettings.dart';
 import 'package:better_player/better_player.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -79,7 +79,10 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
   }
 
   @override
-  void didPushNext() => context.read<PlayerProvider>().setAutoPip(false);
+  void didPushNext() {
+    context.read<PlayerProvider>().setAutoPip(false);
+    controller.pause();
+  }
 
   @override
   void didPopNext() => context.read<PlayerProvider>().setAutoPip(true);
@@ -517,8 +520,7 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
                             ],
                           ),
                         )
-                      : (isDesktop)
-                      ? Column(
+                      : Column(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -536,8 +538,7 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
                             PlayerLoadingWidget(),
                             SizedBox.shrink(),
                           ],
-                        )
-                      : Container(),
+                        ),
                   _SpeedIndicator(),
                   _skipIndicators(),
                   _buildVolumeBrightnessIndicators(),
@@ -684,6 +685,7 @@ class _WatchState extends State<Watch> with WidgetsBindingObserver, RouteAware {
     }
 
     controller.removeListener(_listener);
+    controller.pause();
     controller.dispose();
     _controlsTimer?.cancel();
     _tapTimer?.cancel();

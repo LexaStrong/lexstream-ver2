@@ -1,6 +1,6 @@
 import 'package:lexstream/core/anime/providers/models.dart';
 import 'package:lexstream/core/app/runtimeDatas.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SourceTile extends StatefulWidget {
   final VideoStream source;

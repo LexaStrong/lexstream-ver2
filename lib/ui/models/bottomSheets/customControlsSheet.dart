@@ -4,7 +4,7 @@ import 'package:lexstream/ui/models/providers/playerDataProvider.dart';
 import 'package:lexstream/ui/models/providers/playerProvider.dart';
 import 'package:lexstream/core/anime/providers/sourceManager.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomControlsBottomSheet extends StatefulWidget {
   /// The index of episode to switch

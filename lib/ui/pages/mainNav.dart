@@ -14,7 +14,7 @@ import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:lexstream/ui/pages/discover.dart';
 import 'package:lexstream/ui/pages/home.dart';
 import 'package:lexstream/ui/pages/search.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 

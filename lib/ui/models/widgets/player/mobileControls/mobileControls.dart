@@ -4,7 +4,7 @@ import 'package:lexstream/ui/models/providers/playerProvider.dart';
 import 'package:lexstream/ui/models/widgets/player/mobileControls/bottomControls.dart';
 import 'package:lexstream/ui/models/widgets/player/mobileControls/seekBar.dart';
 import 'package:lexstream/ui/models/widgets/player/mobileControls/topControls.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';

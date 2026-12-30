@@ -5,7 +5,7 @@ import 'package:lexstream/ui/models/playerControllers/videoController.dart';
 import 'package:lexstream/ui/models/widgets/player/playerUtils.dart';
 import 'package:better_player/better_player.dart';
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BetterPlayerWrapper implements VideoController {
   late BetterPlayerController controller = BetterPlayerController(_config);

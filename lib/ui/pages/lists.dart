@@ -10,7 +10,7 @@ import 'package:lexstream/ui/models/widgets/cards.dart';
 import 'package:lexstream/ui/models/widgets/cards/animeCard.dart';
 import 'package:lexstream/ui/models/widgets/loader.dart';
 import 'package:lexstream/ui/models/widgets/navRail.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AnimeLists extends StatefulWidget {
   const AnimeLists({super.key});

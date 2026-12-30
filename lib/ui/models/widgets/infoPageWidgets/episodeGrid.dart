@@ -4,7 +4,7 @@ import 'package:lexstream/core/commons/enums.dart';
 import 'package:lexstream/ui/models/bottomSheets/serverSelectionSheet.dart';
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
 import 'package:lexstream/ui/models/widgets/contextMenu.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class InfoPageEpisodeGrid extends StatelessWidget {
   final Size size;

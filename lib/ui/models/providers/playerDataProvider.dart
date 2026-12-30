@@ -13,7 +13,7 @@ import 'package:lexstream/core/anime/providers/sourceManager.dart';
 import 'package:lexstream/ui/models/widgets/player/playerUtils.dart';
 import 'package:lexstream/core/data/models/subtitleSettings.dart';
 import 'package:lexstream/core/stubs/discord_rpc_export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Handle the state of player. manages datas like quality, servers etc..
 class PlayerDataProvider extends ChangeNotifier {

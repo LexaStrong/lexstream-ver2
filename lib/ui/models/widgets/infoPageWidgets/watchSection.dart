@@ -4,7 +4,7 @@ import 'package:lexstream/ui/models/widgets/infoPageWidgets/commonInfo.dart';
 import 'package:lexstream/ui/models/widgets/infoPageWidgets/continueBoxes.dart';
 import 'package:lexstream/ui/models/widgets/infoPageWidgets/episodeGrid.dart';
 import 'package:lexstream/ui/models/widgets/infoPageWidgets/sourceBoxes.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WatchSection extends StatelessWidget {
   final InfoProvider provider;

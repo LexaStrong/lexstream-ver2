@@ -1,6 +1,6 @@
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Represents the button tiles which are clickable in setting screen
 class ClickableItem extends StatelessWidget {

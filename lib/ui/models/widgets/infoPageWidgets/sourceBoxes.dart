@@ -3,7 +3,7 @@ import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/models/bottomSheets/manualSearchSheet.dart';
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
 import 'package:lexstream/core/anime/providers/sourceManager.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SourceSideWidget extends StatelessWidget {
   final InfoProvider provider;

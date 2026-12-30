@@ -1,5 +1,5 @@
 import 'package:lexstream/ui/theme/types.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Lime Zest theme
 class LimeZest implements ThemeItem {

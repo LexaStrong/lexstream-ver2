@@ -11,7 +11,7 @@ import 'package:lexstream/ui/models/widgets/player/desktopControls/pipMode.dart'
 import 'package:lexstream/ui/models/widgets/slider.dart';
 import 'package:lexstream/ui/models/providers/appProvider.dart';
 import 'package:lexstream/ui/pages/settingPages/subtitle.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 

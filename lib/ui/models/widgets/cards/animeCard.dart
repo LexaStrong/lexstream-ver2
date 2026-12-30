@@ -9,7 +9,7 @@ import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:lexstream/ui/models/widgets/contextMenu.dart';
 import 'package:lexstream/ui/pages/info.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AnimeCard extends StatefulWidget {
   final int id;

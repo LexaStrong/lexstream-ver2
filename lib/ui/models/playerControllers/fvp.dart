@@ -9,7 +9,7 @@ import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
 import 'package:lexstream/ui/models/playerControllers/videoController.dart';
 import 'package:lexstream/core/stubs/fvp_export.dart';
 import 'package:video_player/video_player.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FvpWrapper implements VideoController {
   // Watch caches its Player widget, but each source gets a new controller.
@@ -33,6 +33,9 @@ class FvpWrapper implements VideoController {
   @override
   void dispose() async {
     final current = controller;
+    try {
+      await current.pause();
+    } catch (_) {}
     _source.dispose();
     await current.dispose();
   }

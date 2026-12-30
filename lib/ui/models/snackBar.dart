@@ -1,7 +1,7 @@
 import 'package:lexstream/core/commons/platform_info.dart';
 
 import "package:lexstream/main.dart";
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 import "package:flutter/services.dart";
 
 void floatingSnackBar(

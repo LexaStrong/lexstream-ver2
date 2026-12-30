@@ -1,7 +1,7 @@
 import 'package:lexstream/core/downloader/downloadManager.dart';
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:awesome_notifications/awesome_notifications.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:open_file/open_file.dart';
 
 class NotificationService {

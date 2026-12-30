@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:lexstream/core/commons/hlsParser/audioStream.dart';
 import 'package:lexstream/core/commons/hlsParser/qualityStream.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Player extends StatelessWidget {
   late final VideoController controller;

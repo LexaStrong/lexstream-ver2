@@ -19,7 +19,7 @@ import 'package:lexstream/ui/models/widgets/fileExplorer.dart';
 import 'package:lexstream/ui/pages/settingPages/logs.dart';
 import 'package:lexstream/ui/pages/watch.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class DownloadsPage extends StatefulWidget {

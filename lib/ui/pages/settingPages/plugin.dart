@@ -9,7 +9,7 @@ import 'package:lexstream/core/anime/providers/providerManager.dart';
 import 'package:lexstream/ui/models/widgets/loader.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PluginPage extends StatefulWidget {
   const PluginPage({super.key, this.repository});

@@ -1,7 +1,7 @@
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/pages/downloads.dart';
 import 'package:lexstream/ui/pages/settings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Container buildHeader(
   String title,

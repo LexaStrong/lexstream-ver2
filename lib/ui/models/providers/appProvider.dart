@@ -4,7 +4,7 @@ import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/data/theme.dart';
 import 'package:lexstream/ui/theme/themes.dart';
 import 'package:lexstream/ui/theme/types.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lexstream/core/stubs/window_manager_export.dart';
 
 // Handles app wide settings (themes, plugin sources etc..)

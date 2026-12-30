@@ -11,7 +11,7 @@ import 'package:lexstream/ui/pages/settingPages/account.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:commentum_client/commentum_client.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class Commentsection extends StatefulWidget {

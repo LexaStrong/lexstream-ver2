@@ -12,7 +12,7 @@ import 'package:lexstream/ui/models/providers/infoProvider.dart';
 import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:lexstream/core/anime/providers/sourceManager.dart';
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BatchDownloadSheetContent extends StatefulWidget {
   final InfoProvider provider;

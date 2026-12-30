@@ -5,7 +5,7 @@ import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:lexstream/ui/models/widgets/toggleItem.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DownloaderSettings extends StatefulWidget {
   const DownloaderSettings({super.key});

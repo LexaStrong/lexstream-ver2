@@ -2,7 +2,7 @@ import 'package:lexstream/core/commons/platform_info.dart';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ToggleItem extends StatelessWidget {
   final VoidCallback onTapFunction;

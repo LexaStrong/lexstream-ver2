@@ -7,7 +7,7 @@ import 'package:lexstream/ui/models/widgets/slider.dart';
 import 'package:lexstream/core/data/models/subtitleSettings.dart';
 import 'package:lexstream/ui/models/widgets/subtitles/subtitleText.dart';
 import 'package:lexstream/ui/models/widgets/toggleItem.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 class SubtitleSettingPage extends StatefulWidget {

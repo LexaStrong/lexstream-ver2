@@ -4,7 +4,6 @@ import 'dart:async';
 
 import 'package:hive/hive.dart';
 import 'package:lexstream/core/app/runtimeDatas.dart';
-import 'package:lexstream/core/commons/enums.dart';
 import 'package:lexstream/core/commons/enums/hiveEnums.dart';
 import 'package:lexstream/core/data/onboarding.dart';
 import 'package:lexstream/core/data/preferences.dart';
@@ -19,7 +18,7 @@ import 'package:lexstream/ui/models/widgets/cards.dart';
 import 'package:lexstream/ui/models/widgets/cards/animeCardExtended.dart';
 import 'package:lexstream/ui/models/widgets/header.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Search extends StatefulWidget {
   const Search({super.key});

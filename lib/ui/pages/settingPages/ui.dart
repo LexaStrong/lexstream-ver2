@@ -14,7 +14,7 @@ import 'package:lexstream/ui/models/providers/appProvider.dart';
 import 'package:lexstream/ui/theme/themes.dart';
 import 'package:lexstream/ui/theme/types.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class ThemeSetting extends StatefulWidget {

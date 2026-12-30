@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:lexstream/core/commons/utils.dart';
 import 'package:better_player/better_player.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<BetterPlayerDataSource> dataSourceConfig(
   String url, {

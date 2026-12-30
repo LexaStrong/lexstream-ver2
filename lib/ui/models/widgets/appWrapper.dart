@@ -4,7 +4,7 @@ import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/models/providers/appProvider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:lexstream/core/stubs/window_manager_export.dart';

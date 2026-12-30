@@ -3,7 +3,7 @@ import 'package:lexstream/core/commons/platform_info.dart';
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
 import 'package:lexstream/ui/pages/info/infoDesktop.dart';
 import 'package:lexstream/ui/pages/info/infoMobile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:provider/provider.dart';
 

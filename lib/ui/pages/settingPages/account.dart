@@ -14,7 +14,7 @@ import 'package:lexstream/ui/models/widgets/loader.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
 import 'package:lexstream/ui/models/providers/appProvider.dart';
 import 'package:lexstream/ui/pages/settingPages/widgets/database_account_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class AccountSetting extends StatefulWidget {

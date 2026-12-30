@@ -10,7 +10,7 @@ import 'package:lexstream/core/anime/providers/providerManager.dart';
 import 'package:lexstream/core/anime/providers/providerPlugin.dart';
 import 'package:lexstream/core/anime/providers/models.dart';
 import 'package:lexstream/core/app/runtimeDatas.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// This Singleton manages all the sources/providers
 /// Contains the list of sources and methods to interact with them

@@ -7,7 +7,7 @@ import 'package:lexstream/ui/models/widgets/infoPageWidgets/infoSection.dart';
 import 'package:lexstream/ui/models/widgets/infoPageWidgets/watchSection.dart';
 import 'package:lexstream/ui/models/widgets/navRail.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class InfoDesktop extends StatefulWidget {

@@ -7,7 +7,7 @@ import 'package:lexstream/ui/models/providers/mainNavProvider.dart';
 import 'package:lexstream/ui/models/widgets/cards/animeCard.dart';
 import 'package:lexstream/ui/models/widgets/infoPageWidgets/scrollingList.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/models/widgets/header.dart';

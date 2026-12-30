@@ -1,6 +1,6 @@
 import 'package:lexstream/ui/models/providers/playerDataProvider.dart';
 import 'package:lexstream/ui/models/providers/playerProvider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lexstream/core/stubs/window_manager_export.dart';
 
 class PipUi extends StatelessWidget {

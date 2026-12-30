@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // HMM used an AI, Im just a vibe coder atp ig
 class LexStreamLoading extends StatefulWidget {

@@ -8,7 +8,7 @@ import 'package:lexstream/ui/models/playerControllers/videoController.dart';
 import 'package:lexstream/core/commons/subtitleParsers/subtitle.dart';
 import 'package:lexstream/core/data/models/subtitleSettings.dart';
 import 'package:lexstream/ui/models/widgets/subtitles/subtitleText.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 class SubViewer extends StatefulWidget {

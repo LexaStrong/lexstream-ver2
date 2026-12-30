@@ -198,6 +198,27 @@
         hls.attachMedia(video);
       }
 
+      function cleanupVideo(video) {
+        if (!video) return;
+        try {
+          video.pause();
+        } catch (_) {}
+        if (video._lexHls) {
+          try { video._lexHls.destroy(); } catch (_) {}
+          video._lexHls = null;
+          video._lexHlsUrl = null;
+        }
+        if (video._lexDash) {
+          try { video._lexDash.reset(); } catch (_) {}
+          video._lexDash = null;
+          video._lexDashUrl = null;
+        }
+        try {
+          video.removeAttribute('src');
+          video.load();
+        } catch (_) {}
+      }
+
       const observer = new MutationObserver((mutations) => {
         for (const m of mutations) {
           if (m.type === 'attributes' && m.target.tagName === 'VIDEO' && m.attributeName === 'src') {
@@ -208,6 +229,13 @@
               attachStreamIfNeeded(node);
             } else if (node.querySelectorAll) {
               node.querySelectorAll('video').forEach(attachStreamIfNeeded);
+            }
+          }
+          for (const node of m.removedNodes || []) {
+            if (node.tagName === 'VIDEO') {
+              cleanupVideo(node);
+            } else if (node.querySelectorAll) {
+              node.querySelectorAll('video').forEach(cleanupVideo);
             }
           }
         }

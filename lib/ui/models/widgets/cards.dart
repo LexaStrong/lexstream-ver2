@@ -4,7 +4,7 @@ import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
 import 'package:lexstream/ui/models/widgets/cards/animeCardExtended.dart';
 import 'package:lexstream/ui/models/widgets/cards/animeCard.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Cards {
   /**Builds a character card (no navigation) */

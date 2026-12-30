@@ -2,7 +2,7 @@ import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/commons/enums.dart';
 import 'package:lexstream/ui/models/bottomSheets/serverSelectionSheet.dart';
 import 'package:lexstream/ui/models/providers/infoProvider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 0-based index of the episode to continue. Stays on the last episode once everything is watched,
 /// instead of pointing one past the end of the list.

@@ -1,7 +1,7 @@
 import 'package:lexstream/core/database/anilist/types.dart';
 import 'package:lexstream/ui/pages/settingPages/widgets/login_card.dart';
 import 'package:lexstream/ui/pages/settingPages/widgets/profile_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DatabaseAccountCard extends StatelessWidget {
   final String databaseName;

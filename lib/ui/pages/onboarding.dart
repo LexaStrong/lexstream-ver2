@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lexstream/core/app/runtimeDatas.dart';
 import 'package:lexstream/core/commons/genresAndTags.dart';
 import 'package:lexstream/core/commons/platform_info.dart';

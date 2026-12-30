@@ -7,7 +7,7 @@ import 'package:lexstream/core/database/anilist/types.dart';
 import 'package:lexstream/ui/models/snackBar.dart';
 import 'package:lexstream/ui/models/widgets/loader.dart';
 import 'package:lexstream/ui/pages/settingPages/common.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UserStats extends StatefulWidget {
   final UserModel userModal;

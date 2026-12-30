@@ -12,7 +12,7 @@ import 'package:lexstream/ui/theme/neonGreen.dart';
 import 'package:lexstream/ui/theme/sakura.dart';
 import 'package:lexstream/ui/theme/types.dart';
 import 'package:lexstream/ui/theme/cozyKoala.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /** List of available themes.
  *
